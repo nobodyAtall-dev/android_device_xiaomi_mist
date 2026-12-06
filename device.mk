@@ -37,14 +37,15 @@ PRODUCT_COPY_FILES += $(foreach firmware,$(MIST_RECOVERY_TOUCH_FIRMWARE),\
 # Use the checkout's Qualcomm boot control service in both boot modes.
 PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
 
-# The base product already supplies recovery ADB and the sideload daemon.
+# Recovery runs update_engine_sideload to apply the A/B OTA payload.
 # TODO(mist): verify recovery ADB, battery telemetry, slot control and fastbootd.
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery \
     android.hardware.fastboot-service.example_recovery \
     android.hardware.health-service.qti_recovery \
-    fastbootd
+    fastbootd \
+    update_engine_sideload
 PRODUCT_VENDOR_PROPERTIES += ro.fastbootd.available=true
 
 # Generate the vendor linker configuration with the library exported by stock.
