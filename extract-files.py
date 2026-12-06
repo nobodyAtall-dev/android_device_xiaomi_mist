@@ -55,16 +55,27 @@ def load_blob_fixups():
         fixups[dest] = fixup
 
     # The vendor libnativewindow stub exposes these NDK APIs without version tags.
-    photo_filter = fixups['vendor/lib64/libMiPhotoFilter.so'] = blob_fixup()
-    for symbol in (
-        'AHardwareBuffer_allocate',
-        'AHardwareBuffer_describe',
-        'AHardwareBuffer_isSupported',
-        'AHardwareBuffer_lockPlanes',
-        'AHardwareBuffer_release',
-        'AHardwareBuffer_unlock',
-    ):
-        photo_filter.clear_symbol_version(symbol)
+    nativewindow_imports = {
+        'vendor/lib64/libMiPhotoFilter.so': (
+            'AHardwareBuffer_allocate',
+            'AHardwareBuffer_describe',
+            'AHardwareBuffer_isSupported',
+            'AHardwareBuffer_lockPlanes',
+            'AHardwareBuffer_release',
+            'AHardwareBuffer_unlock',
+        ),
+        'vendor/lib64/libarcsoft_beautyshot.so': (
+            'AHardwareBuffer_allocate',
+            'AHardwareBuffer_describe',
+            'AHardwareBuffer_lock',
+            'AHardwareBuffer_release',
+            'AHardwareBuffer_unlock',
+        ),
+    }
+    for path, symbols in nativewindow_imports.items():
+        fixup = fixups[path] = blob_fixup()
+        for symbol in symbols:
+            fixup.clear_symbol_version(symbol)
 
     # assemble_vintf stamps the SELinux version used by the current ROM build.
     for sku in ('parrot', 'ravelin'):
