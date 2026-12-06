@@ -39,7 +39,7 @@ def use_odm_module(lib: str, partition: str) -> str:
     return f'{lib}_odm' if partition == 'odm' else lib
 
 
-def load_stock_elf_fixups():
+def load_blob_fixups():
     # Rename exact DT_NEEDED entries so the stock binaries retain their own ABI
     # while source-built modules can use the canonical SONAMEs.
     fixups = {}
@@ -52,13 +52,20 @@ def load_stock_elf_fixups():
         for soname in dependencies:
             fixup.replace_needed(soname, soname.removesuffix('.so') + '_mist.so')
         fixups[dest] = fixup
+
+    # assemble_vintf stamps the SELinux version used by the current ROM build.
+    for sku in ('parrot', 'ravelin'):
+        fixups[f'vendor/etc/vintf/manifest_{sku}.xml'] = blob_fixup().regex_replace(
+            r'(?m)^    <sepolicy>\s*<version>202404</version>\s*</sepolicy>\r?\n',
+            '',
+        )
     return fixups
 
 
 module = ExtractUtilsModule(
     'mist',
     'xiaomi',
-    blob_fixups=load_stock_elf_fixups(),
+    blob_fixups=load_blob_fixups(),
     lib_fixups={
         **common_lib_fixups,
         odm_libraries: use_odm_module,

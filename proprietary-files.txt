@@ -1770,8 +1770,8 @@ vendor/etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature_aidl-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.micharge.xml|990fbed1ec60687a314e3a668006d04156b5c1ed
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml|d10d262f12a151acb8b875eeb905d63cef3265d1
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml|0134ce5dec96a4d1cd4f722f44ffd267129e843f
-vendor/etc/vintf/manifest_parrot.xml;EXTRACT_ONLY|98dee961bbd05caa675bb8ad2be90fc8433fdf1c
-vendor/etc/vintf/manifest_ravelin.xml;EXTRACT_ONLY|e07c77b73bb0b67d5db1b21966b7995230b3fdd6
+vendor/etc/vintf/manifest_parrot.xml;EXTRACT_ONLY|98dee961bbd05caa675bb8ad2be90fc8433fdf1c|65fcf0d518ed3bf1ed9e7aac2628fe4f27e88b35
+vendor/etc/vintf/manifest_ravelin.xml;EXTRACT_ONLY|e07c77b73bb0b67d5db1b21966b7995230b3fdd6|d76530d4369308ead9d34160fa7ff9bcf8f37957
 vendor/etc/vmmgr.conf|012585558b38264f1924e4d2a4e05441b7c09b18
 vendor/etc/wfdconfig.xml|49425f4d889f7e75b41928ffd27102740cf1ee6c
 vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini|3b72247e5564363573028d6c37be5d8e4eb5b68e
