@@ -132,6 +132,12 @@ BOARD_AVB_ENABLE := true
 MIST_AVB_TEST_KEY := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_KEY_PATH := $(MIST_AVB_TEST_KEY)
 BOARD_AVB_ALGORITHM := SHA256_RSA2048
+
+# The stock bootloader requests these two firmware hashes during normal boot.
+# Keep the HyperOS OS3.0.304.0.WPUMIXM descriptors and leave the partitions out of OTA writes.
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += \
+    --include_descriptors_from_image $(DEVICE_PATH)/avb/mist-stock-countrycode.vbmeta \
+    --include_descriptors_from_image $(DEVICE_PATH)/avb/mist-stock-pvmfw.vbmeta
 BOARD_AVB_BOOT_KEY_PATH := $(MIST_AVB_TEST_KEY)
 BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_BOOT_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
