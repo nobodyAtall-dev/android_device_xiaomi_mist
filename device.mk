@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: Apache-2.0
+
+LOCAL_PATH := device/xiaomi/mist
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
+
+# The device-specific ODM records API level 36. The shared vendor targets 35.
+PRODUCT_SHIPPING_API_LEVEL := 36
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/fstab.default:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.default \
+    $(LOCAL_PATH)/rootdir/fstab.emmc:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.emmc \
+    $(LOCAL_PATH)/rootdir/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default \
+    $(LOCAL_PATH)/rootdir/fstab.emmc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \
+    $(LOCAL_PATH)/rootdir/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
+    $(LOCAL_PATH)/rootdir/charger_fstab.qti:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/charger_fstab.qti
+
+# Recovery ueventd searches /etc/firmware before the modem firmware mount.
+MIST_RECOVERY_TOUCH_FIRMWARE := \
+    focaltech_ts_fw_sanxing.bin \
+    focaltech_ts_fw_sanxing1.bin \
+    focaltech_ts_fw_sanxing2.bin \
+    focaltech_ts_fw_sanxing3.bin \
+    focaltech_ts_fw_sanxing4.bin \
+    goodix_cfg_group.bin \
+    goodix_firmware.bin
+PRODUCT_COPY_FILES += $(foreach firmware,$(MIST_RECOVERY_TOUCH_FIRMWARE),\
+    vendor/xiaomi/mist/proprietary/vendor/firmware/$(firmware):$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/firmware/$(firmware))
+
+# Use the checkout's Qualcomm boot control service in both boot modes.
+PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
+
+# The base product already supplies recovery ADB and the sideload daemon.
+# TODO(mist): verify recovery ADB, battery telemetry, slot control and fastbootd.
+PRODUCT_PACKAGES += \
+    android.hardware.boot-service.qti \
+    android.hardware.boot-service.qti.recovery \
+    android.hardware.fastboot-service.example_recovery \
+    android.hardware.health-service.qti_recovery \
+    fastbootd
+PRODUCT_VENDOR_PROPERTIES += ro.fastbootd.available=true
+
+# Generate the vendor linker configuration with the library exported by stock.
+PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += $(LOCAL_PATH)/vendor-linker.config.json
+
+# Use the checkout's schema and configuration packages at their standard paths.
+# TODO(mist): verify stock Bluetooth audio and USB compositions with these inputs.
+PRODUCT_PACKAGES += \
+    aidl_audio_set_configurations_bfbs \
+    aidl_audio_set_scenarios_bfbs \
+    android.hardware.hardware_keystore.xml \
+    charger_res_images_vendor \
+    features_com.android.virt.xml \
+    hfp_codec_capabilities_xml \
+    mkshrc_vendor \
+    qspa_vendor.rc \
+    usb_compositions.conf
+
+# Use the checkout versions of these stock vendor components.
+PRODUCT_PACKAGES += \
+    android.hardware.drm-service.clearkey \
+    checkpoint_gc \
+    iw \
+    libhapticgenerator \
+    libbundleaidl \
+    libdownmixaidl \
+    libdynamicsprocessingaidl \
+    libloudnessenhanceraidl \
+    libreverbaidl \
+    libvisualizeraidl
+
+
+$(call inherit-product, vendor/xiaomi/mist/mist-vendor.mk)

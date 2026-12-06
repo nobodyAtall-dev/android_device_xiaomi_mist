@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: Apache-2.0
+
+// Host tools from Android Common Kernel android15-6.6-2026-04_r27.
+// The installer accepts the LOC_UNIFDEF argument from the Qualcomm generator.
+license {
+    name: "mist_headers_install_license",
+    license_kinds: ["SPDX-license-identifier-GPL-2.0-only"],
+    license_text: ["kernel-header-tools/GPL-2.0"],
+}
+
+license {
+    name: "mist_unifdef_license",
+    license_kinds: ["SPDX-license-identifier-BSD-2-Clause"],
+    license_text: ["kernel-header-tools/unifdef.LICENSE"],
+}
+
+sh_binary_host {
+    name: "headers_install.sh",
+    src: "kernel-header-tools/headers_install.sh",
+    licenses: ["mist_headers_install_license"],
+    visibility: ["//vendor:__subpackages__"],
+}
+
+cc_binary_host {
+    name: "unifdef",
+    srcs: ["kernel-header-tools/unifdef.c"],
+    licenses: ["mist_unifdef_license"],
+    visibility: ["//vendor:__subpackages__"],
+}

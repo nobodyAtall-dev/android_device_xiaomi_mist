@@ -1,0 +1,5 @@
+recovery_only(`
+  genfscon proc /sys/kernel/firmware_config/force_sysfs_fallback u:object_r:vendor_mist_recovery_firmware_fallback:s0
+  genfscon sysfs /kernel/boot_adsp/boot u:object_r:vendor_mist_recovery_adsp_boot:s0
+  genfscon sysfs /devices/platform/soc/a600000.ssusb/mode u:object_r:vendor_mist_recovery_usb_mode:s0
+')

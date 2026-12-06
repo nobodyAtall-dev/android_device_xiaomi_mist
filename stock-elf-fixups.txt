@@ -1,0 +1,110 @@
+# Stock 64-bit ELF consumers and the original DT_NEEDED entries to rewrite.
+# Every listed dependency has a stock _mist.so counterpart in proprietary-files.txt.
+odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl android.frameworks.sensorservice-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so android.hardware.graphics.common-V5-ndk.so android.hardware.sensors-V2-ndk.so libprotobuf-cpp-lite-21.12.so
+vendor/bin/chimcxtest android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/bin/chiofflinepostproctest android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/bin/f2player android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/bin/hw/android.hardware.health-service.qti android.hardware.health-V3-ndk.so
+vendor/bin/hw/android.hardware.security.keymint-service-spu-qti android.hardware.security.sharedsecret-V2-ndk.so
+vendor/bin/hw/android.hardware.sensors-service.multihal android.hardware.sensors-V2-ndk.so
+vendor/bin/hw/android.hardware.wifi-service android.hardware.wifi-V2-ndk.so
+vendor/bin/hw/hostapd android.hardware.wifi.common-V1-ndk.so
+vendor/bin/hw/vendor.qti.hardware.display.allocator-service android.hardware.graphics.allocator-V2-ndk.so
+vendor/bin/hw/vendor.qti.hardware.display.composer-service android.hardware.graphics.allocator-V2-ndk.so
+vendor/bin/hw/wpa_supplicant android.hardware.wifi.supplicant-V3-ndk.so
+vendor/bin/lowi-server libprotobuf-cpp-lite-21.12.so
+vendor/bin/qcc-vendor libprotobuf-cpp-lite-21.12.so
+vendor/bin/qguard android.hardware.graphics.allocator-V2-ndk.so
+vendor/bin/qms android.hardware.wifi.supplicant-V3-ndk.so libprotobuf-cpp-full-21.12.so
+vendor/bin/qsh_wifi_test libprotobuf-cpp-lite-21.12.so
+vendor/bin/sensors-qesdk libprotobuf-cpp-lite-21.12.so
+vendor/bin/slim_daemon libprotobuf-cpp-lite-21.12.so libsensorndkbridge.so
+vendor/bin/wfdhdcphalservice libprotobuf-cpp-lite-21.12.so
+vendor/lib64/android.frameworks.cameraservice.service-V2-ndk_mist.so android.frameworks.cameraservice.device-V2-ndk.so
+vendor/lib64/android.frameworks.sensorservice-V1-ndk_mist.so android.hardware.sensors-V2-ndk.so
+vendor/lib64/android.hardware.audio.common-V2-ndk_mist.so android.media.audio.common.types-V2-ndk.so
+vendor/lib64/android.hardware.audio.common-V3-ndk_mist.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/android.hardware.audio.core-V1-ndk_mist.so android.hardware.audio.common-V2-ndk.so android.hardware.audio.core.sounddose-V1-ndk.so android.hardware.audio.effect-V1-ndk.so android.media.audio.common.types-V2-ndk.so
+vendor/lib64/android.hardware.audio.core-V2-ndk_mist.so android.hardware.audio.common-V3-ndk.so android.hardware.audio.core.sounddose-V2-ndk.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/android.hardware.audio.core.sounddose-V1-ndk_mist.so android.media.audio.common.types-V2-ndk.so
+vendor/lib64/android.hardware.audio.core.sounddose-V2-ndk_mist.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/android.hardware.audio.effect-V1-ndk_mist.so android.hardware.audio.common-V2-ndk.so android.media.audio.common.types-V2-ndk.so
+vendor/lib64/android.hardware.audio.effect-V2-ndk_mist.so android.hardware.audio.common-V3-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/android.hardware.automotive.vehicle@2.0-manager-lib.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/android.hardware.bluetooth.audio-V4-ndk_mist.so android.hardware.audio.common-V3-ndk.so
+vendor/lib64/android.hardware.bluetooth.audio-impl_mist.so android.hardware.bluetooth.audio-V4-ndk.so libbluetooth_audio_session_aidl.so
+vendor/lib64/android.hardware.graphics.allocator-V2-ndk_mist.so android.hardware.graphics.common-V5-ndk.so
+vendor/lib64/android.hardware.wifi-V2-ndk_mist.so android.hardware.wifi.common-V1-ndk.so
+vendor/lib64/android.hardware.wifi.supplicant-V3-ndk_mist.so android.hardware.wifi.common-V1-ndk.so
+vendor/lib64/btaudio_offload_if.so android.hardware.bluetooth.audio-V4-ndk.so
+vendor/lib64/camera/components/com.qti.node.dewarp.so android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/egl/eglSubDriverAndroid.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so android.hardware.bluetooth.audio-V4-ndk.so
+vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl.so libbluetooth_audio_session.so
+vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so android.hardware.audio.core-V2-ndk.so android.hardware.bluetooth.audio-V4-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/hw/audio.bluetooth.default.so android.hardware.audio.common-V3-ndk.so android.hardware.bluetooth.audio-V4-ndk.so libbluetooth_audio_session.so libbluetooth_audio_session_aidl.so
+vendor/lib64/hw/audio.bluetooth_qti.default.so android.hardware.bluetooth.audio-V4-ndk.so
+vendor/lib64/hw/camera.qcom.so libprotobuf-cpp-full-21.12.so
+vendor/lib64/hw/com.qti.chi.override.so android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/hw/libaudiocorehal.default.so android.hardware.audio.core-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/hw/libaudiocorehal.qti.so android.hardware.audio.core-V2-ndk.so android.hardware.audio.core.sounddose-V1-ndk.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/hw/libaudioeffecthal.qti.so android.hardware.audio.effect-V2-ndk.so
+vendor/lib64/hw/libsoundtriggerhal.qti.so android.media.audio.common.types-V2-ndk.so
+vendor/lib64/hw/mapper.qti.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/hw/vulkan.adreno.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/libCB.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/libaudio_aidl_conversion_common_ndk_mist.so android.hardware.audio.common-V3-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/libaudioplatformconverter.qti.so android.hardware.audio.core-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/libaudioserviceexampleimpl.so android.hardware.audio.core-V2-ndk.so android.hardware.audio.core.sounddose-V2-ndk.so android.hardware.bluetooth.audio-V4-ndk.so android.hardware.bluetooth.audio-impl.so android.media.audio.common.types-V3-ndk.so libaudio_aidl_conversion_common_ndk.so libbluetooth_audio_session_aidl.so
+vendor/lib64/libbluetooth_audio_session_aidl_mist.so android.hardware.bluetooth.audio-V4-ndk.so
+vendor/lib64/libbluetooth_audio_session_aidl_qti.so android.hardware.bluetooth.audio-V4-ndk.so
+vendor/lib64/libbluetooth_audio_session_mist.so libbluetooth_audio_session_aidl.so
+vendor/lib64/libcamera2ndk_vendor_mist.so android.frameworks.cameraservice.device-V2-ndk.so android.frameworks.cameraservice.service-V2-ndk.so
+vendor/lib64/libcamximageformatutils.so android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/libcne.so android.hardware.wifi.supplicant-V3-ndk.so
+vendor/lib64/libdmap_consent_sdk.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libdpps.so android.frameworks.sensorservice-V1-ndk.so
+vendor/lib64/libgrallocutils.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/libhal-sensor.so libsensorndkbridge.so
+vendor/lib64/libizat_core.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/liblocation_api_msg.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/liblocation_client_api.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/liblocation_integration_api.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libmapdata_api.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libmapperutils.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/libmemperfd.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libmiface.so libcamera2ndk_vendor.so
+vendor/lib64/libmifpext_fod.so android.frameworks.sensorservice-V1-ndk.so android.hardware.sensors-V2-ndk.so
+vendor/lib64/libprekill.so libprotobuf-cpp-full-21.12.so
+vendor/lib64/libqcc_sdk.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqcodec2_core.so android.hardware.graphics.common-V5-ndk.so
+vendor/lib64/libqcodec2_utils.so android.hardware.graphics.allocator-V2-ndk.so
+vendor/lib64/libqcrilNr.so libprotobuf-cpp-full-21.12.so
+vendor/lib64/libqesdk_manager.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqms_client.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqms_optimized_route_mgr_sdk.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqms_packetstats_sdk.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqms_sdf_sdk.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqsh_wifi_test.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqshcamera.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libqtigefar.so android.hardware.audio.core-V1-ndk.so android.media.audio.common.types-V2-ndk.so
+vendor/lib64/libqtiidentitycredential.so android.hardware.security.keymint-V2-ndk.so
+vendor/lib64/libsensorcal.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libsensorndkbridge_mist.so android.frameworks.sensorservice-V1-ndk.so android.hardware.sensors-V2-ndk.so
+vendor/lib64/libsnsapi.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libsnsdiaglog.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libspukeymint.so android.hardware.security.sharedsecret-V2-ndk.so
+vendor/lib64/libspukeymintprovision.so android.hardware.security.keymint-V2-ndk.so
+vendor/lib64/libssc.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/libwfdmmsrc_proprietary.so android.hardware.audio.core-V2-ndk.so android.media.audio.common.types-V2-ndk.so
+vendor/lib64/libwqe.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/mediacas/libclearkeycasplugin.so libprotobuf-cpp-full-21.12.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/sensors.ssc.so android.hardware.graphics.allocator-V2-ndk.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/sensors.touch.detect.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/soundfx/libmisoundfx_aidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libqcompostprocbundle.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libqcomvisualizer.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libqcomvoiceprocessing.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libvolumelistener.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so android.hardware.camera.common-V2-ndk.so android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
