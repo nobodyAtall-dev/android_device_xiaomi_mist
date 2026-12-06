@@ -48,6 +48,12 @@ PRODUCT_PACKAGES += \
     update_engine_sideload
 PRODUCT_VENDOR_PROPERTIES += ro.fastbootd.available=true
 
+# Select the GPU drivers shipped with the stock mist vendor.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.egl=adreno \
+    ro.hardware.vulkan=adreno \
+    ro.opengles.version=196610
+
 # Generate the vendor linker configuration with the library exported by stock.
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += $(LOCAL_PATH)/vendor-linker.config.json
 
