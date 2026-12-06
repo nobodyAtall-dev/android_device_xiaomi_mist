@@ -1,2 +1,15 @@
 /dev/dri/card0    u:object_r:graphics_device:s0
 /data/vendor/mediadrm(/.*)?    u:object_r:vendor_mist_widevine_data_file:s0
+
+# UFS partitions used by recovery and the A/B updater.
+/dev/block/platform/soc/1d84000\.ufshc/by-name/misc    u:object_r:misc_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/metadata    u:object_r:metadata_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/super    u:object_r:super_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/userdata    u:object_r:userdata_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/(boot|init_boot|vendor_boot|dtbo|vbmeta|vbmeta_system)_[ab]    u:object_r:boot_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/recovery_[ab]    u:object_r:recovery_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/(abl|aop|aop_config|bluetooth|cpucp|devcfg|dsp|featenabler|hyp|imagefv|keymaster|mdtp|mdtpsecapp|modem|pvmfw|qupfw|qweslicstore|shrm|tz|uefi|uefisecapp|xbl|xbl_ramdump)_[ab]    u:object_r:vendor_mist_ab_firmware_block_device:s0
+
+# UFS disks with the slot GPT entries, and the controller's BSG node.
+/dev/block/platform/soc/1d84000\.ufshc/sd[ae]    u:object_r:vendor_mist_gpt_block_device:s0
+/dev/ufs-bsg0    u:object_r:vendor_mist_ufs_bsg_device:s0

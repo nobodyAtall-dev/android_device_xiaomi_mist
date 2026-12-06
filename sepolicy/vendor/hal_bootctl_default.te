@@ -1,0 +1,23 @@
+type vendor_mist_ab_firmware_block_device, dev_type;
+type vendor_mist_gpt_block_device, dev_type;
+type vendor_mist_ufs_bsg_device, dev_type;
+type vendor_mist_sysfs_ufs_scsi, fs_type, sysfs_type;
+
+# Qualcomm boot control finds slot partitions and edits their GPT attributes.
+allow hal_bootctl_default block_device:dir r_dir_perms;
+allow hal_bootctl_default {
+    boot_block_device
+    recovery_block_device
+    vendor_mist_ab_firmware_block_device
+}:blk_file getattr;
+allow hal_bootctl_default vendor_mist_gpt_block_device:blk_file rw_file_perms;
+
+# Find the two XBL LUNs and select the active one through the UFS controller.
+allow hal_bootctl_default vendor_mist_sysfs_ufs_scsi:dir r_dir_perms;
+allow hal_bootctl_default device:dir r_dir_perms;
+allow hal_bootctl_default vendor_mist_ufs_bsg_device:chr_file { getattr open read write ioctl };
+allowxperm hal_bootctl_default vendor_mist_ufs_bsg_device:chr_file ioctl SG_IO;
+allow hal_bootctl_default self:global_capability_class_set sys_rawio;
+
+# The full-system OTA also carries the dedicated recovery partition.
+allow update_engine recovery_block_device:blk_file rw_file_perms;

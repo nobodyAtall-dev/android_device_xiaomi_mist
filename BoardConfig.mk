@@ -40,6 +40,9 @@ TARGET_KERNEL_CONFIG := gki_defconfig
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL_HEADERS := $(MIST_KERNEL_PATH)/uapi/include/kernel-uapi-headers.tar.gz
 
+# The stock UFS kernel exposes boot LUN selection through BSG.
+$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
+
 # Physical partition lengths from the stock package's GPT tables.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
