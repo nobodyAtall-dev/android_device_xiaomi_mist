@@ -27,3 +27,7 @@ on fs
     wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode 5
     write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
     wait /sys/class/udc/${ro.boot.usbcontroller:-a600000.dwc3} 5
+
+on boot
+    # The A/B installer waits for this service. Recovery starts the hal class only.
+    start vendor.boot-qti
