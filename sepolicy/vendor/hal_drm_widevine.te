@@ -1,0 +1,11 @@
+# The stock Widevine APEX supplies the executable label in its own file contexts.
+type hal_drm_widevine, domain;
+type hal_drm_widevine_exec, exec_type, vendor_file_type, file_type;
+hal_server_domain(hal_drm_widevine, hal_drm)
+init_daemon_domain(hal_drm_widevine)
+
+type vendor_mist_widevine_data_file, file_type, data_file_type;
+allow hal_drm_widevine vendor_mist_widevine_data_file:dir create_dir_perms;
+allow hal_drm_widevine vendor_mist_widevine_data_file:file create_file_perms;
+
+allow hal_drm_widevine { hal_codec2_server hal_omx_server }:fd use;
