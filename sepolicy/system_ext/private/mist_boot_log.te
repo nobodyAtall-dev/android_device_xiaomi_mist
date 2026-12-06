@@ -1,9 +1,9 @@
 # Temporary mist boot diagnostics for userdebug and eng boots.
-userdebug_or_eng(`
-  type mist_boot_log, domain, coredomain;
-  type mist_boot_log_exec, system_file_type, exec_type, file_type;
-  type mist_boot_log_file, file_type;
+type mist_boot_log, domain, coredomain;
+type mist_boot_log_exec, system_file_type, exec_type, file_type;
+type mist_boot_log_file, file_type;
 
+userdebug_or_eng(`
   init_daemon_domain(mist_boot_log)
 
   allow init mist_boot_log_file:dir create_dir_perms;
