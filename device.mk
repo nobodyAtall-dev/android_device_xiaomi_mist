@@ -9,6 +9,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 PRODUCT_SHIPPING_API_LEVEL := 36
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# Temporary early-boot logging for the userdebug bring-up.
+PRODUCT_PACKAGES_DEBUG += mist_boot_log
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/fstab.default:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.default \
     $(LOCAL_PATH)/rootdir/fstab.emmc:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.emmc \

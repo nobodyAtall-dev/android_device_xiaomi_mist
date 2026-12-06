@@ -1,0 +1,13 @@
+# Temporary mist boot diagnostics. Remove after the first successful boot tests.
+on early-init && property:ro.debuggable=1
+    mkdir /metadata/mist-logs 0700 root root
+    restorecon /metadata/mist-logs
+    start mist_boot_log
+
+service mist_boot_log /system_ext/bin/mist_boot_log
+    class core
+    user root
+    group root log
+    capabilities SYSLOG
+    disabled
+    oneshot
