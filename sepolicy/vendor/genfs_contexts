@@ -2,6 +2,8 @@ recovery_only(`
   genfscon proc /sys/kernel/firmware_config/force_sysfs_fallback u:object_r:vendor_mist_recovery_firmware_fallback:s0
   genfscon sysfs /kernel/boot_adsp/boot u:object_r:vendor_mist_recovery_adsp_boot:s0
   genfscon sysfs /devices/platform/soc/a600000.ssusb/mode u:object_r:vendor_mist_recovery_usb_mode:s0
+  genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:sysfs_leds:s0
   genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:sysfs_leds:s0
   genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply u:object_r:sysfs_batteryinfo:s0
+  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/type u:object_r:sysfs_batteryinfo:s0
 ')

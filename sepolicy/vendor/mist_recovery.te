@@ -12,6 +12,12 @@ recovery_only(`
   allow init vendor_mist_recovery_adsp_boot:file { getattr open write };
   allow init vendor_mist_recovery_usb_mode:file { getattr open write };
 
+  # The UI traverses the labeled power-supply directory to read capacity.
+  allow recovery sysfs_batteryinfo:dir search;
+
+  # ueventd restores normal scheduling priority after launching in recovery.
+  allow ueventd self:capability sys_nice;
+
   # Recovery reads previous boot messages and mounts /cache for its logs.
   r_dir_file(recovery, pstorefs)
   allow recovery cache_file:dir mounton;
