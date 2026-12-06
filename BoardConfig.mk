@@ -84,6 +84,7 @@ TARGET_RECOVERY_DENSITY := hdpi
 TARGET_RECOVERY_UI_LIB := librecovery_ui_mist
 BOARD_USES_METADATA_PARTITION := true
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/private
 # TODO(mist): verify userdata block-device size and wrapped-key F2FS mounting
 # with adb shell getprop and adb shell dmesg. The bundled userdata image is
 # 30 GiB and the package GPT leaves the userdata size for provisioning.

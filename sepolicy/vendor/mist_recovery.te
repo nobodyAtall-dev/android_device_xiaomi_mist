@@ -5,6 +5,7 @@ recovery_only(`
   type vendor_mist_recovery_firmware_fallback, fs_type, proc_type;
   type vendor_mist_recovery_adsp_boot, fs_type, sysfs_type;
   type vendor_mist_recovery_usb_mode, fs_type, sysfs_type;
+  type vendor_mist_recovery_ram_block, fs_type, sysfs_type;
 
   allow vendor_mist_recovery_firmware_file self:filesystem associate;
   allow init vendor_mist_recovery_firmware_file:filesystem { getattr mount relabelfrom };
@@ -19,8 +20,8 @@ recovery_only(`
   allow ueventd self:capability sys_nice;
 
   # The recovery volume manager replays block-device uevents during coldboot.
-  allow recovery sysfs_loop:dir r_dir_perms;
-  allow recovery sysfs_loop:file { open write };
+  allow recovery { sysfs_loop vendor_mist_recovery_ram_block }:dir r_dir_perms;
+  allow recovery { sysfs_loop vendor_mist_recovery_ram_block }:file { open write };
 
   # Vendor init reads /bin on the recovery ramdisk during startup.
   allow vendor_init rootfs:dir read;

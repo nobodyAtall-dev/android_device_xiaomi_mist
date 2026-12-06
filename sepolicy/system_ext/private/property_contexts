@@ -1,0 +1,3 @@
+ro.boottime.init.mount.cache  u:object_r:mist_cache_mount_time_prop:s0  exact string
+service.adb.root              u:object_r:mist_adb_root_prop:s0         exact bool
+ro.adb.secure.recovery        u:object_r:mist_recovery_adb_auth_prop:s0 exact bool
