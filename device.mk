@@ -48,6 +48,9 @@ PRODUCT_PACKAGES += \
     update_engine_sideload
 PRODUCT_VENDOR_PROPERTIES += ro.fastbootd.available=true
 
+# SM4450 selects the stock ravelin manifest. Keep any SKU supplied by bootconfig.
+PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
+
 # Select the GPU drivers shipped with the stock mist vendor.
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=adreno \
