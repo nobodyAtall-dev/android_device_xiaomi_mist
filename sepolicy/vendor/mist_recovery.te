@@ -18,11 +18,11 @@ recovery_only(`
   # ueventd restores normal scheduling priority after launching in recovery.
   allow ueventd self:capability sys_nice;
 
-  # Recovery's volume manager replays block-device uevents during coldboot.
+  # The recovery volume manager replays block-device uevents during coldboot.
   allow recovery sysfs_loop:dir r_dir_perms;
   allow recovery sysfs_loop:file { open write };
 
-  # Vendor init reads the recovery ramdisk's /bin directory during startup.
+  # Vendor init reads /bin on the recovery ramdisk during startup.
   allow vendor_init rootfs:dir read;
 
   # Recovery reads previous boot messages and mounts /cache for its logs.
