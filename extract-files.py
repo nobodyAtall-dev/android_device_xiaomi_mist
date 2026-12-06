@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -58,6 +59,52 @@ def load_blob_fixups():
         fixups[f'vendor/etc/vintf/manifest_{sku}.xml'] = blob_fixup().regex_replace(
             r'(?m)^    <sepolicy>\s*<version>202404</version>\s*</sepolicy>\r?\n',
             '',
+        )
+
+    # These stock services defaulted to root. Current init requires an explicit user.
+    implicit_root_services = {
+        'odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc': (
+            'touch-kmsg-init-sh',
+        ),
+        'vendor/etc/init/hw/init.qcom.rc': (
+            'vendor.ssr_setup',
+            'vendor.wigig_supplicant',
+            'dhcpcd_wlan0',
+            'dhcpcd_bond0',
+            'dhcpcd_p2p',
+            'dhcpcd_wigig0',
+            'iprenew_wlan0',
+            'iprenew_bond0',
+            'iprenew_p2p',
+            'iprenew_wigig0',
+            'dhcpcd_bt-pan',
+            'iprenew_bt-pan',
+            'wifi-sdio-on',
+            'qlogd',
+            'vendor.power_off_alarm',
+            'bugreport',
+        ),
+        'vendor/etc/init/hw/init.target.rc': (
+            'vendor.mdm_launcher',
+        ),
+        'vendor/etc/init/init.boot_mode.rc': (
+            'boot_mode',
+        ),
+        'vendor/etc/init/qms.rc': (
+            'vendor.qms',
+        ),
+        'vendor/etc/init/vendor.dpmd.rc': (
+            'vendor.dpmd',
+        ),
+        'vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc': (
+            'svi_on',
+        ),
+    }
+    for path, names in implicit_root_services.items():
+        services = '|'.join(re.escape(name) for name in names)
+        fixups[path] = blob_fixup().regex_replace(
+            rf'(?m)^(service[ \t]+(?:{services})[ \t]+(?:[^\r\n]*\\\r?\n)*[^\r\n]*)(\r?\n)',
+            r'\1\2    user root\2',
         )
     return fixups
 

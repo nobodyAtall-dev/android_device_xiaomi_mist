@@ -328,7 +328,7 @@ odm/etc/init/vendor.xiaomi.hardware.mikeybag.rc|6f8eb9cb759ae097255141d417246429
 odm/etc/init/vendor.xiaomi.hardware.mlipay-service.rc|bbce10522b19f46b00543418a5c81f632ecb07c0
 odm/etc/init/vendor.xiaomi.hardware.mpayjoyca.rc|1821143ec16987fd03dba686ba91a90f5d9acf4a
 odm/etc/init/vendor.xiaomi.hardware.vsimapp-service.rc|1b507c7d88d073a015da77b61b55e3f3dbb9eed8
-odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc|145589868d4db011f364af0ed5522dfca42c0a4b
+odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc|145589868d4db011f364af0ed5522dfca42c0a4b|19ef3f6197d259b00e61c3627b920704953b44da
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc|2dc348fb84e152c93fd3c52a645b9c322a9b54a4
 odm/etc/mdss_dsi_p19_38_0e_0a_mp_video_dphy_mi.xml|630b0ffad8042eaac168756aed5d21dcd6eccde5
 odm/etc/mdss_dsi_p19_38_0e_0a_new_p10_video_dphy_mi.xml|630b0ffad8042eaac168756aed5d21dcd6eccde5
@@ -1133,18 +1133,18 @@ vendor/etc/init/ffu.rc|4c8c108d0be2e90ec49c1a22111b3d8d7fea3444
 vendor/etc/init/fingerprint-odm.rc|321a1139ef9c52a1578a68b12c416f0de204170a
 vendor/etc/init/hostapd.android.rc|d7d29a421ab21762b6e511cedb157f21314c2a01
 vendor/etc/init/hw/init.qcom.factory.rc|6277469b52a42fe0050cc5edcf5cd5f7421ee374
-vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99
+vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|1eff5e08fa6d64533570f07688e602dfd56903a1
 vendor/etc/init/hw/init.qcom.usb.rc|6cf918a4c991b06dba118f85ecbaefa7d7c13fd2
 vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5
 vendor/etc/init/hw/init.qti.kernel.target.rc|3d9f2a69b4cc4ac8a0119667b60f4953db1c4641
 vendor/etc/init/hw/init.qti.ufs.rc|95eae15b3e1def85866edfe617f1ea737dbbbafd
-vendor/etc/init/hw/init.target.rc|1e7ba6ff0564fc6098a57cb9d3c06955c1741dc2
+vendor/etc/init/hw/init.target.rc|1e7ba6ff0564fc6098a57cb9d3c06955c1741dc2|8e4a6673373ca78b503a3d38d0f6fb3049d318cf
 vendor/etc/init/hypsys_vendor.rc|45fcfd8cb77badafa8badee5e578229d716304cc
 vendor/etc/init/ims-dataservice-daemon.rc|bf7f184c8975bd6af457d5b9ec544174bf09a2ab
 vendor/etc/init/ims_rtp_daemon.rc|9eac78a24604733b51492df7454932ef81def2b1
 vendor/etc/init/imsdaemon.rc|18bbe0185cece34299e92a5f4f309b59ea93d684
 vendor/etc/init/init.batterysecret.rc|a0530a00f8fef9b8751a990170a2097e035bf973
-vendor/etc/init/init.boot_mode.rc|10b9e3c9729bff31947fc801df9d795d71830251
+vendor/etc/init/init.boot_mode.rc|10b9e3c9729bff31947fc801df9d795d71830251|0e07ed8dc540f5beb6b02b6aa899ce93a70f0c3a
 vendor/etc/init/init.charge_logger.rc|3406028fc4e0aa6db73e5eec84c1b76d88a758be
 vendor/etc/init/init.embmssl_server.rc|b4111eadbf3cc24fd1b3daed58835576053bc3dd
 vendor/etc/init/init.eu_mode.rc|c0f4b71b21a79fa74c366010830649ed8097b94a
@@ -1180,7 +1180,7 @@ vendor/etc/init/qesdk-secmanager.rc|a09609d0f24b82682add17cd911736d8dc79a10c
 vendor/etc/init/qguard.rc|245d7a6c19f61cb99a84f961e7a230a84f80879a
 vendor/etc/init/qmipriod.debug.rc|94d421875f35fdcb170070f20a221466ad87f97e
 vendor/etc/init/qmipriod.rc|94500dd5dc514fbb506ad8259a69ca57f4db72d6
-vendor/etc/init/qms.rc|19a31bc783dc4845085694d06673a17eed002572
+vendor/etc/init/qms.rc|19a31bc783dc4845085694d06673a17eed002572|890270685362677ba27a34660439a1efc7aaca43
 vendor/etc/init/qseecomd.rc|07e2c9c354d252fcc51612f09f38ccc8e5043fdf
 vendor/etc/init/qspa_vendor.rc;EXTRACT_ONLY|83d1a1d3ac2cbf717ae79303096be2388a1f9df7
 vendor/etc/init/qwesd.rc|e1af363d8301a84db78533e1ef846b061f010de0
@@ -1189,7 +1189,7 @@ vendor/etc/init/shsusrd.rc|22ff980a8daaf62fd091485541a4c8c10fdeb4a9
 vendor/etc/init/snapdragon_services.rc|c7e2edf91f0a2b4f8f7021dc8e4ead4acbd68635
 vendor/etc/init/ssgtzd.rc|4dd5c2fd8cdda2b8b49891d2e39c139c7eb0dce1
 vendor/etc/init/tlpd.rc|a754d37333ca1b47247a61550e40ec3799aed9f2
-vendor/etc/init/vendor.dpmd.rc|005aadea33bb148961bedc7a3e945141438a0f7d
+vendor/etc/init/vendor.dpmd.rc|005aadea33bb148961bedc7a3e945141438a0f7d|94beb4b81d82babac7b4ad17860757582770764a
 vendor/etc/init/vendor.qsap.qapeservice.rc|3f3230102529b8f29726c4c93ed0d8b68e845c6e
 vendor/etc/init/vendor.qti.MemHal-service.rc|377b8d0d3574f3917d05d2bf3858f4fad290eb2a
 vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc|3a330390ac3602715081328839b8c7081d50fc71
@@ -1226,7 +1226,7 @@ vendor/etc/init/vendor.sensors.qesdk.rc|fdcf0074812b9d0193cf5e84860d3be39dfff0d3
 vendor/etc/init/vendor.sensors.sscrpcd.rc|df52901f1ad0fbc97d6070e28896a6be40154814
 vendor/etc/init/vendor.xiaomi.hardware.batteryantiaging-service.rc|07f746eb8524b02830eea20be72aed5d350be789
 vendor/etc/init/vendor.xiaomi.hardware.cld_aidl-service.rc|0542578b7670f511821baaf0d98a1426bbd1c931
-vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc|e8d2057b9e123e729008e85554e6f6af9fa186e4
+vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc|e8d2057b9e123e729008e85554e6f6af9fa186e4|3ce99b5b770a408ebcddd9f563cac5c0cbf9177b
 vendor/etc/init/vendor.xiaomi.hardware.micharge-service.rc|1ad98365ca5b74ca68669023e1bb9b00776025d1
 vendor/etc/init/vendor.xiaomi.hardware.mimd2.rc|d91ce4eacbd1be6d16a2b9ed3b415900040ad20a
 vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc|c14195922f1dda68a9e673b1eac1d2948eac2653
