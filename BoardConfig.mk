@@ -143,6 +143,8 @@ BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/vintf/compatibility_matrix.xml
+
 # Assemble stock SKU manifests here. The extractor keeps these XMLs as source inputs.
 DEVICE_MATRIX_FILE := vendor/xiaomi/mist/proprietary/vendor/etc/vintf/compatibility_matrix.xml
 MIST_VENDOR_VINTF := vendor/xiaomi/mist/proprietary/vendor/etc/vintf
