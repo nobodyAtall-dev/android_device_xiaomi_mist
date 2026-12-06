@@ -79,6 +79,8 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/recovery.fstab
 # Stock recovery and vendor both advertise this MinUI pixel format.
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+# Use the next larger recovery resource set for legible menus on mist.
+TARGET_RECOVERY_DENSITY := hdpi
 BOARD_USES_METADATA_PARTITION := true
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # TODO(mist): verify userdata block-device size and wrapped-key F2FS mounting
