@@ -27,3 +27,12 @@ cc_binary_host {
     licenses: ["mist_unifdef_license"],
     visibility: ["//vendor:__subpackages__"],
 }
+
+cc_library_static {
+    name: "librecovery_ui_mist",
+    defaults: ["recovery_defaults"],
+    recovery_available: true,
+    srcs: ["recovery/mist_device.cpp"],
+    shared_libs: ["librecovery_ui"],
+    visibility: ["//bootable/recovery:__pkg__"],
+}
