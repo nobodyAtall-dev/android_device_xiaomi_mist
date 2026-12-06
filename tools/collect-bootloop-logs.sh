@@ -30,6 +30,10 @@ if adb shell test -r /proc/last_kmsg; then
     adb exec-out cat /proc/last_kmsg >"$audit/previous-kernel.txt" || true
 fi
 
+if command -v python3 >/dev/null && adb shell test -r /dev/block/by-name/rawdump; then
+    python3 "$(dirname "$0")/collect-rawdump-logs.py" "$audit" || true
+fi
+
 # Read the persistent UEFI ring without mounting userdata or writing to logfs.
 mountpoint=$(adb shell 'mktemp -d /tmp/mist-logfs.XXXXXX' | tr -d '\r')
 if [[ ! $mountpoint =~ ^/tmp/mist-logfs\.[[:alnum:]]+$ ]]; then
