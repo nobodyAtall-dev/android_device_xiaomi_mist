@@ -11,4 +11,8 @@ recovery_only(`
   allow init vendor_mist_recovery_firmware_fallback:file { getattr open write };
   allow init vendor_mist_recovery_adsp_boot:file { getattr open write };
   allow init vendor_mist_recovery_usb_mode:file { getattr open write };
+
+  # Recovery reads previous boot messages and mounts /cache for its logs.
+  r_dir_file(recovery, pstorefs)
+  allow recovery cache_file:dir mounton;
 ')

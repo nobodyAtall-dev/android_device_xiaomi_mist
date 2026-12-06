@@ -17,6 +17,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
     $(LOCAL_PATH)/rootdir/charger_fstab.qti:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/charger_fstab.qti
 
+# Recovery leaves services at the default I/O priority. Its cgroup layout
+# does not mount an I/O controller, so NormalIoPriority has no actions.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/recovery-task-profiles.json:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/task_profiles.json
+
 # Recovery ueventd searches /etc/firmware before the modem firmware mount.
 MIST_RECOVERY_TOUCH_FIRMWARE := \
     focaltech_ts_fw_sanxing.bin \
