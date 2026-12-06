@@ -15,7 +15,6 @@ userdebug_or_eng(`
   allow mist_boot_log self:global_capability2_class_set syslog;
   allow mist_boot_log kernel:system syslog_read;
   read_logd(mist_boot_log)
-  read_runtime_log_tags(mist_boot_log)
 
   recovery_only(`
     allow recovery metadata_file:dir search;

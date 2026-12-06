@@ -24,7 +24,7 @@ while :; do
         /system/bin/mv -f "$logs/dmesg.next" "$logs/dmesg.txt"
     fi
     if [ -z "$logger" ] || ! kill -0 "$logger" 2>/dev/null; then
-        /system/bin/logcat -b all -v threadtime -f "$logs/logcat.txt" -r 512 -n 3 \
+        /system/bin/logcat -b main -b system -b radio -b crash -b kernel -v threadtime -f "$logs/logcat.txt" -r 512 -n 3 \
             2>"$logs/logcat-error.txt" &
         logger=$!
     fi
