@@ -22,6 +22,8 @@ recovery_only(`
   # The recovery volume manager replays block-device uevents during coldboot.
   allow recovery { sysfs_loop vendor_mist_recovery_ram_block }:dir r_dir_perms;
   allow recovery { sysfs_loop vendor_mist_recovery_ram_block }:file { open write };
+  allow recovery sysfs_zram:dir { getattr open read search };
+  allow recovery sysfs_zram_uevent:file { open write };
 
   # Vendor init reads /bin on the recovery ramdisk during startup.
   allow vendor_init rootfs:dir read;

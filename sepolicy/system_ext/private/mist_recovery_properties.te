@@ -21,4 +21,6 @@ recovery_only(`
   # adbd evaluates it only when its debug or bootloader check passes.
   set_prop(recovery, mist_recovery_adb_auth_prop)
   get_prop(adbd, mist_recovery_adb_auth_prop)
+
+  get_prop(recovery, aac_drc_prop)
 ')
