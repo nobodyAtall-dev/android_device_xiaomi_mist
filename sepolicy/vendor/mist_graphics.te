@@ -22,7 +22,7 @@ get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_c
 vendor_restricted_prop(vendor_mist_gralloc_logs_prop)
 get_prop(bootanim, vendor_mist_gralloc_logs_prop)
 
-type vendor_mist_qcom_system_heap, dev_type;
+type vendor_mist_qcom_system_heap, dev_type, dmabuf_heap_device_type;
 allow { hal_graphics_allocator_default hal_graphics_composer_default mediacodec } vendor_mist_qcom_system_heap:chr_file r_file_perms;
 allowxperm { hal_graphics_allocator_default hal_graphics_composer_default mediacodec } vendor_mist_qcom_system_heap:chr_file ioctl 0x4800;
 allow hal_graphics_allocator_default sysfs_gpu:file r_file_perms;
