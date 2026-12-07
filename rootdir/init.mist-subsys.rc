@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Keep the vendor's startup triggers and give this script its own entry point.
+service start-subsys /vendor/bin/mist_start_subsys
+    override
+    class main
+    user system
+    group root system
+    disabled
+    oneshot

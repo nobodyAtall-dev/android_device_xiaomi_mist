@@ -46,6 +46,12 @@ sh_binary {
     system_ext_specific: true,
 }
 
+sh_binary {
+    name: "mist_start_subsys",
+    src: "rootdir/mist_start_subsys.sh",
+    vendor: true,
+}
+
 // Stock WLAN firmware lookup uses this alias for the vendor Wi-Fi configuration.
 install_symlink {
     name: "mist_wlan_adrastea_config",
