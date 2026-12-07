@@ -14,17 +14,18 @@ get_prop(bootanim, vendor_mist_display_prop)
 get_prop(vendor_init, vendor_mist_display_prop)
 get_prop(hal_graphics_composer_default, vendor_mist_display_prop)
 get_prop(hal_graphics_allocator_default, vendor_mist_display_prop)
+get_prop({ platform_app system_app }, vendor_mist_display_prop)
 
 # Use the stock allocator path in vendor services and graphics clients.
 vendor_restricted_prop(vendor_mist_snapalloc_prop)
 set_prop(vendor_init, vendor_mist_snapalloc_prop)
 set_prop(vendor_mist_display_boot, vendor_mist_snapalloc_prop)
 get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_snapalloc_prop)
-# App-side mappers must decode the same handles as the vendor allocator.
-get_prop(appdomain, vendor_mist_snapalloc_prop)
+# Framework and app mappers must decode the same handles as the vendor allocator.
+get_prop({ appdomain system_server }, vendor_mist_snapalloc_prop)
 vendor_restricted_prop(vendor_mist_gralloc_logs_prop)
 get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_gralloc_logs_prop)
-get_prop(appdomain, vendor_mist_gralloc_logs_prop)
+get_prop({ appdomain system_server }, vendor_mist_gralloc_logs_prop)
 
 type vendor_mist_qcom_system_heap, dev_type, dmabuf_heap_device_type;
 allow { hal_graphics_allocator_default hal_graphics_composer_default mediacodec } vendor_mist_qcom_system_heap:chr_file r_file_perms;
@@ -72,7 +73,7 @@ get_prop(surfaceflinger, vendor_mist_adreno_prop)
 get_prop(zygote, vendor_mist_adreno_prop)
 get_prop(bootanim, vendor_mist_adreno_prop)
 get_prop({ hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_adreno_prop)
-get_prop(appdomain, vendor_mist_adreno_prop)
+get_prop({ appdomain system_server }, vendor_mist_adreno_prop)
 
 # The color manager also probes panel-specific calibration in persist.
 allow hal_graphics_composer_default vendor_mist_persist_mount:dir search;
@@ -86,8 +87,8 @@ type vendor_mist_qspm_data_file, file_type, data_file_type;
 type vendor_mist_qspm_service, service_manager_type, hal_service_type;
 init_daemon_domain(vendor_mist_qspm)
 binder_use(vendor_mist_qspm)
-binder_call({ surfaceflinger bootanim }, vendor_mist_qspm)
-allow { surfaceflinger bootanim } vendor_mist_qspm_service:service_manager find;
+binder_call({ surfaceflinger bootanim system_server }, vendor_mist_qspm)
+allow { surfaceflinger bootanim system_server } vendor_mist_qspm_service:service_manager find;
 allow vendor_mist_qspm vendor_mist_qspm_service:service_manager { add find };
 allow vendor_mist_qspm vendor_mist_qspm_data_file:dir create_dir_perms;
 allow vendor_mist_qspm vendor_mist_qspm_data_file:file create_file_perms;

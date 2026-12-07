@@ -11,7 +11,8 @@
 /dev/block/platform/soc/1d84000\.ufshc/by-name/(abl|aop|aop_config|bluetooth|cpucp|devcfg|dsp|featenabler|hyp|imagefv|keymaster|mdtp|mdtpsecapp|modem|pvmfw|qupfw|qweslicstore|shrm|tz|uefi|uefisecapp|xbl|xbl_ramdump)_[ab]    u:object_r:vendor_mist_ab_firmware_block_device:s0
 
 # UFS disks with the slot GPT entries, and the controller's BSG node.
-/dev/block/platform/soc/1d84000\.ufshc/sd[ae]    u:object_r:vendor_mist_gpt_block_device:s0
+# The XBL LUNs can enumerate as sdb/sdc or sdb/sdd.
+/dev/block/platform/soc/1d84000\.ufshc/sd[a-e]    u:object_r:vendor_mist_gpt_block_device:s0
 /dev/ufs-bsg0    u:object_r:vendor_mist_ufs_bsg_device:s0
 /dev/0:0:0:49476    u:object_r:vendor_mist_ufs_bsg_device:s0
 

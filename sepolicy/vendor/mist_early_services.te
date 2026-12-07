@@ -264,6 +264,8 @@ type vendor_mist_cacert_app, domain;
 type vendor_mist_cacert_service, service_manager_type, hal_service_type;
 app_domain(vendor_mist_cacert_app)
 binder_use(vendor_mist_cacert_app)
+# Like stock, allow the vendor app to find framework app APIs at startup.
+allow vendor_mist_cacert_app app_api_service:service_manager find;
 add_service(vendor_mist_cacert_app, vendor_mist_cacert_service)
 allow vendor_mist_cacert_app self:qipcrtr_socket create_socket_perms_no_ioctl;
 
