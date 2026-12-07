@@ -38,6 +38,11 @@ get_prop(hal_gatekeeper_default, vendor_mist_gatekeeper_backend_prop)
 allow hal_gatekeeper_default vendor_mist_qsee_heap:chr_file r_file_perms;
 allowxperm hal_gatekeeper_default vendor_mist_qsee_heap:chr_file ioctl 0x4800;
 
+vendor_internal_prop(vendor_mist_usb_controller_prop)
+set_prop(vendor_init, vendor_mist_usb_controller_prop)
+get_prop(hal_usb_default, vendor_mist_usb_controller_prop)
+get_prop(hal_usb_gadget_default, vendor_mist_usb_controller_prop)
+
 type vendor_mist_cp_bitstream_device, dev_type;
 allow mediacodec vendor_mist_cp_bitstream_device:chr_file r_file_perms;
 
@@ -74,6 +79,9 @@ allow rild vendor_mist_radio_data_file:file create_file_perms;
 # Hardware nodes used by the corresponding stock services.
 allow vendor_init nfc_device:chr_file getattr;
 allow hal_bluetooth_default bt_device:chr_file rw_file_perms;
+allow { hal_bluetooth_default hal_gnss_default } self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow hal_sensors_default self:qipcrtr_socket create_socket_perms;
+allowxperm hal_sensors_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
 type vendor_mist_sound_state_sysfs, fs_type, sysfs_type;
 type vendor_mist_agm_device, dev_type;
 allow hal_audio_default vendor_mist_sound_state_sysfs:file rw_file_perms;
@@ -83,6 +91,7 @@ allow hal_audio_default dmabuf_system_heap_device:chr_file r_file_perms;
 get_prop(hal_audio_default, vendor_mist_pd_locator_debug_prop)
 allow { hal_audio_default hal_thermal_default hal_gnss_default } vendor_mist_qcv_sysfs:file r_file_perms;
 r_dir_file(hal_thermal_default, sysfs_thermal)
+allow hal_thermal_default self:netlink_generic_socket create_socket_perms_no_ioctl;
 
 # Qualcomm GNSS binds its HAL endpoint and message queue under this directory.
 type vendor_mist_location_socket, file_type;
@@ -113,13 +122,19 @@ binder_call(hal_vibrator_default, hal_audio_default)
 
 # qcrilNrd aborts during QMI discovery if it cannot create its QRTR socket.
 allow rild self:qipcrtr_socket create_socket_perms;
+allow rild self:tipc_socket create_socket_perms_no_ioctl;
 allowxperm rild self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+get_prop(rild, vendor_mist_pd_locator_debug_prop)
 
 type vendor_mist_radio_aidl_service, service_manager_type, hal_service_type;
 allow rild vendor_mist_radio_aidl_service:service_manager { add find };
 type vendor_mist_radio_socket, file_type;
 allow rild vendor_mist_radio_socket:dir rw_dir_perms;
 allow rild vendor_mist_radio_socket:sock_file create_file_perms;
+allow hal_gnss_default vendor_mist_radio_socket:dir search;
+allow hal_gnss_default vendor_mist_radio_socket:sock_file write;
+allow hal_gnss_default rild:unix_stream_socket connectto;
+hal_client_domain(hal_gnss_default, hal_health)
 
 # Qualcomm's PeripheralManager is a separate vendor Binder server.
 type vendor_mist_per_mgr, domain;
@@ -130,6 +145,7 @@ vendor_internal_prop(vendor_mist_peripheral_prop)
 init_daemon_domain(vendor_mist_per_mgr)
 vndbinder_use(vendor_mist_per_mgr)
 binder_call(rild, vendor_mist_per_mgr)
+binder_call(vendor_mist_per_mgr, rild)
 allow rild vendor_mist_per_mgr_service:service_manager find;
 allow vendor_mist_per_mgr vendor_mist_per_mgr_service:service_manager { add find };
 allow vendor_mist_per_mgr self:qipcrtr_socket create_socket_perms;
@@ -174,6 +190,7 @@ allow vendor_mist_rmt_storage self:{ socket qipcrtr_socket } create_socket_perms
 allowxperm vendor_mist_rmt_storage self:{ socket qipcrtr_socket } ioctl { 0xc300-0xc305 };
 allow vendor_mist_rmt_storage proc_bootconfig:file r_file_perms;
 r_dir_file(vendor_mist_rmt_storage, sysfs_uio)
+r_dir_file(vendor_mist_rmt_storage, vendor_mist_remoteproc_sysfs)
 allow vendor_mist_rmt_storage uio_device:chr_file rw_file_perms;
 allow vendor_mist_rmt_storage block_device:dir r_dir_perms;
 allow vendor_mist_rmt_storage { vendor_mist_modem_efs_device vendor_mist_ssd_block_device }:lnk_file r_file_perms;
@@ -183,7 +200,6 @@ allow vendor_mist_rmt_storage kmsg_device:chr_file w_file_perms;
 # The stock remote-file server uses only the firmware and RFS data paths.
 type vendor_mist_tftp, domain;
 type vendor_mist_tftp_exec, exec_type, vendor_file_type, file_type;
-type vendor_mist_rfs_persist_file, file_type;
 type vendor_mist_rfs_data_file, file_type, data_file_type;
 init_daemon_domain(vendor_mist_tftp)
 wakelock_use(vendor_mist_tftp)
@@ -193,11 +209,21 @@ allow vendor_mist_tftp kmsg_device:chr_file w_file_perms;
 r_dir_file(vendor_mist_tftp, vendor_mist_modem_firmware_file)
 allow vendor_mist_tftp { mnt_vendor_file vendor_mist_persist_mount }:dir search;
 allow vendor_mist_tftp vendor_mist_persist_mount:dir { add_name write };
-type_transition vendor_mist_tftp vendor_mist_persist_mount:dir vendor_mist_rfs_persist_file "rfs";
-type_transition vendor_mist_tftp vendor_mist_persist_mount:dir vendor_mist_rfs_persist_file "hlos_rfs";
-allow vendor_mist_tftp { vendor_mist_rfs_persist_file vendor_mist_rfs_data_file }:dir create_dir_perms;
-allow vendor_mist_tftp { vendor_mist_rfs_persist_file vendor_mist_rfs_data_file }:file create_file_perms;
+type_transition vendor_mist_tftp vendor_mist_persist_mount:dir vendor_persist_rfs_file "rfs";
+type_transition vendor_mist_tftp vendor_mist_persist_mount:dir vendor_persist_rfs_shared_hlos_file "hlos_rfs";
+allow vendor_mist_tftp { vendor_persist_rfs_file vendor_persist_rfs_shared_hlos_file vendor_mist_rfs_data_file }:dir create_dir_perms;
+allow vendor_mist_tftp { vendor_persist_rfs_file vendor_persist_rfs_shared_hlos_file vendor_mist_rfs_data_file }:file create_file_perms;
 allow vendor_init vendor_mist_rfs_data_file:dir create_dir_perms;
+
+# The stock power HAL looks up Qualcomm's vendor performance service.
+type vendor_mist_perf, domain;
+type vendor_mist_perf_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_perf_service, service_manager_type, hal_service_type;
+init_daemon_domain(vendor_mist_perf)
+binder_use(vendor_mist_perf)
+add_service(vendor_mist_perf, vendor_mist_perf_service)
+allow hal_power_default vendor_mist_perf_service:service_manager find;
+binder_call(hal_power_default, vendor_mist_perf)
 
 vendor_internal_prop(vendor_mist_bt_soc_prop)
 set_prop(hal_bluetooth_default, vendor_mist_bt_soc_prop)

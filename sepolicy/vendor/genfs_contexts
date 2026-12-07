@@ -18,6 +18,7 @@ genfscon sysfs /devices/soc0/soc_id u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/gpu u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/video u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/camera u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/display u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/chip_id u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
@@ -35,7 +36,7 @@ genfscon sysfs /devices/soc0/num_subset_parts u:object_r:vendor_mist_qcv_sysfs:s
 
 not_recovery(`
   genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:vendor_mist_panel_sysfs:s0
-  genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:vendor_mist_panel_sysfs:s0
+  genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:vendor_mist_panel_brightness_sysfs:s0
   genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply u:object_r:sysfs_batteryinfo:s0
 ')
 genfscon sysfs /devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpu_model u:object_r:sysfs_gpu:s0

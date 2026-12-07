@@ -10,6 +10,8 @@ vendor.sys.listeners.registered    u:object_r:vendor_mist_tee_listener_prop:s0 e
 vendor.keymint.retry_timer    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
+vendor.usb.controller        u:object_r:vendor_mist_usb_controller_prop:s0 exact string
+vendor.usb.use_gadget_hal    u:object_r:vendor_mist_usb_controller_prop:s0 exact bool
 vendor.media.system.build_codename    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.media.target.version    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.media.target_variant    u:object_r:vendor_mist_video_prop:s0 exact string
@@ -25,6 +27,7 @@ vendor.gralloc.enable_snapalloc    u:object_r:vendor_mist_snapalloc_prop:s0 exac
 vendor.gralloc.enable_logs         u:object_r:vendor_mist_gralloc_logs_prop:s0 exact
 vendor.debug.egl.profiler           u:object_r:vendor_mist_adreno_prop:s0 exact
 vendor.debug.egl.changepixelformat  u:object_r:vendor_mist_adreno_prop:s0 exact
+vendor.debug.egl.swapinterval       u:object_r:vendor_mist_adreno_prop:s0 exact
 vendor.debug.prerotation.disable    u:object_r:vendor_mist_adreno_prop:s0 exact
 ro.vendor.graphics.memory           u:object_r:vendor_mist_adreno_prop:s0 exact
 vendor.radio.db_state               u:object_r:vendor_mist_radio_db_prop:s0 exact
@@ -36,6 +39,8 @@ persist.vendor.radio.stack_id_1          u:object_r:vendor_mist_radio_db_prop:s0
 vendor.radio.qcril_pre_init_lock_held    u:object_r:vendor_mist_radio_db_prop:s0 exact
 ro.vendor.radio.manufacturer_id          u:object_r:vendor_mist_radio_db_prop:s0 exact
 ro.vendor.radio.hal_chip_id               u:object_r:vendor_mist_radio_db_prop:s0 exact
+ro.vendor.radio.bp_chip_id                u:object_r:vendor_mist_radio_db_prop:s0 exact
+persist.vendor.net.doxlat                u:object_r:vendor_mist_radio_db_prop:s0 exact
 persist.vendor.delta_time.enable         u:object_r:vendor_mist_time_prop:s0 exact
 vendor.debug.time_services.enable        u:object_r:vendor_mist_time_prop:s0 exact
 persist.vendor.qcom.bluetooth.soc        u:object_r:vendor_mist_bt_soc_prop:s0 exact

@@ -79,6 +79,11 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Select the hardware Gatekeeper service enabled by the stock Mist vendor.
 PRODUCT_VENDOR_PROPERTIES += vendor.gatekeeper.is_security_level_spu=0
 
+# The stock gadget HAL needs the controller name before the HAL class starts.
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.usb.controller=a600000.dwc3 \
+    vendor.usb.use_gadget_hal=1
+
 # Use the checkout's schema and configuration packages at their standard paths.
 # TODO(mist): verify stock Bluetooth audio and USB compositions with these inputs.
 PRODUCT_PACKAGES += \

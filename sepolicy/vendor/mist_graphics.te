@@ -10,6 +10,7 @@ set_prop(vendor_mist_display_boot, vendor_mist_display_prop)
 
 vendor_restricted_prop(vendor_mist_display_prop)
 get_prop(surfaceflinger, vendor_mist_display_prop)
+get_prop(bootanim, vendor_mist_display_prop)
 get_prop(vendor_init, vendor_mist_display_prop)
 get_prop(hal_graphics_composer_default, vendor_mist_display_prop)
 get_prop(hal_graphics_allocator_default, vendor_mist_display_prop)
@@ -49,12 +50,14 @@ type vendor_mist_display_data_file, file_type, data_file_type;
 type vendor_mist_display_socket, file_type;
 type vendor_mist_membuf_device, dev_type;
 type vendor_mist_panel_sysfs, fs_type, sysfs_type;
+type vendor_mist_panel_brightness_sysfs, fs_type, sysfs_type;
 allow hal_graphics_composer_default vendor_mist_display_data_file:dir create_dir_perms;
 allow hal_graphics_composer_default vendor_mist_display_data_file:file create_file_perms;
 allow init vendor_mist_display_socket:sock_file create_file_perms;
 allow hal_graphics_composer_default vendor_mist_display_socket:sock_file write;
 allow { hal_graphics_composer_default mediacodec } vendor_mist_membuf_device:chr_file r_file_perms;
 allow hal_graphics_composer_default vendor_mist_panel_sysfs:file r_file_perms;
+allow hal_graphics_composer_default vendor_mist_panel_brightness_sysfs:file rw_file_perms;
 allow hal_graphics_composer_default vendor_mist_qcv_sysfs:file r_file_perms;
 allow hal_graphics_composer_default { mnt_vendor_file oemfs }:dir search;
 allow hal_graphics_composer_default self:qipcrtr_socket create_socket_perms;
@@ -79,8 +82,8 @@ type vendor_mist_qspm_data_file, file_type, data_file_type;
 type vendor_mist_qspm_service, service_manager_type, hal_service_type;
 init_daemon_domain(vendor_mist_qspm)
 binder_use(vendor_mist_qspm)
-binder_call(surfaceflinger, vendor_mist_qspm)
-allow surfaceflinger vendor_mist_qspm_service:service_manager find;
+binder_call({ surfaceflinger bootanim }, vendor_mist_qspm)
+allow { surfaceflinger bootanim } vendor_mist_qspm_service:service_manager find;
 allow vendor_mist_qspm vendor_mist_qspm_service:service_manager { add find };
 allow vendor_mist_qspm vendor_mist_qspm_data_file:dir create_dir_perms;
 allow vendor_mist_qspm vendor_mist_qspm_data_file:file create_file_perms;
