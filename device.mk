@@ -71,6 +71,15 @@ PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
 # TODO(mist): verify the display density on stock. Use Sky's 440 dpi for bring-up.
 PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=440
 
+# Match the ART heap configuration shipped on Mist.
+PRODUCT_SYSTEM_PROPERTIES += \
+    dalvik.vm.heapstartsize=8m \
+    dalvik.vm.heapsize=512m \
+    dalvik.vm.heapgrowthlimit=256m \
+    dalvik.vm.heaptargetutilization=0.75 \
+    dalvik.vm.heapminfree=2m \
+    dalvik.vm.heapmaxfree=8m
+
 # Select the GPU drivers shipped with the stock mist vendor.
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=adreno \

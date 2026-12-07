@@ -237,6 +237,8 @@ binder_call(hal_power_default, vendor_mist_perf)
 type vendor_mist_cnss, domain;
 type vendor_mist_cnss_exec, exec_type, vendor_file_type, file_type;
 type vendor_mist_cnss_data_file, file_type, data_file_type;
+type vendor_mist_wlan_device, dev_type;
+allow hal_wifi_default vendor_mist_wlan_device:chr_file rw_file_perms;
 init_daemon_domain(vendor_mist_cnss)
 net_domain(vendor_mist_cnss)
 vndbinder_use(vendor_mist_cnss)
@@ -256,6 +258,14 @@ allow vendor_mist_cnss vendor_mist_cnss_data_file:dir create_dir_perms;
 allow vendor_mist_cnss vendor_mist_cnss_data_file:{ file sock_file } create_file_perms;
 allow vendor_init vendor_mist_cnss_data_file:dir create_dir_perms;
 allow { hal_wifi_default hal_wifi_supplicant_default hal_wifi_hostapd_default } vendor_mist_cnss_data_file:dir search;
+
+# The stock vendor package runs under its dedicated OEM UID.
+type vendor_mist_cacert_app, domain;
+type vendor_mist_cacert_service, service_manager_type, hal_service_type;
+app_domain(vendor_mist_cacert_app)
+binder_use(vendor_mist_cacert_app)
+add_service(vendor_mist_cacert_app, vendor_mist_cacert_service)
+allow vendor_mist_cacert_app self:qipcrtr_socket create_socket_perms_no_ioctl;
 
 vendor_internal_prop(vendor_mist_bt_soc_prop)
 set_prop(hal_bluetooth_default, vendor_mist_bt_soc_prop)

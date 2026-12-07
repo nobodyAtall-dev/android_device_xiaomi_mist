@@ -127,6 +127,7 @@
 /vendor/bin/tftp_server                       u:object_r:vendor_mist_tftp_exec:s0
 /vendor/bin/mist_start_subsys                 u:object_r:vendor_mist_start_subsys_exec:s0
 /vendor/bin/cnss-daemon                       u:object_r:vendor_mist_cnss_exec:s0
+/dev/wlan                                     u:object_r:vendor_mist_wlan_device:s0
 /data/vendor/wifi                          -d u:object_r:vendor_mist_cnss_data_file:s0
 /data/vendor/wifi/(sockets(/.*)?|wlfw_cal_[^/]+|iotap_ps\.bin)    u:object_r:vendor_mist_cnss_data_file:s0
 /vendor/bin/hw/vendor\.qti\.hardware\.perf2-hal-service    u:object_r:vendor_mist_perf_exec:s0
