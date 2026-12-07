@@ -91,8 +91,35 @@ def stock_init_replacements():
          r'\1u:r:vendor_mist_qcv:s0\2'),
     )
     changes['vendor/bin/system_dlkm_modprobe.sh'] = (
-        (r'(?m)^for dir in \$\{SYSTEM_DLKM_DIR\} ;$', 'for dir in "${SYSTEM_DLKM_DIR}" "${SYSTEM_DLKM_DIR}"/* ;'),
-        (r'\$\{dir\}/\*/modules\.load', r'"${dir}/modules.load"'),
-        (r'\$\{dir\}/\*/', r'"${dir}/"'),
+        (r'(?ms)^SYSTEM_DLKM_DIR=.*\Z', '''# Let Android modprobe read the module list and dependency files directly.
+for dir in /system_dlkm/lib/modules /system_dlkm/lib/modules/*; do
+    if [ -s "$dir/modules.load" ]; then
+        exec /vendor/bin/modprobe -b -s --all="$dir/modules.load"
+    fi
+done
+echo "gki.modprobe: no nonempty system_dlkm modules.load" >&2
+exit 1
+'''),
+    )
+    changes['vendor/bin/vendor_modprobe.sh'] = (
+        (r'(?ms)^VENDOR_DIR=.*\Z', '''# Android modprobe reads modules.load, modules.dep, and modules.blocklist.
+for dir in /vendor_dlkm/lib/modules /vendor/lib/modules; do
+    if [ ! -s "$dir/modules.load" ]; then
+        continue
+    fi
+    if ! /vendor/bin/modprobe -b -s --all="$dir/modules.load"; then
+        # As on stock, allow individual module failures after the first load.
+        if ! read -r first_module < "$dir/modules.load" || [ -z "$first_module" ] ||
+            ! /vendor/bin/modprobe -b -s -d "$dir" "$first_module"; then
+            echo "vendor.modprobe: unable to load first module from $dir/modules.load" >&2
+            exit 1
+        fi
+        echo "vendor.modprobe: some modules failed to load from $dir/modules.load" >&2
+    fi
+    exec /vendor/bin/setprop vendor.all.modules.ready 1
+done
+echo "vendor.modprobe: no nonempty vendor_dlkm modules.load" >&2
+exit 1
+'''),
     )
     return changes

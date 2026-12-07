@@ -4,8 +4,11 @@ vendor_restricted_prop(vendor_mist_modules_ready_prop)
 # Both stock init services explicitly run as vendor_modprobe.
 domain_trans(init, vendor_mist_modprobe_exec, vendor_modprobe)
 allow vendor_modprobe vendor_shell_exec:file rx_file_perms;
-# The stock scripts also resolve commands such as grep through /system/bin.
-allow vendor_modprobe { toolbox_exec vendor_toolbox_exec }:file rx_file_perms;
+allow vendor_modprobe vendor_toolbox_exec:file rx_file_perms;
 allow vendor_modprobe system_dlkm_file:system module_load;
 r_dir_file(vendor_modprobe, system_dlkm_file)
 set_prop(vendor_modprobe, vendor_mist_modules_ready_prop)
+
+userdebug_or_eng(`
+  allow vendor_modprobe kmsg_debug_device:chr_file write;
+')

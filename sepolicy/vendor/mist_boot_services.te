@@ -5,6 +5,8 @@ type vendor_mist_persist_mount, file_type;
 type vendor_mist_qmcs_file, file_type, contextmount_type, vendor_file_type;
 
 allow fsck { vendor_mist_persist_block_device vendor_mist_qmcs_block_device }:blk_file rw_file_perms;
+# At mount_all --early, the persist and QMCS targets still have the tmpfs mount-point label.
+allow init mnt_vendor_file:dir mounton;
 allow init { vendor_mist_persist_mount vendor_mist_qmcs_file }:dir mounton;
 allow init vendor_mist_qmcs_file:filesystem { getattr mount unmount relabelfrom };
 allow vendor_mist_qmcs_file self:filesystem associate;
