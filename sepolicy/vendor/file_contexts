@@ -17,6 +17,9 @@
 # Stock hardware nodes and executable paths used during Android boot.
 /dev/kgsl-3d0    u:object_r:gpu_device:s0
 /dev/qseecom    u:object_r:tee_device:s0
+/vendor/bin/(system_dlkm_modprobe|vendor_modprobe)\.sh    u:object_r:vendor_mist_modprobe_exec:s0
+/vendor/firmware_mnt    -d    u:object_r:vendor_mist_modem_firmware_file:s0
+/vendor/bt_firmware    -d    u:object_r:vendor_mist_bt_firmware_file:s0
 /vendor/bin/qseecomd    u:object_r:tee_exec:s0
 /vendor/bin/hw/android\.hardware\.boot-service\.qti    u:object_r:hal_bootctl_default_exec:s0
 /vendor/bin/hw/vendor\.qti\.hardware\.display\.composer-service    u:object_r:hal_graphics_composer_default_exec:s0

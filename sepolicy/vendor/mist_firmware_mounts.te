@@ -1,0 +1,11 @@
+# Labels for the two read-only VFAT mounts in mist's Android fstabs.
+type vendor_mist_modem_firmware_file, file_type, contextmount_type, vendor_file_type;
+type vendor_mist_bt_firmware_file, file_type, contextmount_type, vendor_file_type;
+
+allow { vendor_mist_modem_firmware_file vendor_mist_bt_firmware_file } self:filesystem associate;
+allow init { vendor_mist_modem_firmware_file vendor_mist_bt_firmware_file }:filesystem { getattr mount relabelfrom };
+allow init { vendor_mist_modem_firmware_file vendor_mist_bt_firmware_file }:dir mounton;
+
+r_dir_file(kernel, vendor_mist_modem_firmware_file)
+r_dir_file(ueventd, vendor_mist_modem_firmware_file)
+r_dir_file(hal_bluetooth_default, vendor_mist_bt_firmware_file)
