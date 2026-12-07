@@ -33,8 +33,11 @@ set_prop(vendor_init, vendor_mist_video_prop)
 get_prop(mediacodec, vendor_mist_video_prop)
 
 vendor_internal_prop(vendor_mist_gatekeeper_backend_prop)
-get_prop(vendor_init, vendor_mist_gatekeeper_backend_prop)
+set_prop(vendor_init, vendor_mist_gatekeeper_backend_prop)
 get_prop(hal_gatekeeper_default, vendor_mist_gatekeeper_backend_prop)
+
+type vendor_mist_cp_bitstream_device, dev_type;
+allow mediacodec vendor_mist_cp_bitstream_device:chr_file r_file_perms;
 
 type vendor_mist_ipa_device, dev_type;
 type vendor_mist_ipa_data_file, file_type, data_file_type;
@@ -74,7 +77,16 @@ type vendor_mist_agm_device, dev_type;
 allow hal_audio_default vendor_mist_sound_state_sysfs:file rw_file_perms;
 allow hal_audio_default vendor_mist_agm_device:chr_file rw_file_perms;
 allow hal_audio_default self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow hal_audio_default dmabuf_system_heap_device:chr_file r_file_perms;
+get_prop(hal_audio_default, vendor_mist_pd_locator_debug_prop)
 allow { hal_audio_default hal_thermal_default hal_gnss_default } vendor_mist_qcv_sysfs:file r_file_perms;
+allow hal_thermal_default sysfs_thermal:dir r_dir_perms;
+
+# Qualcomm GNSS binds its HAL endpoint and message queue under this directory.
+type vendor_mist_location_socket, file_type;
+allow vendor_init vendor_mist_location_socket:dir create_dir_perms;
+allow hal_gnss_default vendor_mist_location_socket:dir rw_dir_perms;
+allow hal_gnss_default vendor_mist_location_socket:sock_file create_file_perms;
 
 type vendor_mist_ipacm_socket, file_type;
 allow init vendor_mist_ipacm_socket:sock_file create_file_perms;

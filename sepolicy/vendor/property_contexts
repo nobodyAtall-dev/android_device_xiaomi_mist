@@ -21,7 +21,10 @@ vendor.netflix.bsp_rev    u:object_r:vendor_mist_video_prop:s0 exact string
 # Settings applied by the stock Qualcomm display boot script.
 vendor.display.    u:object_r:vendor_mist_display_prop:s0 prefix
 vendor.gralloc.    u:object_r:vendor_mist_display_prop:s0 prefix
+vendor.gralloc.enable_snapalloc    u:object_r:vendor_mist_snapalloc_prop:s0 exact bool
+vendor.gralloc.enable_logs         u:object_r:vendor_mist_gralloc_logs_prop:s0 exact
 vendor.debug.egl.profiler           u:object_r:vendor_mist_adreno_prop:s0 exact
+vendor.debug.egl.changepixelformat  u:object_r:vendor_mist_adreno_prop:s0 exact
 vendor.debug.prerotation.disable    u:object_r:vendor_mist_adreno_prop:s0 exact
 ro.vendor.graphics.memory           u:object_r:vendor_mist_adreno_prop:s0 exact
 vendor.radio.db_state               u:object_r:vendor_mist_radio_db_prop:s0 exact
