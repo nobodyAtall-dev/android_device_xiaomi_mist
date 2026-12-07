@@ -130,3 +130,4 @@
 /vendor/bin/time_daemon                      u:object_r:vendor_mist_time_daemon_exec:s0
 /data/vendor/time(/.*)?                      u:object_r:vendor_mist_time_data_file:s0
 /dev/smem_log                                u:object_r:vendor_mist_smem_log_device:s0
+/vendor/bin/hw/vendor\.qti\.hardware\.display\.color-service    u:object_r:vendor_mist_display_color_exec:s0

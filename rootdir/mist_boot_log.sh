@@ -33,30 +33,54 @@ save_dmesg() {
     /system/bin/sync
 }
 
-# Keep startup captures separate from the logs that roll over during a hang.
-# Bound the startup log on the 64 MiB metadata partition. If the cap is reached,
-# the beginning stays intact and the normal rotating log continues separately.
-/system/bin/rm -f "$logs"/dmesg-early-*.txt "$logs/logcat-early.txt"
+# Preserve raw startup, continuous high-priority messages and the latest raw
+# log separately. Bound each stream for mist's 64 MiB metadata partition.
+# Remove only captures from the previous boot so every file has one boot ID.
+/system/bin/rm -f "$logs"/dmesg-early-*.txt "$logs"/dmesg.next "$logs"/dmesg.txt \
+    "$logs"/logcat-early.txt "$logs"/logcat.txt "$logs"/logcat.txt.[123] \
+    "$logs"/logcat-warnings.txt "$logs"/logcat-warnings.txt.[12] \
+    "$logs"/logcat-warnings-error.txt "$logs"/logcat-dsp.txt "$logs"/logcat-dsp.txt.1 \
+    "$logs"/logcat-dsp-error.txt
 save_dmesg 0
+
+record_logcat() {
+    exec /system/bin/logcat -b main -b system -b radio -b crash -b events \
+        -v threadtime -v printable "$@"
+}
+
 (
-    ulimit -f 16384 || exit 1
-    exec /system/bin/logcat -b main -b system -b radio -b crash -v threadtime \
-        -f "$logs/logcat-early.txt"
+    # mksh uses 512-byte units for the file-size limit.
+    ulimit -f 8192 || exit 1
+    record_logcat -f "$logs/logcat-early.txt"
 ) 2>"$logs/logcat-early-error.txt" &
 early_logger=$!
 
 elapsed=0
-logger=
+raw_logger=
+warning_logger=
+dsp_logger=
 while :; do
-    if [ -z "$logger" ] || ! kill -0 "$logger" 2>/dev/null; then
-        /system/bin/logcat -b main -b system -b radio -b crash -v threadtime -f "$logs/logcat.txt" -r 512 -n 3 \
+    if [ -z "$raw_logger" ] || ! kill -0 "$raw_logger" 2>/dev/null; then
+        record_logcat -f "$logs/logcat.txt" -r 512 -n 3 \
             2>"$logs/logcat-error.txt" &
-        logger=$!
+        raw_logger=$!
+    fi
+    if [ -z "$warning_logger" ] || ! kill -0 "$warning_logger" 2>/dev/null; then
+        record_logcat -f "$logs/logcat-warnings.txt" -r 2048 -n 2 \
+            '*:W' audioadsprpcd:S sscrpcd:S \
+            2>"$logs/logcat-warnings-error.txt" &
+        warning_logger=$!
+    fi
+    # Keep the noisy DSP streams without letting them evict other failures.
+    if [ -z "$dsp_logger" ] || ! kill -0 "$dsp_logger" 2>/dev/null; then
+        record_logcat -f "$logs/logcat-dsp.txt" -r 384 -n 1 \
+            '*:S' audioadsprpcd:W sscrpcd:W 2>"$logs/logcat-dsp-error.txt" &
+        dsp_logger=$!
     fi
     /system/bin/sleep 2
     elapsed=$((elapsed + 2))
     case "$elapsed" in
-        4|10|20|30) save_dmesg "$elapsed" ;;
+        4|10|30) save_dmesg "$elapsed" ;;
         *) save_dmesg ;;
     esac
     if [ "$elapsed" -eq 30 ]; then

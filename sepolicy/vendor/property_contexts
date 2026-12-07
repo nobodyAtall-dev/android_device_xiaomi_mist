@@ -34,3 +34,4 @@ ro.vendor.radio.manufacturer_id          u:object_r:vendor_mist_radio_db_prop:s0
 ro.vendor.radio.hal_chip_id               u:object_r:vendor_mist_radio_db_prop:s0 exact
 persist.vendor.delta_time.enable         u:object_r:vendor_mist_time_prop:s0 exact
 vendor.debug.time_services.enable        u:object_r:vendor_mist_time_prop:s0 exact
+persist.vendor.qcom.bluetooth.soc        u:object_r:vendor_mist_bt_soc_prop:s0 exact

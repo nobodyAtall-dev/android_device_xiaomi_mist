@@ -133,3 +133,10 @@ get_prop(vendor_mist_time_daemon, vendor_mist_time_prop)
 # Init writes the vendor mempool PID requested by the stock service definition.
 type vendor_mist_mempool_sysfs, fs_type, sysfs_type;
 allow init vendor_mist_mempool_sysfs:file { getattr open write };
+
+type vendor_mist_remoteproc_sysfs, fs_type, sysfs_type;
+allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:dir r_dir_perms;
+allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:lnk_file r_file_perms;
+
+vendor_internal_prop(vendor_mist_bt_soc_prop)
+set_prop(hal_bluetooth_default, vendor_mist_bt_soc_prop)

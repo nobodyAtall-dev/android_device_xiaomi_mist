@@ -51,7 +51,7 @@ get_prop(zygote, vendor_mist_adreno_prop)
 
 # The color manager also probes panel-specific calibration in persist.
 allow hal_graphics_composer_default vendor_mist_persist_mount:dir search;
-allow hal_graphics_composer_default vendor_persist_display_file:dir search;
+allow hal_graphics_composer_default vendor_persist_display_file:dir r_dir_perms;
 allow hal_graphics_composer_default vendor_persist_display_file:file r_file_perms;
 
 # The stock Adreno profiles client looks up the QSPM AIDL service.
@@ -66,3 +66,15 @@ allow surfaceflinger vendor_mist_qspm_service:service_manager find;
 allow vendor_mist_qspm vendor_mist_qspm_service:service_manager { add find };
 allow vendor_mist_qspm vendor_mist_qspm_data_file:dir create_dir_perms;
 allow vendor_mist_qspm vendor_mist_qspm_data_file:file create_file_perms;
+
+# The stock QTI color and post-processing AIDL services run in one process.
+type vendor_mist_display_color, domain;
+type vendor_mist_display_color_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_display_color_service, service_manager_type, hal_service_type;
+init_daemon_domain(vendor_mist_display_color)
+binder_use(vendor_mist_display_color)
+vndbinder_use(vendor_mist_display_color)
+binder_call(vendor_mist_display_color, hal_graphics_composer_default)
+allow vendor_mist_display_color vendor_mist_display_color_service:service_manager { add find };
+allow vendor_mist_display_color vendor_mist_qdisplay_service:service_manager find;
+unix_socket_connect(vendor_mist_display_color, vendor_mist_display, hal_graphics_composer_default)

@@ -10,7 +10,7 @@ vendor/bin/hw/android.hardware.sensors-service.multihal android.hardware.sensors
 vendor/bin/hw/android.hardware.wifi-service android.hardware.wifi-V2-ndk.so
 vendor/bin/hw/hostapd android.hardware.wifi.common-V1-ndk.so
 vendor/bin/hw/vendor.qti.hardware.display.allocator-service android.hardware.graphics.allocator-V2-ndk.so
-vendor/bin/hw/vendor.qti.hardware.display.composer-service android.hardware.graphics.allocator-V2-ndk.so
+vendor/bin/hw/vendor.qti.hardware.display.composer-service android.hardware.graphics.allocator-V2-ndk.so libtinyxml2.so
 vendor/bin/hw/wpa_supplicant android.hardware.wifi.supplicant-V3-ndk.so
 vendor/bin/lowi-server libprotobuf-cpp-lite-21.12.so
 vendor/bin/qcc-vendor libprotobuf-cpp-lite-21.12.so
@@ -64,7 +64,7 @@ vendor/lib64/libcamera2ndk_vendor_mist.so android.frameworks.cameraservice.devic
 vendor/lib64/libcamximageformatutils.so android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
 vendor/lib64/libcne.so android.hardware.wifi.supplicant-V3-ndk.so
 vendor/lib64/libdmap_consent_sdk.so libprotobuf-cpp-lite-21.12.so
-vendor/lib64/libdpps.so android.frameworks.sensorservice-V1-ndk.so
+vendor/lib64/libdpps.so android.frameworks.sensorservice-V1-ndk.so libtinyxml2.so
 vendor/lib64/libgrallocutils.so android.hardware.graphics.allocator-V2-ndk.so
 vendor/lib64/libhal-sensor.so libsensorndkbridge.so
 vendor/lib64/libizat_core.so libprotobuf-cpp-lite-21.12.so
@@ -92,6 +92,7 @@ vendor/lib64/libqtigefar.so android.hardware.audio.core-V1-ndk.so android.media.
 vendor/lib64/libqtiidentitycredential.so android.hardware.security.keymint-V2-ndk.so
 vendor/lib64/libsensorcal.so libprotobuf-cpp-lite-21.12.so
 vendor/lib64/libsensorndkbridge_mist.so android.frameworks.sensorservice-V1-ndk.so android.hardware.sensors-V2-ndk.so
+vendor/lib64/libsnapdragoncolor-manager.so libtinyxml2.so
 vendor/lib64/libsnsapi.so libprotobuf-cpp-lite-21.12.so
 vendor/lib64/libsnsdiaglog.so libprotobuf-cpp-lite-21.12.so
 vendor/lib64/libspukeymint.so android.hardware.security.sharedsecret-V2-ndk.so

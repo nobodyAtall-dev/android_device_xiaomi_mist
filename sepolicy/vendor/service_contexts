@@ -35,3 +35,7 @@ vendor.qti.hardware.radio.uim_remote_client.IUimRemoteServiceClient/uimRemoteCli
 vendor.qti.hardware.radio.uim_remote_client.IUimRemoteServiceClient/uimRemoteClient1           u:object_r:vendor_mist_radio_aidl_service:s0
 vendor.qti.hardware.radio.uim_remote_server.IUimRemoteServiceServer/uimRemoteServer0           u:object_r:vendor_mist_radio_aidl_service:s0
 vendor.qti.hardware.radio.uim_remote_server.IUimRemoteServiceServer/uimRemoteServer1           u:object_r:vendor_mist_radio_aidl_service:s0
+
+# Color and post-processing instances already declared in the stock VINTF manifest.
+vendor.qti.hardware.display.color.IDisplayColor/default         u:object_r:vendor_mist_display_color_service:s0
+vendor.qti.hardware.display.postproc.IDisplayPostproc/default    u:object_r:vendor_mist_display_color_service:s0
