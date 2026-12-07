@@ -31,4 +31,9 @@ recovery_only(`
   # Recovery reads previous boot messages and mounts /cache for its logs.
   r_dir_file(recovery, pstorefs)
   allow recovery cache_file:dir mounton;
+
+  # Recovery recreates the snapshot lock directory after formatting metadata.
+  allow recovery metadata_file:dir { search write add_name };
+  allow recovery ota_metadata_file:dir create_dir_perms;
+  type_transition recovery metadata_file:dir ota_metadata_file "ota";
 ')
