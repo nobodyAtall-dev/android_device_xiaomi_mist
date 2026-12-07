@@ -30,6 +30,11 @@ allow vendor_mist_qti_media { vendor_shell_exec vendor_toolbox_exec toolbox_exec
 allow vendor_mist_qti_media vendor_mist_qcv_sysfs:file r_file_perms;
 set_prop(vendor_mist_qti_media, vendor_mist_video_prop)
 set_prop(vendor_init, vendor_mist_video_prop)
+get_prop(mediacodec, vendor_mist_video_prop)
+
+vendor_internal_prop(vendor_mist_gatekeeper_backend_prop)
+get_prop(vendor_init, vendor_mist_gatekeeper_backend_prop)
+get_prop(hal_gatekeeper_default, vendor_mist_gatekeeper_backend_prop)
 
 type vendor_mist_ipa_device, dev_type;
 type vendor_mist_ipa_data_file, file_type, data_file_type;
@@ -65,8 +70,11 @@ allow rild vendor_mist_radio_data_file:file create_file_perms;
 allow vendor_init nfc_device:chr_file getattr;
 allow hal_bluetooth_default bt_device:chr_file rw_file_perms;
 type vendor_mist_sound_state_sysfs, fs_type, sysfs_type;
+type vendor_mist_agm_device, dev_type;
 allow hal_audio_default vendor_mist_sound_state_sysfs:file rw_file_perms;
-allow { hal_thermal_default hal_gnss_default } vendor_mist_qcv_sysfs:file r_file_perms;
+allow hal_audio_default vendor_mist_agm_device:chr_file rw_file_perms;
+allow hal_audio_default self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow { hal_audio_default hal_thermal_default hal_gnss_default } vendor_mist_qcv_sysfs:file r_file_perms;
 
 type vendor_mist_ipacm_socket, file_type;
 allow init vendor_mist_ipacm_socket:sock_file create_file_perms;
@@ -138,6 +146,7 @@ allow init vendor_mist_mempool_sysfs:file { getattr open write };
 type vendor_mist_remoteproc_sysfs, fs_type, sysfs_type;
 allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:dir r_dir_perms;
 allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:lnk_file r_file_perms;
+allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:file r_file_perms;
 
 vendor_internal_prop(vendor_mist_bt_soc_prop)
 set_prop(hal_bluetooth_default, vendor_mist_bt_soc_prop)

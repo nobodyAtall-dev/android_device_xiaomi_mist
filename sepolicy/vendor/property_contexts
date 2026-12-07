@@ -9,6 +9,7 @@ ro.vendor.media_performance_class    u:object_r:vendor_mist_qcv_prop:s0 exact in
 vendor.sys.listeners.registered    u:object_r:vendor_mist_tee_listener_prop:s0 exact string
 vendor.keymint.retry_timer    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
+vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
 vendor.media.system.build_codename    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.media.target.version    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.media.target_variant    u:object_r:vendor_mist_video_prop:s0 exact string

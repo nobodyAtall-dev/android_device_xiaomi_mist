@@ -15,6 +15,7 @@ genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:1/scs
 genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:2/scsi_generic u:object_r:vendor_mist_sysfs_ufs_scsi:s0
 
 genfscon sysfs /devices/soc0/soc_id u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/gpu u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/chip_id u:object_r:vendor_mist_qcv_sysfs:s0
 
 genfscon proc /sys/kernel/firmware_config/force_sysfs_fallback u:object_r:vendor_mist_firmware_fallback:s0

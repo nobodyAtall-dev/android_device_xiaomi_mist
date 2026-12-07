@@ -70,7 +70,11 @@ PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=440
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=adreno \
     ro.hardware.vulkan=adreno \
-    ro.opengles.version=196610
+    ro.opengles.version=196610 \
+    vendor.gralloc.enable_snapalloc=1
+
+# Select the hardware Gatekeeper service enabled by the stock Mist vendor.
+PRODUCT_VENDOR_PROPERTIES += vendor.gatekeeper.is_security_level_spu=0
 
 # Generate the vendor linker configuration with the library exported by stock.
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += $(LOCAL_PATH)/vendor-linker.config.json
