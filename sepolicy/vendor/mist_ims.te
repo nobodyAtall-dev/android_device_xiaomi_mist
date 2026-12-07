@@ -1,0 +1,53 @@
+# Stock radio daemons and the system_ext MMTEL service use separate domains.
+type vendor_mist_ims, domain;
+type vendor_mist_ims_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_ims_rtp, domain;
+type vendor_mist_ims_rtp_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_ims_data, domain;
+type vendor_mist_ims_data_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_ims_socket, file_type;
+type vendor_mist_ims_log_file, file_type, data_file_type;
+type vendor_mist_ims_data_device, dev_type;
+type vendor_mist_ims_radio_service, service_manager_type, hal_service_type;
+type vendor_mist_ims_rtp_service, service_manager_type, hal_service_type;
+type vendor_mist_ims_data_service, service_manager_type, hal_service_type;
+vendor_restricted_prop(vendor_mist_ims_prop)
+
+init_daemon_domain(vendor_mist_ims)
+init_daemon_domain(vendor_mist_ims_rtp)
+init_daemon_domain(vendor_mist_ims_data)
+net_domain(vendor_mist_ims)
+net_domain(vendor_mist_ims_rtp)
+net_domain(vendor_mist_ims_data)
+binder_use(vendor_mist_ims)
+binder_use(vendor_mist_ims_rtp)
+binder_use(vendor_mist_ims_data)
+
+set_prop(vendor_mist_ims, vendor_mist_ims_prop)
+get_prop({ vendor_mist_ims_rtp vendor_mist_ims_data }, vendor_mist_ims_prop)
+allow vendor_mist_ims sysfs_wake_lock:file rw_file_perms;
+allow { vendor_mist_ims vendor_mist_ims_rtp } self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow init vendor_mist_ims_socket:sock_file create_file_perms;
+unix_socket_connect(vendor_mist_ims_rtp, vendor_mist_ims, vendor_mist_ims)
+unix_socket_connect(vendor_mist_ims_data, vendor_mist_ims, vendor_mist_ims)
+allow vendor_mist_ims vendor_mist_ims_log_file:dir create_dir_perms;
+allow vendor_mist_ims vendor_mist_ims_log_file:file create_file_perms;
+allow vendor_mist_ims_data vendor_mist_ims_data_device:chr_file rw_file_perms;
+
+add_service(rild, vendor_mist_ims_radio_service)
+add_service(vendor_mist_ims_rtp, vendor_mist_ims_rtp_service)
+add_service(vendor_mist_ims_data, vendor_mist_ims_data_service)
+
+type vendor_mist_ims_app, domain;
+app_domain(vendor_mist_ims_app)
+net_domain(vendor_mist_ims_app)
+binder_use(vendor_mist_ims_app)
+get_prop(vendor_mist_ims_app, vendor_mist_ims_prop)
+allow vendor_mist_ims_app app_api_service:service_manager find;
+allow vendor_mist_ims_app {
+    vendor_mist_ims_radio_service
+    vendor_mist_ims_rtp_service
+    vendor_mist_ims_data_service
+}:service_manager find;
+binder_call(vendor_mist_ims_app, { rild vendor_mist_ims_rtp vendor_mist_ims_data })
+binder_call({ rild vendor_mist_ims_rtp vendor_mist_ims_data }, vendor_mist_ims_app)

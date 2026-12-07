@@ -112,6 +112,10 @@ def stock_init_replacements():
         (r'(?m)^(soc_id|chip_id)=`cat (/[^ ]+)` 2> /dev/null$', r'read -r \1 < \2'),
         (r'(?m)^( *)setprop ', r'\1/vendor/bin/setprop '),
     )
+    changes['vendor/bin/init.kernel.post_boot.sh'] = (
+        # Android's own init and mmd manage swap on LineageOS.
+        (r'(?m)^\s*configure_zram_parameters[ \t]*\n', ''),
+    )
     changes['vendor/bin/system_dlkm_modprobe.sh'] = (
         (r'(?ms)^SYSTEM_DLKM_DIR=.*\Z', '''# Let Android modprobe read the module list and dependency files directly.
 for dir in /system_dlkm/lib/modules /system_dlkm/lib/modules/*; do

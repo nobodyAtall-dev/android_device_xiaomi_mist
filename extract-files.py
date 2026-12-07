@@ -42,6 +42,10 @@ def use_odm_module(lib: str, partition: str) -> str:
     return f'{lib}_odm' if partition == 'odm' else lib
 
 
+def use_system_ims_module(lib: str, partition: str) -> str:
+    return f'{lib}_ims_system' if partition == 'system_ext' else lib
+
+
 def load_blob_fixups():
     # Rename exact DT_NEEDED entries so the stock binaries retain their own ABI
     # while source-built modules can use the canonical SONAMEs.
@@ -145,6 +149,11 @@ module = ExtractUtilsModule(
     lib_fixups={
         **common_lib_fixups,
         odm_libraries: use_odm_module,
+        (
+            'vendor.qti.diaghal-V1-ndk',
+            'vendor.qti.diaghal@1.0',
+            'vendor.qti.ImsRtpService-V2-ndk',
+        ): use_system_ims_module,
     },
 )
 

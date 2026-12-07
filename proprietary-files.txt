@@ -609,7 +609,7 @@ vendor/bin/init.class_main.sh|0bfd70847f1aead7871f24bd397e8651d25c77aa
 vendor/bin/init.crda.sh|22aa2f5bf92e6574bee4f9ac8986caf358f84276
 vendor/bin/init.kernel.post_boot-parrot.sh|205ecb6c45de17d7b74a11b4b10e79338af9051f
 vendor/bin/init.kernel.post_boot-ravelin.sh|2b13d48a67f4b02ab7a810844dd754b136ec558a
-vendor/bin/init.kernel.post_boot.sh|5040a5b16e931cfe41f81bf339a935dc7262546c
+vendor/bin/init.kernel.post_boot.sh|5040a5b16e931cfe41f81bf339a935dc7262546c|681335b45e500637d828a16ce493c86650592702
 vendor/bin/init.mdm.sh|b8778c5ee154871ccbb390204ddd3f8af4cb4aa2
 vendor/bin/init.qcom.class_core.sh|543cc97ccf4ba1ae04e2ce85f2afc24fe1b79e1f
 vendor/bin/init.qcom.coex.sh|c61fd5f9a76284cdf21e496e5bb801aae0230d68
@@ -3279,3 +3279,24 @@ vendor/lib64/vendor.xiaomi.hw.touchfeature-V1-ndk.so|838c411ce0d2cff5a356640c23b
 vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so|f9b1b6063e26388e4fe074d0ebf7c3b890d5c956
 vendor/lib64/wifi_legacy.so;EXTRACT_ONLY|8a0ebdccec4f9db73a452986bf9541f587db013e
 vendor/lib64/xiaomi.system.hypsys.common-V1-ndk.so|5be03139372c60873b18f33b9c5d59209e759874
+
+# Mist IMS
+product/etc/permissions/ims_ext_common.xml|5224d1fe43d9d3f1b921d716040fb5eafeb5159b
+product/framework/ims-ext-common.jar|0be8ec3f8715be8c4efd96f483d3f736e1162761
+system_ext/etc/permissions/qti_telephony_hidl_wrapper.xml|3b687e0ed64784e02508f85c0be9e74b3f52559a
+system_ext/etc/permissions/qti_telephony_utils.xml|94c95bd091e47c772f7d505d8f7e54b9f99da149
+system_ext/framework/qti-telephony-hidl-wrapper.jar|77c7f41948be53355f90de595c544ecedf57b879
+system_ext/framework/qti-telephony-utils.jar|b6c75083250ec30e049f8bb345b2411c64f11721
+system_ext/lib64/libdiag_system.so|b423bd43eb46cc50a8c5e5748c46924a3dd59459
+system_ext/lib64/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_ims_system|25ec9606fac3e25c5e0e52bea5825cb97396c7f1
+system/lib64/vendor.qti.diaghal-V1-ndk.so:system_ext/lib64/vendor.qti.diaghal-V1-ndk.so;MODULE_SUFFIX=_ims_system|6009c422380bbd34251406ec059595bcf2f2ddd3
+system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so;MODULE_SUFFIX=_ims_system|5b80881d9aaa5c861dac3bdc27e2b4b3da7a31aa
+system_ext/lib64/vendor.qti.imsrtpservice@3.0.so|e650169e1528e7963c9c7898e6576a2b4aa7e690
+system_ext/lib64/vendor.qti.imsrtpservice@3.1.so|9c0c50f4f0c0196f36b895cbdc3c2091889e6e2b
+system_ext/lib64/lib-imsvt.so|3bc9740cf9e92ec604ca2b7ba39428db49c75178
+system_ext/lib64/lib-imsvideocodec.so|bce4c1d657fb05355f1ce1dcf2ef4a8a2cd7e413
+system_ext/lib64/lib-imsvtutils.so|3d5f1e324f6baaa547f35c607cf48d330c5fc27e
+system_ext/lib64/lib-imsvtextutils.so|ea2a9f8ef863c0ccedfa967c11ccf50678230eca
+system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so|1eac50a6667c694db20c440615591cfb59a9c500
+system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so|9adb751d5ce569e99be074db88d6a1ac7ad850f0
+system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat|309b0cf24f335a1d974798cf85d697e89ddf3323

@@ -15,6 +15,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Stock vendor still includes HIDL and vendor Binder services.
 PRODUCT_PACKAGES += hwservicemanager vndservicemanager mist_wlan_adrastea_config
 PRODUCT_PACKAGES += mist_start_subsys
+PRODUCT_PACKAGES += MistImsTelephonyOverlay
 
 # Temporary early-boot logging for the userdebug bring-up.
 PRODUCT_PACKAGES_DEBUG += mist_boot_log
@@ -25,6 +26,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/fstab.default:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.default \
     $(LOCAL_PATH)/rootdir/fstab.emmc:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \
     $(LOCAL_PATH)/rootdir/init.mist-subsys.rc:$(TARGET_COPY_OUT_ODM)/etc/init/init.mist-subsys.rc \
+    $(LOCAL_PATH)/rootdir/init.mist-post-boot.rc:$(TARGET_COPY_OUT_ODM)/etc/init/init.mist-post-boot.rc \
+    $(LOCAL_PATH)/configs/privapp-permissions-mist-ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-mist-ims.xml \
     $(LOCAL_PATH)/rootdir/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
     $(LOCAL_PATH)/rootdir/charger_fstab.qti:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/charger_fstab.qti
 

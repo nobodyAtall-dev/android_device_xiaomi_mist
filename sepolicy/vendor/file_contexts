@@ -66,6 +66,14 @@
 /data/vendor/thermal(/.*)?    u:object_r:vendor_mist_thermal_data_file:s0
 /vendor/dsp(/.*)?    u:object_r:adsprpcd_file:s0
 /vendor/bin/init\.qti\.qcv\.sh    u:object_r:vendor_mist_qcv_exec:s0
+/vendor/bin/init\.qcom\.post_boot\.sh    u:object_r:vendor_mist_qcom_post_boot_exec:s0
+/vendor/bin/init\.qcrild\.sh    u:object_r:vendor_mist_qcrild_init_exec:s0
+/vendor/bin/imsdaemon    u:object_r:vendor_mist_ims_exec:s0
+/vendor/bin/ims_rtp_daemon    u:object_r:vendor_mist_ims_rtp_exec:s0
+/vendor/bin/ims-dataservice-daemon    u:object_r:vendor_mist_ims_data_exec:s0
+/dev/socket/ims_datad    -s    u:object_r:vendor_mist_ims_socket:s0
+/dev/ims_dc_sub[12]    u:object_r:vendor_mist_ims_data_device:s0
+/data/vendor/imslogs(/.*)?    u:object_r:vendor_mist_ims_log_file:s0
 
 # Stock labels for the existing persist contents and early-boot services.
 /mnt/vendor/persist/drm(/.*)?    u:object_r:vendor_persist_drm_file:s0

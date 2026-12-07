@@ -9,6 +9,17 @@ ro.vendor.media_performance_class    u:object_r:vendor_mist_qcv_prop:s0 exact in
 vendor.sys.listeners.registered    u:object_r:vendor_mist_tee_listener_prop:s0 exact string
 vendor.keymint.retry_timer    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.sys.thermal.data.path    u:object_r:vendor_mist_thermal_data_prop:s0 exact string
+vendor.ims.    u:object_r:vendor_mist_ims_prop:s0 prefix
+persist.vendor.ims.    u:object_r:vendor_mist_ims_prop:s0 prefix
+ro.vendor.radio.noril    u:object_r:vendor_mist_qcrild_init_prop:s0 exact string
+persist.vendor.radio.voice.modem.index    u:object_r:vendor_mist_qcrild_init_prop:s0 exact string
+ctl.start$vendor.msm_irqbalance    u:object_r:vendor_mist_qcom_irqbalance_ctl_prop:s0 exact string
+ctl.start$vendor.qcrild    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
+ctl.stop$vendor.qcrild    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
+ctl.start$vendor.qcrild2    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
+ctl.stop$vendor.qcrild2    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
+ctl.stop$vendor.qcrild3    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
+ctl.start$qmiproxy    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
 odm.ril.radio.status.sim1    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# These stock services invoke scripts through the generic vendor shell.
+# Scope the transition to these services and keep their stock triggers.
+service kernel-boot /vendor/bin/sh /vendor/bin/init.qti.kernel.sh
+    override
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:vendor_mist_qcom_post_boot:s0
+
+service kernel-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot.sh
+    override
+    class core
+    user root
+    group root system wakelock graphics
+    disabled
+    oneshot
+    seclabel u:r:vendor_mist_qcom_post_boot:s0
