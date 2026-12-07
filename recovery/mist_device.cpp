@@ -20,6 +20,32 @@ namespace {
 constexpr char kMetadataMount[] = "/metadata";
 constexpr char kMetadataBlockDevice[] = "/dev/block/bootdevice/by-name/metadata";
 constexpr char kOtaMetadataDirectory[] = "/metadata/ota";
+constexpr char kOtaSnapshotsDirectory[] = "/metadata/ota/snapshots";
+
+bool EnsureOtaDirectory(const char* path) {
+  if (mkdir(path, 0750) == 0) {
+    if (chown(path, AID_ROOT, AID_SYSTEM) != 0) {
+      PLOG(ERROR) << "Cannot set ownership on " << path;
+    }
+    return true;
+  }
+
+  if (errno == EEXIST) {
+    struct stat existing {};
+    if (lstat(path, &existing) != 0) {
+      PLOG(ERROR) << "Cannot inspect " << path;
+      return false;
+    }
+    if (!S_ISDIR(existing.st_mode)) {
+      LOG(ERROR) << path << " exists and is not a directory";
+      return false;
+    }
+    return true;
+  }
+
+  PLOG(ERROR) << "Cannot create " << path;
+  return false;
+}
 
 // Recovery formats /metadata during a reset. Android normally makes this
 // directory on boot, but sideload also needs it before Android has run.
@@ -52,16 +78,8 @@ void PrepareOtaMetadata() {
     return;
   }
 
-  if (mkdir(kOtaMetadataDirectory, 0750) == 0) {
-    if (chown(kOtaMetadataDirectory, AID_ROOT, AID_SYSTEM) != 0) {
-      PLOG(ERROR) << "Cannot set ownership on " << kOtaMetadataDirectory;
-    }
-  } else {
-    struct stat existing {};
-    if (errno != EEXIST || lstat(kOtaMetadataDirectory, &existing) != 0 ||
-        !S_ISDIR(existing.st_mode)) {
-      PLOG(ERROR) << "Cannot create " << kOtaMetadataDirectory;
-    }
+  if (EnsureOtaDirectory(kOtaMetadataDirectory)) {
+    EnsureOtaDirectory(kOtaSnapshotsDirectory);
   }
 
   if (!already_mounted && umount(kMetadataMount) != 0) {
