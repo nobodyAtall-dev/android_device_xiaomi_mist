@@ -1,0 +1,15 @@
+diff --git a/Android.bp b/Android.bp
+--- a/Android.bp
++++ b/Android.bp
+@@ -9,7 +9,10 @@ cc_library_headers {
+ 
+ cc_library_headers {
+     name: "qti_audio_kernel_uapi",
+-    defaults: ["generated_kernel_header_defaults"],
++    header_libs: ["mist_audio_kernel_uapi"],
++    export_header_lib_headers: ["mist_audio_kernel_uapi"],
++    vendor_available: true,
++    recovery_available: true,
+ }
+ 
+ cc_library_headers {

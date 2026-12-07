@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project name="nobodyAtall-dev/android_device_xiaomi_mist" path="device/xiaomi/mist" remote="github" revision="lineage-23.2" />
+  <project name="nobodyAtall-dev/android_vendor_xiaomi_mist" path="vendor/xiaomi/mist" remote="github" revision="lineage-23.2" />
+  <project name="nobodyAtall-dev/android_kernel_xiaomi_mist-prebuilt" path="kernel/xiaomi/mist" remote="github" revision="lineage-23.2" />
+  <project name="LineageOS/android_hardware_xiaomi" path="hardware/xiaomi" remote="github" revision="lineage-23.2" />
+  <!-- Stock audio UAPI source; prebuilt kernel remains the boot kernel. -->
+  <project name="MiCode/vendor_qcom_opensource_audio-kernel" path="vendor/qcom/opensource/audio-kernel" remote="github" revision="5dd1fa6e664ad76685f1a1c02b079a4db3385555" />
+</manifest>
