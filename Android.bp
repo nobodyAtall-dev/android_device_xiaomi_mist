@@ -45,3 +45,11 @@ sh_binary {
     init_rc: ["rootdir/init.mist_boot_log.rc"],
     system_ext_specific: true,
 }
+
+// Stock WLAN firmware lookup uses this alias for the vendor Wi-Fi configuration.
+install_symlink {
+    name: "mist_wlan_adrastea_config",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/adrastea/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini",
+}

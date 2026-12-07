@@ -28,7 +28,7 @@ type vendor_mist_adsp_device, dev_type;
 type adsprpcd_file, file_type, vendor_file_type;
 init_daemon_domain(vendor_mist_audioadsprpcd)
 allow init adsprpcd_file:dir mounton;
-allow vendor_mist_audioadsprpcd device:dir read;
+allow vendor_mist_audioadsprpcd device:dir { read watch };
 allow vendor_mist_audioadsprpcd vendor_mist_adsp_device:chr_file rw_file_perms;
 allow vendor_mist_audioadsprpcd dmabuf_system_heap_device:chr_file r_file_perms;
 r_dir_file(vendor_mist_audioadsprpcd, adsprpcd_file)

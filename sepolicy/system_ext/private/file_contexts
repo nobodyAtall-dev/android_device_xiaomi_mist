@@ -1,2 +1,5 @@
 /system_ext/bin/mist_boot_log    u:object_r:mist_boot_log_exec:s0
 /metadata/mist-logs(/.*)?       u:object_r:mist_boot_log_file:s0
+
+# These stock aliases are packaged in the read-only system-as-root image.
+/(firmware|bt_firmware|dsp)    -l    u:object_r:rootfs:s0

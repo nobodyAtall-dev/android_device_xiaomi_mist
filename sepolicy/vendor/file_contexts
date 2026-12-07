@@ -80,3 +80,4 @@
 /(vendor|system/vendor)/bin/ipacm(-diag)?    u:object_r:hal_tetheroffload_default_exec:s0
 /dev/(ipa|ipa_adpl|ipaNatTable|ipa_odl_ctl|wwan_ioctl)    u:object_r:vendor_mist_ipa_device:s0
 /data/vendor/ipa(/.*)?    u:object_r:vendor_mist_ipa_data_file:s0
+/vendor/bin/init\.qti\.write\.sh    u:object_r:vendor_qti_init_shell_bg_exec:s0

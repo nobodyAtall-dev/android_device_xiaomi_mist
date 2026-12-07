@@ -10,7 +10,7 @@ PRODUCT_SHIPPING_API_LEVEL := 36
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Stock vendor still includes HIDL and vendor Binder services.
-PRODUCT_PACKAGES += hwservicemanager vndservicemanager
+PRODUCT_PACKAGES += hwservicemanager vndservicemanager mist_wlan_adrastea_config
 
 # Temporary early-boot logging for the userdebug bring-up.
 PRODUCT_PACKAGES_DEBUG += mist_boot_log

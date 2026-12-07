@@ -17,6 +17,10 @@ on post-fs
     write /metadata/mist-logs/post-fs ${ro.boottime.init}
     start mist_boot_log
 
+on post-fs-data
+    write /dev/kmsg "<6>mist-boot-log: entered post-fs-data"
+    write /metadata/mist-logs/post-fs-data ${ro.boottime.init}
+
 service mist_boot_log /system_ext/bin/mist_boot_log
     class core
     user root
