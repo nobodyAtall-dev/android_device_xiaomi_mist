@@ -20,12 +20,12 @@ set_prop(vendor_init, vendor_mist_snapalloc_prop)
 set_prop(vendor_mist_display_boot, vendor_mist_snapalloc_prop)
 get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_snapalloc_prop)
 vendor_restricted_prop(vendor_mist_gralloc_logs_prop)
-get_prop(bootanim, vendor_mist_gralloc_logs_prop)
+get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_gralloc_logs_prop)
 
 type vendor_mist_qcom_system_heap, dev_type, dmabuf_heap_device_type;
 allow { hal_graphics_allocator_default hal_graphics_composer_default mediacodec } vendor_mist_qcom_system_heap:chr_file r_file_perms;
 allowxperm { hal_graphics_allocator_default hal_graphics_composer_default mediacodec } vendor_mist_qcom_system_heap:chr_file ioctl 0x4800;
-allow hal_graphics_allocator_default sysfs_gpu:file r_file_perms;
+allow { hal_graphics_allocator_default hal_graphics_composer_default } sysfs_gpu:file r_file_perms;
 
 # These stock services open the vendor Binder driver explicitly.
 vndbinder_use(hal_graphics_composer_default)
@@ -65,7 +65,7 @@ vendor_restricted_prop(vendor_mist_adreno_prop)
 get_prop(surfaceflinger, vendor_mist_adreno_prop)
 get_prop(zygote, vendor_mist_adreno_prop)
 get_prop(bootanim, vendor_mist_adreno_prop)
-get_prop(hal_graphics_allocator_default, vendor_mist_adreno_prop)
+get_prop({ hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_adreno_prop)
 
 # The color manager also probes panel-specific calibration in persist.
 allow hal_graphics_composer_default vendor_mist_persist_mount:dir search;

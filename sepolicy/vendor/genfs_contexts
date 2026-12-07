@@ -17,8 +17,12 @@ genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:2/scs
 genfscon sysfs /devices/soc0/soc_id u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/gpu u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/video u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/camera u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/chip_id u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
+genfscon sysfs /class/uio u:object_r:sysfs_uio:s0
+genfscon sysfs /devices/platform/soc/0.qcom,rmtfs_sharedmem/uio u:object_r:sysfs_uio:s0
 
 genfscon proc /sys/kernel/firmware_config/force_sysfs_fallback u:object_r:vendor_mist_firmware_fallback:s0
 

@@ -41,6 +41,7 @@
 
 # Stock auxiliary mounts, QSEE service socket, and ADSP device nodes.
 /dev/block/platform/soc/1d84000\.ufshc/by-name/ssd    u:object_r:vendor_mist_ssd_block_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/(fsc|fsg|modemst[12])    u:object_r:vendor_mist_modem_efs_device:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/persist    u:object_r:vendor_mist_persist_block_device:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/qmcs    u:object_r:vendor_mist_qmcs_block_device:s0
 /mnt/vendor/persist    -d    u:object_r:vendor_mist_persist_mount:s0
@@ -100,6 +101,9 @@
 /vendor/lib(64)?/libgsl\.so                                                                u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libllvm-glnext\.so                                                        u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libllvm-qgl\.so                                                           u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libjsoncpp\.so                                                            u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libdmabufheap\.so                                                         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/vendor\.qti\.hardware\.display\.snapalloc-impl\.so                       u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libmapperutils\.so                                                        u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libvmmem\.so                                                              u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/vendor\.qti\.hardware\.display\.mapper@2\.0\.so                           u:object_r:same_process_hal_file:s0
@@ -117,6 +121,11 @@
 /dev/mem_buf_vm/qcom,cp_bitstream              u:object_r:vendor_mist_cp_bitstream_device:s0
 /dev/socket/location(/.*)?                    u:object_r:vendor_mist_location_socket:s0
 /dev/aud_pasthru_adsp                         u:object_r:vendor_mist_agm_device:s0
+/dev/msm_audio_ion                            u:object_r:vendor_mist_agm_device:s0
+/vendor/bin/rmt_storage                       u:object_r:vendor_mist_rmt_storage_exec:s0
+/vendor/bin/tftp_server                       u:object_r:vendor_mist_tftp_exec:s0
+/mnt/vendor/persist/(rfs|hlos_rfs)(/.*)?        u:object_r:vendor_mist_rfs_persist_file:s0
+/data/vendor/(pddump|tombstones/rfs)(/.*)?      u:object_r:vendor_mist_rfs_data_file:s0
 /sys/devices/platform/soc/(3000000\.remoteproc-adsp|32300000\.remoteproc-cdsp|4080000\.remoteproc-mss|8a00000\.remoteproc-wpss)/remoteproc/remoteproc[0-9]+/name    u:object_r:vendor_mist_remoteproc_sysfs:s0
 /sys/devices/platform/soc/[0-9a-f]+\.qcom,(vidc|mdss_cam|mdss_rotator)/video4linux/video[0-9]+/name    u:object_r:vendor_mist_rotator_sysfs:s0
 /dev/socket/pps                               u:object_r:vendor_mist_display_socket:s0

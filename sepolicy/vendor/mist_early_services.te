@@ -35,6 +35,8 @@ get_prop(mediacodec, vendor_mist_video_prop)
 vendor_internal_prop(vendor_mist_gatekeeper_backend_prop)
 set_prop(vendor_init, vendor_mist_gatekeeper_backend_prop)
 get_prop(hal_gatekeeper_default, vendor_mist_gatekeeper_backend_prop)
+allow hal_gatekeeper_default vendor_mist_qsee_heap:chr_file r_file_perms;
+allowxperm hal_gatekeeper_default vendor_mist_qsee_heap:chr_file ioctl 0x4800;
 
 type vendor_mist_cp_bitstream_device, dev_type;
 allow mediacodec vendor_mist_cp_bitstream_device:chr_file r_file_perms;
@@ -80,13 +82,14 @@ allow hal_audio_default self:qipcrtr_socket create_socket_perms_no_ioctl;
 allow hal_audio_default dmabuf_system_heap_device:chr_file r_file_perms;
 get_prop(hal_audio_default, vendor_mist_pd_locator_debug_prop)
 allow { hal_audio_default hal_thermal_default hal_gnss_default } vendor_mist_qcv_sysfs:file r_file_perms;
-allow hal_thermal_default sysfs_thermal:dir r_dir_perms;
+r_dir_file(hal_thermal_default, sysfs_thermal)
 
 # Qualcomm GNSS binds its HAL endpoint and message queue under this directory.
 type vendor_mist_location_socket, file_type;
 allow vendor_init vendor_mist_location_socket:dir create_dir_perms;
 allow hal_gnss_default vendor_mist_location_socket:dir rw_dir_perms;
 allow hal_gnss_default vendor_mist_location_socket:sock_file create_file_perms;
+allow hal_gnss_default vendor_mist_location_socket:lnk_file create_file_perms;
 
 type vendor_mist_ipacm_socket, file_type;
 allow init vendor_mist_ipacm_socket:sock_file create_file_perms;
@@ -159,6 +162,42 @@ type vendor_mist_remoteproc_sysfs, fs_type, sysfs_type;
 allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:dir r_dir_perms;
 allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:lnk_file r_file_perms;
 allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:file r_file_perms;
+
+# Qualcomm's modem storage server uses UIO and the stock EFS partitions.
+type vendor_mist_rmt_storage, domain;
+type vendor_mist_rmt_storage_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_modem_efs_device, dev_type;
+init_daemon_domain(vendor_mist_rmt_storage)
+wakelock_use(vendor_mist_rmt_storage)
+allow vendor_mist_rmt_storage self:capability { setgid setuid setpcap net_bind_service };
+allow vendor_mist_rmt_storage self:{ socket qipcrtr_socket } create_socket_perms;
+allowxperm vendor_mist_rmt_storage self:{ socket qipcrtr_socket } ioctl { 0xc300-0xc305 };
+allow vendor_mist_rmt_storage proc_bootconfig:file r_file_perms;
+r_dir_file(vendor_mist_rmt_storage, sysfs_uio)
+allow vendor_mist_rmt_storage uio_device:chr_file rw_file_perms;
+allow vendor_mist_rmt_storage block_device:dir r_dir_perms;
+allow vendor_mist_rmt_storage { vendor_mist_modem_efs_device vendor_mist_ssd_block_device }:lnk_file r_file_perms;
+allow vendor_mist_rmt_storage { vendor_mist_modem_efs_device vendor_mist_ssd_block_device }:blk_file rw_file_perms;
+allow vendor_mist_rmt_storage kmsg_device:chr_file w_file_perms;
+
+# The stock remote-file server uses only the firmware and RFS data paths.
+type vendor_mist_tftp, domain;
+type vendor_mist_tftp_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_rfs_persist_file, file_type;
+type vendor_mist_rfs_data_file, file_type, data_file_type;
+init_daemon_domain(vendor_mist_tftp)
+wakelock_use(vendor_mist_tftp)
+allow vendor_mist_tftp self:capability { chown setgid setuid setpcap net_bind_service };
+allow vendor_mist_tftp self:{ socket qipcrtr_socket } create_socket_perms_no_ioctl;
+allow vendor_mist_tftp kmsg_device:chr_file w_file_perms;
+r_dir_file(vendor_mist_tftp, vendor_mist_modem_firmware_file)
+allow vendor_mist_tftp { mnt_vendor_file vendor_mist_persist_mount }:dir search;
+allow vendor_mist_tftp vendor_mist_persist_mount:dir { add_name write };
+type_transition vendor_mist_tftp vendor_mist_persist_mount:dir vendor_mist_rfs_persist_file "rfs";
+type_transition vendor_mist_tftp vendor_mist_persist_mount:dir vendor_mist_rfs_persist_file "hlos_rfs";
+allow vendor_mist_tftp { vendor_mist_rfs_persist_file vendor_mist_rfs_data_file }:dir create_dir_perms;
+allow vendor_mist_tftp { vendor_mist_rfs_persist_file vendor_mist_rfs_data_file }:file create_file_perms;
+allow vendor_init vendor_mist_rfs_data_file:dir create_dir_perms;
 
 vendor_internal_prop(vendor_mist_bt_soc_prop)
 set_prop(hal_bluetooth_default, vendor_mist_bt_soc_prop)

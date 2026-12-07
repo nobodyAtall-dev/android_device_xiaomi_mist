@@ -5,6 +5,9 @@ LOCAL_PATH := device/xiaomi/mist
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 
+# Qualcomm remote-filesystem paths used by the stock modem and DSP services.
+$(call inherit-product, hardware/qcom-caf/common/common.mk)
+
 # The device-specific ODM records API level 36. The shared vendor targets 35.
 PRODUCT_SHIPPING_API_LEVEL := 36
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -75,9 +78,6 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # Select the hardware Gatekeeper service enabled by the stock Mist vendor.
 PRODUCT_VENDOR_PROPERTIES += vendor.gatekeeper.is_security_level_spu=0
-
-# Generate the vendor linker configuration with the library exported by stock.
-PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += $(LOCAL_PATH)/vendor-linker.config.json
 
 # Use the checkout's schema and configuration packages at their standard paths.
 # TODO(mist): verify stock Bluetooth audio and USB compositions with these inputs.
