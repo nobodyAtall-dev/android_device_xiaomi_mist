@@ -1,0 +1,43 @@
+# Mirror the stock listener, device-node and property access for QSEE and KeyMint.
+vendor_restricted_prop(vendor_mist_tee_listener_prop)
+vendor_internal_prop(vendor_mist_keymint_config_prop)
+
+type vendor_mist_ufs_lun4_device, dev_type;
+type vendor_mist_sg_device, dev_type;
+type vendor_mist_qsee_heap, dev_type;
+type vendor_mist_qsee_ta_heap, dev_type;
+type vendor_mist_tzstorage_file, file_type, data_file_type;
+
+allow tee block_device:dir { getattr search };
+allow tee { vendor_mist_ufs_lun4_device vendor_mist_ufs_bsg_device }:chr_file rw_file_perms;
+allow tee vendor_mist_sg_device:chr_file { rw_file_perms setattr };
+allow tee mnt_vendor_file:dir search;
+allow tee { vendor_persist_data_file vendor_persist_drm_file vendor_mist_tzstorage_file }:dir create_dir_perms;
+allow tee { vendor_persist_data_file vendor_persist_drm_file vendor_mist_tzstorage_file }:file create_file_perms;
+set_prop(tee, vendor_mist_tee_listener_prop)
+get_prop(vold, vendor_mist_tee_listener_prop)
+get_prop(hal_gatekeeper_default, vendor_mist_tee_listener_prop)
+
+type vendor_mist_keymint, domain;
+type vendor_mist_keymint_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_mist_keymint)
+hal_server_domain(vendor_mist_keymint, hal_keymint)
+binder_use(vendor_mist_keymint)
+get_prop(vendor_mist_keymint, vendor_mist_tee_listener_prop)
+get_prop(vendor_mist_keymint, vendor_mist_keymint_config_prop)
+get_prop(vendor_mist_keymint, vendor_security_patch_level_prop)
+allow vendor_mist_keymint tee_device:chr_file rw_file_perms;
+allow vendor_mist_keymint vendor_mist_qsee_heap:chr_file r_file_perms;
+
+type vendor_mist_qteeconnector, domain;
+type vendor_mist_qteeconnector_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_qteeconnector_service, service_manager_type, hal_service_type;
+type vendor_mist_qteeconnector_hwservice, hwservice_manager_type;
+init_daemon_domain(vendor_mist_qteeconnector)
+binder_use(vendor_mist_qteeconnector)
+add_service(vendor_mist_qteeconnector, vendor_mist_qteeconnector_service)
+add_hwservice(vendor_mist_qteeconnector, vendor_mist_qteeconnector_hwservice)
+allow vendor_mist_qteeconnector tee_device:chr_file rw_file_perms;
+allow vendor_mist_qteeconnector { vendor_mist_qsee_heap vendor_mist_qsee_ta_heap }:chr_file r_file_perms;
+allow vendor_mist_qteeconnector tee:unix_dgram_socket sendto;
+r_dir_file(vendor_mist_qteeconnector, vendor_mist_modem_firmware_file)

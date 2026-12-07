@@ -1,0 +1,36 @@
+# Label the one firmware-loader sysctl requested by stock Qualcomm init.
+type vendor_mist_firmware_fallback, fs_type, proc_type;
+allow vendor_init vendor_mist_firmware_fallback:file { getattr open write };
+recovery_only(`
+  allow init vendor_mist_firmware_fallback:file { getattr open write };
+')
+
+type vendor_mist_sensors, domain;
+type vendor_mist_sensors_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_mist_sensors)
+allow vendor_mist_sensors self:capability { setgid setuid net_bind_service };
+allow vendor_mist_sensors self:qipcrtr_socket create_socket_perms;
+# Stock IPC router requests, from GET_VERSION through CONFIG_SEC_RULES.
+allowxperm vendor_mist_sensors self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+allow vendor_mist_sensors device:dir read;
+allow vendor_mist_sensors vendor_mist_adsp_device:chr_file rw_file_perms;
+allow vendor_mist_sensors dmabuf_system_heap_device:chr_file r_file_perms;
+allow vendor_mist_sensors mnt_vendor_file:dir search;
+allow vendor_mist_sensors vendor_persist_sensors_file:dir create_dir_perms;
+allow vendor_mist_sensors vendor_persist_sensors_file:file create_file_perms;
+r_dir_file(vendor_mist_sensors, adsprpcd_file)
+
+type vendor_mist_qti_media, domain;
+type vendor_mist_qti_media_exec, exec_type, vendor_file_type, file_type;
+vendor_internal_prop(vendor_mist_video_prop)
+init_daemon_domain(vendor_mist_qti_media)
+allow vendor_mist_qti_media { vendor_shell_exec vendor_toolbox_exec toolbox_exec }:file rx_file_perms;
+allow vendor_mist_qti_media vendor_mist_qcv_sysfs:file r_file_perms;
+set_prop(vendor_mist_qti_media, vendor_mist_video_prop)
+set_prop(vendor_init, vendor_mist_video_prop)
+
+type vendor_mist_ipa_device, dev_type;
+type vendor_mist_ipa_data_file, file_type, data_file_type;
+allow hal_tetheroffload_default vendor_mist_ipa_device:chr_file rw_file_perms;
+allow hal_tetheroffload_default vendor_mist_ipa_data_file:dir rw_dir_perms;
+allow hal_tetheroffload_default vendor_mist_ipa_data_file:file create_file_perms;

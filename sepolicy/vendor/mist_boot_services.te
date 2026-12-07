@@ -28,6 +28,7 @@ type vendor_mist_adsp_device, dev_type;
 type adsprpcd_file, file_type, vendor_file_type;
 init_daemon_domain(vendor_mist_audioadsprpcd)
 allow init adsprpcd_file:dir mounton;
+allow vendor_mist_audioadsprpcd device:dir read;
 allow vendor_mist_audioadsprpcd vendor_mist_adsp_device:chr_file rw_file_perms;
 allow vendor_mist_audioadsprpcd dmabuf_system_heap_device:chr_file r_file_perms;
 r_dir_file(vendor_mist_audioadsprpcd, adsprpcd_file)
@@ -43,3 +44,22 @@ set_prop(vendor_mist_qcv, vendor_mist_qcv_prop)
 vendor_restricted_prop(vendor_mist_qcv_prop)
 vendor_restricted_prop(vendor_mist_stock_trigger_prop)
 get_prop(init, vendor_mist_stock_trigger_prop)
+
+# Preserve labels already stored on the stock persist filesystem.
+type factory_persist_file, file_type;
+type vendor_persist_data_file, file_type;
+type vendor_persist_display_file, file_type;
+type vendor_persist_drm_file, file_type;
+type vendor_persist_goodix_file, file_type;
+type vendor_persist_hexlp_file, file_type;
+type vendor_persist_hvdcp_file, file_type;
+type vendor_persist_iar_db_file, file_type;
+type vendor_persist_qcc_file, file_type;
+type vendor_persist_rfs_file, file_type;
+type vendor_persist_rfs_shared_hlos_file, file_type;
+type vendor_persist_sensors_file, file_type;
+type vendor_persist_time_file, file_type;
+type vendor_persist_vpp_file, file_type;
+
+type vendor_mist_miev_device, dev_type;
+allow vendor_init vendor_mist_miev_device:chr_file getattr;

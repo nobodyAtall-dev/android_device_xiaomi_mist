@@ -1,0 +1,2 @@
+vendor.qti.hardware.qteeconnector::IAppConnector    u:object_r:vendor_mist_qteeconnector_hwservice:s0
+vendor.qti.hardware.qteeconnector::IGPAppConnector    u:object_r:vendor_mist_qteeconnector_hwservice:s0

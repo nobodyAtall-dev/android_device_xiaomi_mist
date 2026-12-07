@@ -66,6 +66,9 @@ def stock_init_replacements():
         )
         for path, props in legacy_triggers.items()
     }
+    changes['vendor/etc/init/factorybsp_service.rc'] += (
+        (r'(?m)^on early-init\n    setprop ro.vendor.build.display.wtid \$\{ro.system.build.display.wtid\}\n\n', ''),
+    )
     path = 'vendor/etc/init/hw/init.qcom.rc'
     changes[path] += (
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
@@ -89,6 +92,13 @@ def stock_init_replacements():
     changes['vendor/etc/init/init.qti.qcv.rc'] = (
         (r'(?m)(^    exec )u:r:vendor_qti_init_shell:s0( -- /vendor/bin/init\.qti\.qcv\.sh$)',
          r'\1u:r:vendor_mist_qcv:s0\2'),
+        (r'(?m)^    # Set ro.boot.product.vendor.sku to soc_name\n', ''),
+        (r'(?m)^    setprop ro.boot.product.vendor.sku [^\n]+\n', ''),
+        (r'(?m)^    setprop ro.odm.build.media_performance_class [^\n]+\n', ''),
+    )
+    changes['vendor/bin/init.qti.qcv.sh'] = (
+        (r'(?m)^(soc_id|chip_id)=`cat (/[^ ]+)` 2> /dev/null$', r'read -r \1 < \2'),
+        (r'(?m)^( *)setprop ', r'\1/vendor/bin/setprop '),
     )
     changes['vendor/bin/system_dlkm_modprobe.sh'] = (
         (r'(?ms)^SYSTEM_DLKM_DIR=.*\Z', '''# Let Android modprobe read the module list and dependency files directly.

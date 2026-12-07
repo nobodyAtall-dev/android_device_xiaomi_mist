@@ -27,7 +27,7 @@
 /vendor/bin/hw/vendor\.qti\.camera\.provider-service_64    u:object_r:hal_camera_default_exec:s0
 /vendor/bin/hw/audiohalservice\.qti    u:object_r:hal_audio_default_exec:s0
 /vendor/bin/hw/qcrilNrd    u:object_r:rild_exec:s0
-/vendor/bin/hw/android\.hardware\.security\.keymint-service-qti    u:object_r:hal_keymint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.security\.keymint-service-qti    u:object_r:vendor_mist_keymint_exec:s0
 /vendor/bin/hw/android\.hardware\.gatekeeper-service-qti    u:object_r:hal_gatekeeper_default_exec:s0
 /vendor/bin/hw/android\.hardware\.bluetooth@aidl-service-qti    u:object_r:hal_bluetooth_default_exec:s0
 /vendor/bin/hw/android\.hardware\.health-service\.qti    u:object_r:hal_health_default_exec:s0
@@ -50,3 +50,33 @@
 /vendor/bin/audioadsprpcd    u:object_r:vendor_mist_audioadsprpcd_exec:s0
 /vendor/dsp(/.*)?    u:object_r:adsprpcd_file:s0
 /vendor/bin/init\.qti\.qcv\.sh    u:object_r:vendor_mist_qcv_exec:s0
+
+# Stock labels for the existing persist contents and early-boot services.
+/mnt/vendor/persist/drm(/.*)?    u:object_r:vendor_persist_drm_file:s0
+/mnt/vendor/persist/rfs(/.*)?    u:object_r:vendor_persist_rfs_file:s0
+/mnt/vendor/persist/vpp(/.*)?    u:object_r:vendor_persist_vpp_file:s0
+/mnt/vendor/persist/qcc(/.*)?    u:object_r:vendor_persist_qcc_file:s0
+/mnt/vendor/persist/data(/.*)?    u:object_r:vendor_persist_data_file:s0
+/mnt/vendor/persist/time(/.*)?    u:object_r:vendor_persist_time_file:s0
+/mnt/vendor/persist/fdsd(/.*)?    u:object_r:vendor_persist_drm_file:s0
+/mnt/vendor/persist/hexlp(/.*)?    u:object_r:vendor_persist_hexlp_file:s0
+/mnt/vendor/persist/iar_db(/.*)?    u:object_r:vendor_persist_iar_db_file:s0
+/mnt/vendor/persist/goodix(/.*)?    u:object_r:vendor_persist_goodix_file:s0
+/mnt/vendor/persist/factory(/.*)?    u:object_r:factory_persist_file:s0
+/mnt/vendor/persist/display(/.*)?    u:object_r:vendor_persist_display_file:s0
+/mnt/vendor/persist/sensors(/.*)?    u:object_r:vendor_persist_sensors_file:s0
+/mnt/vendor/persist/hlos_rfs(/.*)?    u:object_r:vendor_persist_rfs_shared_hlos_file:s0
+/mnt/vendor/persist/hvdcp_opti(/.*)?    u:object_r:vendor_persist_hvdcp_file:s0
+
+/dev/miev    u:object_r:vendor_mist_miev_device:s0
+/dev/0:0:0:4    u:object_r:vendor_mist_ufs_lun4_device:s0
+/dev/sg[0-9]+    u:object_r:vendor_mist_sg_device:s0
+/dev/dma_heap/qcom,qseecom    u:object_r:vendor_mist_qsee_heap:s0
+/dev/dma_heap/qcom,qseecom-ta    u:object_r:vendor_mist_qsee_ta_heap:s0
+/data/vendor/tzstorage(/.*)?    u:object_r:vendor_mist_tzstorage_file:s0
+/vendor/bin/hw/vendor\.qti\.hardware\.qteeconnector@1\.0-service    u:object_r:vendor_mist_qteeconnector_exec:s0
+/vendor/bin/sscrpcd    u:object_r:vendor_mist_sensors_exec:s0
+/vendor/bin/init\.qti\.media\.sh    u:object_r:vendor_mist_qti_media_exec:s0
+/(vendor|system/vendor)/bin/ipacm(-diag)?    u:object_r:hal_tetheroffload_default_exec:s0
+/dev/(ipa|ipa_adpl|ipaNatTable|ipa_odl_ctl|wwan_ioctl)    u:object_r:vendor_mist_ipa_device:s0
+/data/vendor/ipa(/.*)?    u:object_r:vendor_mist_ipa_data_file:s0
