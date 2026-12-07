@@ -49,7 +49,7 @@ vendor/lib64/hw/camera.qcom.so libprotobuf-cpp-full-21.12.so
 vendor/lib64/hw/com.qti.chi.override.so android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so
 vendor/lib64/hw/libaudiocorehal.default.so android.hardware.audio.core-V2-ndk.so android.media.audio.common.types-V3-ndk.so
 vendor/lib64/hw/libaudiocorehal.qti.so android.hardware.audio.core-V2-ndk.so android.hardware.audio.core.sounddose-V1-ndk.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
-vendor/lib64/hw/libaudioeffecthal.qti.so android.hardware.audio.effect-V2-ndk.so
+vendor/lib64/hw/libaudioeffecthal.qti.so android.hardware.audio.effect-V2-ndk.so libtinyxml2.so
 vendor/lib64/hw/libsoundtriggerhal.qti.so android.media.audio.common.types-V2-ndk.so
 vendor/lib64/hw/mapper.qti.so android.hardware.graphics.allocator-V2-ndk.so
 vendor/lib64/hw/vulkan.adreno.so android.hardware.graphics.allocator-V2-ndk.so

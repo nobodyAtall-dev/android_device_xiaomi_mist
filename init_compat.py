@@ -79,6 +79,10 @@ def stock_init_replacements():
     path = 'vendor/etc/init/hw/init.qti.kernel.rc'
     changes[path] += (
         (r'(?m)^    write /dev/cpuctl/(?:background|foreground|top-app)/cpu\.uclamp\.(?:sched_boost_no_override|colocate) [01]\n', ''),
+        # Keep the later property and charger triggers. The early duplicate
+        # can race the stock early-boot remoteproc hooks.
+        (r'(?m)^on post-fs-data && property:vendor\.all\.modules\.ready=1\n'
+         r'    # Late attach SOCCP and start ADSP and CDSP\n    start start-subsys\n\n', ''),
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
         (r'(?m)^    write /proc/sys/kernel/printk [^\n]+\n', ''),
         (r'(?m)^service memory-(?:init|post)-boot [^\n]+\n(?:[ \t]+[^\n]+\n)*\n?', ''),

@@ -1135,7 +1135,7 @@ vendor/etc/init/hostapd.android.rc|d7d29a421ab21762b6e511cedb157f21314c2a01
 vendor/etc/init/hw/init.qcom.factory.rc|6277469b52a42fe0050cc5edcf5cd5f7421ee374
 vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|0b7136cb6ce30c018c92c97b3aec578fb4241608
 vendor/etc/init/hw/init.qcom.usb.rc|6cf918a4c991b06dba118f85ecbaefa7d7c13fd2
-vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5|b6f2e0eead682f4760a723724bfaaaa2624ca45d
+vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5|eecd50d97f016e9c0837f36a845f79b444d7b9cc
 vendor/etc/init/hw/init.qti.kernel.target.rc|3d9f2a69b4cc4ac8a0119667b60f4953db1c4641
 vendor/etc/init/hw/init.qti.ufs.rc|95eae15b3e1def85866edfe617f1ea737dbbbafd|890eda1ac2af909b0fdb0cc4c54782e3cbd5fcf1
 vendor/etc/init/hw/init.target.rc|1e7ba6ff0564fc6098a57cb9d3c06955c1741dc2|666dcaae646fb8dc7441340bbd0746c484235d0c
@@ -2248,7 +2248,7 @@ vendor/lib64/hw/gralloc.default.so|21853a085272462dbde1d3095dbbfc22f752f4f4
 vendor/lib64/hw/libEseUtils.so|c50300ba683720273635387c16be9d6d49d8c71b
 vendor/lib64/hw/libaudiocorehal.default.so|7d9a8408a8917dccd751896eb6a42f3e0df34aa7|58c9a0f40f37c9e31306479a6c3234bf71d647c6
 vendor/lib64/hw/libaudiocorehal.qti.so|ad1ea21d3383c3f5db3d838d30edb8712d025873|2d058f7ecf7e38a3ce8ce29b000cea7ebca1fc46
-vendor/lib64/hw/libaudioeffecthal.qti.so|c9366dbc50f44cb02a1b7fbfca9685db8c554503|2b45ef76de8decdaa5d300df9600e9c0ee844893
+vendor/lib64/hw/libaudioeffecthal.qti.so|c9366dbc50f44cb02a1b7fbfca9685db8c554503|7a165235eb4258ec7b945ad71be8f07cb7a36f27
 vendor/lib64/hw/libqtigatekeeper.so|e8f57e2ad6e9089ecc657606f4c7a27b6d265afb
 vendor/lib64/hw/libsoundtriggerhal.qti.so|55e402216f7741db464ede9b5267c2eb02f5a2bf|19046941aaed397c8bd1bae0cba9a20f26c49fef
 vendor/lib64/hw/local_time.default.so|91c7d24c652de0b894db004a34a64e91c9a8b4f7
