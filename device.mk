@@ -63,6 +63,9 @@ PRODUCT_SYSTEM_PROPERTIES += ro.fastbootd.available=true
 # SM4450 selects the stock ravelin manifest. Keep any SKU supplied by bootconfig.
 PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
 
+# TODO(mist): verify the display density on stock. Use Sky's 440 dpi for bring-up.
+PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=440
+
 # Select the GPU drivers shipped with the stock mist vendor.
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=adreno \

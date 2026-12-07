@@ -2,3 +2,7 @@ android.hardware.drm.IDrmFactory/widevine    u:object_r:hal_drm_service:s0
 vendor.qti.hardware.qseecom.IQSEECom/default    u:object_r:vendor_mist_qseecom_service:s0
 vendor.qti.hardware.qteeconnector.IAppConnector/default    u:object_r:vendor_mist_qteeconnector_service:s0
 vendor.qti.hardware.qteeconnector.IGPAppConnector/default    u:object_r:vendor_mist_qteeconnector_service:s0
+
+# Stock Qualcomm camera provider instance names.
+android.hardware.camera.provider.ICameraProvider/vendor.qti/0    u:object_r:hal_camera_service:s0
+android.hardware.camera.provider.ICameraProvider/vendor_qti/0   u:object_r:hal_camera_service:s0

@@ -16,3 +16,7 @@ vendor.media.target.qssi    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.video.disable.ubwc    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.mm.target.enable.qcom_parser    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.netflix.bsp_rev    u:object_r:vendor_mist_video_prop:s0 exact string
+
+# Settings applied by the stock Qualcomm display boot script.
+vendor.display.    u:object_r:vendor_mist_display_prop:s0 prefix
+vendor.gralloc.    u:object_r:vendor_mist_display_prop:s0 prefix
