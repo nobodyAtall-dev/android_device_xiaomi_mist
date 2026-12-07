@@ -15,7 +15,14 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Stock vendor still includes HIDL and vendor Binder services.
 PRODUCT_PACKAGES += hwservicemanager vndservicemanager mist_wlan_adrastea_config
 PRODUCT_PACKAGES += mist_start_subsys
-PRODUCT_PACKAGES += MistImsTelephonyOverlay
+PRODUCT_PACKAGES += \
+    MistImsTelephonyOverlay \
+    ims-ext-common \
+    ims_ext_common.xml \
+    qti-telephony-hidl-wrapper \
+    qti-telephony-utils \
+    qti_telephony_hidl_wrapper.xml \
+    qti_telephony_utils.xml
 
 # Temporary early-boot logging for the userdebug bring-up.
 PRODUCT_PACKAGES_DEBUG += mist_boot_log
