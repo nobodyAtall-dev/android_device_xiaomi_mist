@@ -2304,6 +2304,8 @@ vendor/lib64/libOmxCore.so|95ba35466c7dbbc3ac9aabacf4b34c479cd62b3a
 vendor/lib64/libOpenCL.so|8dfb387e215706c692884bbcd5e1b14cc83e4b5f
 vendor/lib64/libOpenCL_adreno.so|05d6e9bc0b4b52f20af05752e4bb7a6b64410563
 vendor/lib64/libQSEEComAPI.so|2bad3b01a80f83ac6bf628514bc9b72103db539b
+# QTEE listener from Sky vendor (xiaomi-sm4450-sky/android_vendor_xiaomi_sky@99479898c3bcdbb72eda0989b794ba73c5cb278f).
+vendor/lib64/libQTEEConnector_listener.so|041952f93b2c31d96537811f595e18a49e2e64b5
 vendor/lib64/libQTEEConnector_vendor.so|1d110b77daf5f2dabbb525eef5f1f6d027cb98e5
 vendor/lib64/libQcelp13SwCodec.so|fd770d9ca42d839d96702ca9c999e68137ac7d0b
 vendor/lib64/libQtiRilLoadable.so|89722f5526716c03866d48ca2759013493480a5c
