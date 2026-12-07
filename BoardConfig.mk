@@ -11,7 +11,9 @@ TARGET_CPU_VARIANT := generic
 TARGET_BOARD_PLATFORM := parrot
 TARGET_BOOTLOADER_BOARD_NAME := parrot
 TARGET_NO_BOOTLOADER := true
-BOARD_SHIPPING_API_LEVEL := 35
+# The shared HyperOS vendor board API uses the 2024-04 vendor API level.
+# The mist ODM's product launch SDK is declared separately in device.mk.
+BOARD_SHIPPING_API_LEVEL := 202404
 VENDOR_SECURITY_PATCH := 2026-05-05
 
 # Stock HyperOS OS3.0.304.0.WPUMIXM uses boot, vendor_boot, init_boot and a
