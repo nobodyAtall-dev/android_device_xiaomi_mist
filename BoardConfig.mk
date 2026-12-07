@@ -30,7 +30,9 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_CMDLINE := video=vfb:640x400,bpp=32,memsize=3072000 nokaslr log_buf_len=2M mtdoops.fingerprint=mist:15/OS3.0.304.0.WPUMIXM:user swinfo.fingerprint=mist:15/OS3.0.304.0.WPUMIXM:user erofs.reserved_pages=64
 BOARD_BOOTCONFIG := $(shell cat $(DEVICE_PATH)/bootconfig)
 ifneq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)))
-# Temporary bring-up diagnostic. Allow Qualcomm crash capture on a fatal init error.
+# Temporary bring-up diagnostics. Module loading exhausts the stock /dev/kmsg
+# burst limit before first-stage init reports mount errors.
+BOARD_KERNEL_CMDLINE += printk.devkmsg=on
 BOARD_BOOTCONFIG += androidboot.init_fatal_panic=true
 endif
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION) --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --dtb_offset 0x01f00000
