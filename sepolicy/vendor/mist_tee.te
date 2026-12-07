@@ -4,8 +4,8 @@ vendor_internal_prop(vendor_mist_keymint_config_prop)
 
 type vendor_mist_ufs_lun4_device, dev_type;
 type vendor_mist_sg_device, dev_type;
-type vendor_mist_qsee_heap, dev_type;
-type vendor_mist_qsee_ta_heap, dev_type;
+type vendor_mist_qsee_heap, dev_type, dmabuf_heap_device_type;
+type vendor_mist_qsee_ta_heap, dev_type, dmabuf_heap_device_type;
 type vendor_mist_tzstorage_file, file_type, data_file_type;
 
 allow tee block_device:dir { getattr search };
