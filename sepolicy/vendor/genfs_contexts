@@ -41,6 +41,10 @@ genfscon sysfs /kernel/mi_mempool/pids u:object_r:vendor_mist_mempool_sysfs:s0
 # Qualcomm startup services probe the remote processor class and SoC platform.
 genfscon sysfs /class/remoteproc u:object_r:vendor_mist_remoteproc_sysfs:s0
 genfscon sysfs /devices/soc0/hw_platform u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/platform_subtype u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/platform_subtype_id u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/platform_version u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/revision u:object_r:vendor_mist_qcv_sysfs:s0
 
 # The stock composer reads this fuse to validate the display refresh rate.
 genfscon sysfs /devices/platform/soc/soc:qfprom@0/feat_conf12 u:object_r:vendor_mist_display_fuse_sysfs:s0

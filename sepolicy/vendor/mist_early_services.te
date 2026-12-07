@@ -16,7 +16,8 @@ allow vendor_mist_sensors device:dir { read watch };
 wakelock_use(vendor_mist_sensors)
 allow vendor_mist_sensors vendor_mist_adsp_device:chr_file rw_file_perms;
 allow vendor_mist_sensors dmabuf_system_heap_device:chr_file r_file_perms;
-allow vendor_mist_sensors mnt_vendor_file:dir search;
+allow vendor_mist_sensors { mnt_vendor_file vendor_mist_persist_mount }:dir search;
+allow vendor_mist_sensors vendor_mist_qcv_sysfs:file r_file_perms;
 allow vendor_mist_sensors vendor_persist_sensors_file:dir create_dir_perms;
 allow vendor_mist_sensors vendor_persist_sensors_file:file create_file_perms;
 r_dir_file(vendor_mist_sensors, adsprpcd_file)
