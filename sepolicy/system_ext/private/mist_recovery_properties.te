@@ -1,6 +1,7 @@
 system_internal_prop(mist_cache_mount_time_prop)
 system_restricted_prop(mist_adb_root_prop)
 system_internal_prop(mist_recovery_adb_auth_prop)
+system_internal_prop(mist_fastbootd_available_prop)
 
 # Preserve access to the two properties that have platform prefix labels.
 get_prop(bootstat, mist_cache_mount_time_prop)

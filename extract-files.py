@@ -14,6 +14,8 @@ from extract_utils.fixups_lib import lib_fixups as common_lib_fixups
 from extract_utils.fixups_blob import blob_fixup
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 
+from init_compat import stock_init_replacements
+
 # Stock has distinct copies of these libraries under both vendor and ODM.
 odm_libraries = (
     'libMiDispDevManager',
@@ -129,6 +131,10 @@ def load_blob_fixups():
             rf'(?m)^(service[ \t]+(?:{services})[ \t]+(?:[^\r\n]*\\\r?\n)*[^\r\n]*)(\r?\n)',
             r'\1\2    user root\2',
         )
+    for path, replacements in stock_init_replacements().items():
+        fixup = fixups.setdefault(path, blob_fixup())
+        for pattern, replacement in replacements:
+            fixup.regex_replace(pattern, replacement)
     return fixups
 
 

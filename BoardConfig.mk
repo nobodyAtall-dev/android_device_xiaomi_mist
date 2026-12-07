@@ -86,6 +86,12 @@ TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
 
+# Vendor firmware aliases must exist in the read-only system-as-root image.
+BOARD_ROOT_EXTRA_SYMLINKS += \
+    /vendor/firmware_mnt:/firmware \
+    /vendor/bt_firmware:/bt_firmware \
+    /vendor/dsp:/dsp
+
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USERIMAGES_USE_EXT4 := true

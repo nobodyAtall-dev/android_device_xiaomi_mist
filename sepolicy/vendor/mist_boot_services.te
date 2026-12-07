@@ -1,0 +1,43 @@
+# Use dedicated labels for the auxiliary partitions checked by fs_mgr.
+type vendor_mist_persist_block_device, dev_type;
+type vendor_mist_qmcs_block_device, dev_type;
+type vendor_mist_persist_mount, file_type;
+type vendor_mist_qmcs_file, file_type, contextmount_type, vendor_file_type;
+
+allow fsck { vendor_mist_persist_block_device vendor_mist_qmcs_block_device }:blk_file rw_file_perms;
+allow init { vendor_mist_persist_mount vendor_mist_qmcs_file }:dir mounton;
+allow init vendor_mist_qmcs_file:filesystem { getattr mount unmount relabelfrom };
+allow vendor_mist_qmcs_file self:filesystem associate;
+
+# Init relabels the slotted symlinks created before SELinux loads.
+allow init boot_block_device:lnk_file relabelto;
+allow ueventd boot_block_device:lnk_file r_file_perms;
+
+type vendor_mist_qsee_topology_socket, file_type;
+type vendor_mist_qseecom_service, service_manager_type, hal_service_type;
+allow init vendor_mist_qsee_topology_socket:sock_file create_file_perms;
+binder_use(tee)
+add_service(tee, vendor_mist_qseecom_service)
+
+type vendor_mist_audioadsprpcd, domain;
+type vendor_mist_audioadsprpcd_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_adsp_device, dev_type;
+# Stock DSP files carry this context on disk.
+type adsprpcd_file, file_type, vendor_file_type;
+init_daemon_domain(vendor_mist_audioadsprpcd)
+allow init adsprpcd_file:dir mounton;
+allow vendor_mist_audioadsprpcd vendor_mist_adsp_device:chr_file rw_file_perms;
+allow vendor_mist_audioadsprpcd dmabuf_system_heap_device:chr_file r_file_perms;
+r_dir_file(vendor_mist_audioadsprpcd, adsprpcd_file)
+
+type vendor_mist_qcv, domain;
+type vendor_mist_qcv_exec, exec_type, vendor_file_type, file_type;
+domain_trans(init, vendor_mist_qcv_exec, vendor_mist_qcv)
+allow vendor_mist_qcv { vendor_shell_exec vendor_toolbox_exec toolbox_exec }:file rx_file_perms;
+type vendor_mist_qcv_sysfs, fs_type, sysfs_type;
+allow vendor_mist_qcv vendor_mist_qcv_sysfs:file r_file_perms;
+set_prop(vendor_mist_qcv, vendor_mist_qcv_prop)
+
+vendor_restricted_prop(vendor_mist_qcv_prop)
+vendor_restricted_prop(vendor_mist_stock_trigger_prop)
+get_prop(init, vendor_mist_stock_trigger_prop)

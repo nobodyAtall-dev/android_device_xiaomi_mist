@@ -55,7 +55,7 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti_recovery \
     fastbootd \
     update_engine_sideload
-PRODUCT_VENDOR_PROPERTIES += ro.fastbootd.available=true
+PRODUCT_SYSTEM_PROPERTIES += ro.fastbootd.available=true
 
 # SM4450 selects the stock ravelin manifest. Keep any SKU supplied by bootconfig.
 PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin

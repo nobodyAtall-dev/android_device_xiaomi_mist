@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: Apache-2.0
+
+import re
+
+# Stock init actions rejected for using private system properties.
+legacy_triggers = {
+    'vendor/etc/init/factorybsp_service.rc': (
+        'persist.sys.factory.ata_manual',
+    ),
+    'vendor/etc/init/factorybsp_service_qcom.rc': (
+        'ro.factory_mode',
+    ),
+    'vendor/etc/init/hw/init.qcom.rc': (
+        'persist.debug.trace',
+        'persist.sys.mba_boot_timeout',
+        'persist.sys.modem_auth_timeout',
+        'persist.sys.pil_proxy_timeout',
+        'persist.sys.qlogd',
+        'persist.sys.ssr.enable_debug',
+    ),
+    'vendor/etc/init/hw/init.qti.kernel.rc': (
+        'persist.sys.mba_boot_timeout',
+        'persist.sys.modem_auth_timeout',
+        'persist.sys.pil_proxy_timeout',
+        'persist.sys.ssr.enable_debug',
+        'persist.sys.stability.smartfocusio.v1',
+        'persist.sys.stability.smartfocusio.v3',
+    ),
+    'vendor/etc/init/hw/init.target.rc': (
+        'persist.sys.cota.carrier',
+        'ro.miui.customized.region',
+    ),
+    'vendor/etc/init/hypsys_vendor.rc': (
+        'persist.sys.abreuse.abstatus',
+    ),
+    'vendor/etc/init/init.boot_mode.rc': (
+        'sys.bootmode.enable',
+    ),
+    'vendor/etc/init/mi_ric.rc': (
+        'persist.sys.stability.mi_ric.dfq.ctrl',
+        'persist.sys.stability.mi_ric.io.ctrl',
+        'persist.sys.stability.mi_ric.io.starttime',
+        'persist.sys.stability.mi_ric.io.workgap',
+        'persist.sys.stability.mi_ric.io.worktime',
+    ),
+    'vendor/etc/init/vendor.xiaomi.hardware.cld_aidl-service.rc': (
+        'persist.sys.stability.smartgc.count',
+        'persist.sys.stability.smartgc.ctrl',
+    ),
+}
+
+
+def mist_property(name: str) -> str:
+    if name.startswith('persist.'):
+        return 'persist.vendor.mist.stock.' + name.removeprefix('persist.')
+    if name.startswith('ro.'):
+        return 'ro.vendor.mist.stock.' + name.removeprefix('ro.')
+    return 'vendor.mist.stock.' + name
+
+
+def stock_init_replacements():
+    changes = {
+        path: tuple(
+            (rf'(?<![\w.-]){re.escape(prop)}(?![\w.-])', mist_property(prop))
+            for prop in props
+        )
+        for path, props in legacy_triggers.items()
+    }
+    path = 'vendor/etc/init/hw/init.qcom.rc'
+    changes[path] += (
+        (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
+        (r'(?m)^    symlink /vendor/(?:firmware_mnt|bt_firmware|dsp) /(?:firmware|bt_firmware|dsp)\n', ''),
+    )
+    path = 'vendor/etc/init/hw/init.qti.kernel.rc'
+    changes[path] += (
+        (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
+        (r'(?m)^    write /proc/sys/kernel/printk [^\n]+\n', ''),
+        (r'(?m)^service memory-(?:init|post)-boot [^\n]+\n(?:[ \t]+[^\n]+\n)*\n?', ''),
+        (r'(?m)^    start memory-(?:init|post)-boot\n', ''),
+    )
+    path = 'vendor/etc/init/hw/init.target.rc'
+    changes[path] += (
+        (r'(?m)^    write /proc/sys/kernel/printk_devkmsg [^\n]+\n', ''),
+        (r'(?m)^    insmod /vendor/lib/modules/(?:mi_schedule|metis|migt|millet_core|binder_gki|millet_binder|millet_hs|millet_pkg|millet_sig|millet_oem_cgroup)[.]ko\n', ''),
+    )
+    changes['vendor/etc/init/hw/init.qti.ufs.rc'] = (
+        (r'(?m)^    exec [^\n]* /vendor/bin/init\.qti\.ufs\.debug\.sh\n', ''),
+    )
+    changes['vendor/etc/init/init.qti.qcv.rc'] = (
+        (r'(?m)(^    exec )u:r:vendor_qti_init_shell:s0( -- /vendor/bin/init\.qti\.qcv\.sh$)',
+         r'\1u:r:vendor_mist_qcv:s0\2'),
+    )
+    changes['vendor/bin/system_dlkm_modprobe.sh'] = (
+        (r'(?m)^for dir in \$\{SYSTEM_DLKM_DIR\} ;$', 'for dir in "${SYSTEM_DLKM_DIR}" "${SYSTEM_DLKM_DIR}"/* ;'),
+        (r'\$\{dir\}/\*/modules\.load', r'"${dir}/modules.load"'),
+        (r'\$\{dir\}/\*/', r'"${dir}/"'),
+    )
+    return changes
