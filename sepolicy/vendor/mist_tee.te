@@ -30,6 +30,7 @@ allow tee { vendor_persist_data_file vendor_persist_drm_file vendor_mist_tzstora
 set_prop(tee, vendor_mist_tee_listener_prop)
 get_prop(vold, vendor_mist_tee_listener_prop)
 get_prop(hal_gatekeeper_default, vendor_mist_tee_listener_prop)
+get_prop(tee, userspace_reboot_exported_prop)
 
 type vendor_mist_keymint, domain;
 type vendor_mist_keymint_exec, exec_type, vendor_file_type, file_type;
@@ -58,6 +59,8 @@ r_dir_file(vendor_mist_qteeconnector, vendor_mist_modem_firmware_file)
 # The stock ODM Weaver HAL uses QSEE and the Qualcomm AIDL connector.
 binder_use(hal_weaver_default)
 binder_call(hal_weaver_default, vendor_mist_qteeconnector)
+# Weaver passes its command buffer to the connector in the Binder request.
+allow vendor_mist_qteeconnector hal_weaver_default:fd use;
 allow hal_weaver_default vendor_mist_qteeconnector_service:service_manager find;
 allow hal_weaver_default tee_device:chr_file rw_file_perms;
 allow hal_weaver_default self:global_capability2_class_set wake_alarm;

@@ -1,2 +1,1 @@
 user=oem_2918 seinfo=platform name=.cacertservice domain=vendor_mist_cacert_app type=app_data_file levelFrom=all
-user=_app seinfo=platform name=org.codeaurora.ims isPrivApp=true domain=vendor_mist_ims_app type=app_data_file levelFrom=all

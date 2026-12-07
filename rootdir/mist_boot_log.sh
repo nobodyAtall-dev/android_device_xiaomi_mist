@@ -29,6 +29,8 @@ save_dmesg() {
         if [ "$#" -gt 0 ]; then
             /system/bin/cp "$logs/dmesg.txt" "$logs/dmesg-early-$1.txt"
         fi
+    else
+        /system/bin/rm -f "$logs/dmesg.next"
     fi
     /system/bin/sync
 }
@@ -66,7 +68,7 @@ while :; do
         raw_logger=$!
     fi
     if [ -z "$warning_logger" ] || ! kill -0 "$warning_logger" 2>/dev/null; then
-        record_logcat -f "$logs/logcat-warnings.txt" -r 2048 -n 2 \
+        record_logcat -f "$logs/logcat-warnings.txt" -r 1024 -n 2 \
             '*:W' audioadsprpcd:S sscrpcd:S \
             2>"$logs/logcat-warnings-error.txt" &
         warning_logger=$!
