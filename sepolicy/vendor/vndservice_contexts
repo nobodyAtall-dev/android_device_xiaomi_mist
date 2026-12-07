@@ -1,1 +1,2 @@
 display.qservice    u:object_r:vendor_mist_qdisplay_service:s0
+display.mistcservice    u:object_r:vendor_mist_stc_service:s0

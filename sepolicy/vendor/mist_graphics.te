@@ -8,7 +8,9 @@ allow vendor_mist_display_boot vendor_toolbox_exec:file { rx_file_perms execute_
 allow vendor_mist_display_boot vendor_mist_qcv_sysfs:file r_file_perms;
 set_prop(vendor_mist_display_boot, vendor_mist_display_prop)
 
-vendor_internal_prop(vendor_mist_display_prop)
+vendor_restricted_prop(vendor_mist_display_prop)
+get_prop(surfaceflinger, vendor_mist_display_prop)
+get_prop(vendor_init, vendor_mist_display_prop)
 get_prop(hal_graphics_composer_default, vendor_mist_display_prop)
 get_prop(hal_graphics_allocator_default, vendor_mist_display_prop)
 
@@ -22,3 +24,27 @@ allow hal_camera_default vendor_mist_qcv_sysfs:file r_file_perms;
 type vendor_mist_qdisplay_service, vndservice_manager_type;
 allow hal_graphics_composer_default vendor_mist_qdisplay_service:service_manager { add find };
 allow hal_camera_default vendor_mist_qdisplay_service:service_manager find;
+
+# The Xiaomi color manager publishes this separate service during composer init.
+type vendor_mist_stc_service, vndservice_manager_type;
+allow hal_graphics_composer_default vendor_mist_stc_service:service_manager { add find };
+
+type vendor_mist_display_data_file, file_type, data_file_type;
+type vendor_mist_display_socket, file_type;
+type vendor_mist_membuf_device, dev_type;
+type vendor_mist_panel_sysfs, fs_type, sysfs_type;
+allow hal_graphics_composer_default vendor_mist_display_data_file:dir create_dir_perms;
+allow hal_graphics_composer_default vendor_mist_display_data_file:file create_file_perms;
+allow init vendor_mist_display_socket:sock_file create_file_perms;
+allow hal_graphics_composer_default vendor_mist_display_socket:sock_file write;
+allow hal_graphics_composer_default vendor_mist_membuf_device:chr_file r_file_perms;
+allow hal_graphics_composer_default vendor_mist_panel_sysfs:file r_file_perms;
+allow hal_graphics_composer_default vendor_mist_qcv_sysfs:file r_file_perms;
+allow hal_graphics_composer_default { mnt_vendor_file oemfs }:dir search;
+allow hal_graphics_composer_default self:qipcrtr_socket create_socket_perms;
+allowxperm hal_graphics_composer_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+
+# Properties read by the stock Adreno driver in framework processes.
+vendor_restricted_prop(vendor_mist_adreno_prop)
+get_prop(surfaceflinger, vendor_mist_adreno_prop)
+get_prop(zygote, vendor_mist_adreno_prop)
