@@ -131,3 +131,9 @@
 /data/vendor/time(/.*)?                      u:object_r:vendor_mist_time_data_file:s0
 /dev/smem_log                                u:object_r:vendor_mist_smem_log_device:s0
 /vendor/bin/hw/vendor\.qti\.hardware\.display\.color-service    u:object_r:vendor_mist_display_color_exec:s0
+
+# Stock Power, Memtrack and Codec2 HAL executables use the platform HAL domains.
+/vendor/bin/hw/android\.hardware\.power-service    u:object_r:hal_power_default_exec:s0
+/vendor/bin/hw/vendor\.qti\.hardware\.memtrack-service    u:object_r:hal_memtrack_default_exec:s0
+/vendor/bin/hw/vendor\.qti\.media\.c2@1\.0-service    u:object_r:mediacodec_exec:s0
+/vendor/bin/hw/vendor\.qti\.media\.c2audio@1\.0-service    u:object_r:mediacodec_exec:s0
