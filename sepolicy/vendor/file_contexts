@@ -138,3 +138,9 @@
 /vendor/bin/hw/vendor\.qti\.media\.c2@1\.0-service    u:object_r:mediacodec_exec:s0
 /vendor/bin/hw/vendor\.qti\.media\.c2audio@1\.0-service    u:object_r:mediacodec_exec:s0
 /vendor/bin/pd-mapper    u:object_r:vendor_mist_pd_mapper_exec:s0
+
+# The stock composer probes V4L2 node names to locate the display rotator.
+/sys/devices(/platform)?/soc/[a-f0-9]+\.qcom,(vidc|mdss_cam|mdss_rotator)/video4linux/video[0-9]+/name    u:object_r:vendor_mist_rotator_sysfs:s0
+/sys/devices(/platform)?/soc/[a-f0-9]+\.qcom,cci/[a-f0-9]+\.qcom,cci:qcom,camera@[0-2]/video4linux/video[0-9]+/name    u:object_r:vendor_mist_rotator_sysfs:s0
+/sys/devices(/platform)?/soc/[a-f0-9]+\.qcom,mdss_rotator/caps    u:object_r:vendor_mist_rotator_sysfs:s0
+/sys/devices/virtual/rotator/mdss_rotator/caps    u:object_r:vendor_mist_rotator_sysfs:s0
