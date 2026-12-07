@@ -3281,12 +3281,6 @@ vendor/lib64/wifi_legacy.so;EXTRACT_ONLY|8a0ebdccec4f9db73a452986bf9541f587db013
 vendor/lib64/xiaomi.system.hypsys.common-V1-ndk.so|5be03139372c60873b18f33b9c5d59209e759874
 
 # Mist IMS
-product/etc/permissions/ims_ext_common.xml|5224d1fe43d9d3f1b921d716040fb5eafeb5159b
-product/framework/ims-ext-common.jar|0be8ec3f8715be8c4efd96f483d3f736e1162761
-system_ext/etc/permissions/qti_telephony_hidl_wrapper.xml|3b687e0ed64784e02508f85c0be9e74b3f52559a
-system_ext/etc/permissions/qti_telephony_utils.xml|94c95bd091e47c772f7d505d8f7e54b9f99da149
-system_ext/framework/qti-telephony-hidl-wrapper.jar|77c7f41948be53355f90de595c544ecedf57b879
-system_ext/framework/qti-telephony-utils.jar|b6c75083250ec30e049f8bb345b2411c64f11721
 system_ext/lib64/libdiag_system.so|b423bd43eb46cc50a8c5e5748c46924a3dd59459
 system_ext/lib64/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_ims_system|25ec9606fac3e25c5e0e52bea5825cb97396c7f1
 system/lib64/vendor.qti.diaghal-V1-ndk.so:system_ext/lib64/vendor.qti.diaghal-V1-ndk.so;MODULE_SUFFIX=_ims_system|6009c422380bbd34251406ec059595bcf2f2ddd3
