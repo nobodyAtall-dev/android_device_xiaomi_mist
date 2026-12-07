@@ -40,6 +40,12 @@ PRODUCT_COPY_FILES += $(foreach firmware,$(MIST_RECOVERY_TOUCH_FIRMWARE),\
 # Use the checkout's Qualcomm boot control service in both boot modes.
 PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/bootctrl
 
+# Include the stock fstab's firmware mount points in the read-only vendor image.
+PRODUCT_PACKAGES += \
+    vendor_bt_firmware_mountpoint \
+    vendor_dsp_mountpoint \
+    vendor_firmware_mnt_mountpoint
+
 # Recovery runs update_engine_sideload to apply the A/B OTA payload.
 # TODO(mist): verify recovery ADB, battery telemetry, slot control and fastbootd.
 PRODUCT_PACKAGES += \
