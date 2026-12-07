@@ -8,7 +8,11 @@ type vendor_mist_qsee_heap, dev_type, dmabuf_heap_device_type;
 type vendor_mist_qsee_ta_heap, dev_type, dmabuf_heap_device_type;
 type vendor_mist_tzstorage_file, file_type, data_file_type;
 
-# The UFS RPMB listener enumerates the BSG nodes under /dev.
+# The stock listener scans /dev, queries UFS with SG_IO, and drops UID/GID.
+# librpmb also uses the stock wake lock during transactions.
+allow tee self:global_capability_class_set { setgid setuid sys_rawio };
+allow tee self:global_capability2_class_set block_suspend;
+allow tee sysfs_wake_lock:file rw_file_perms;
 allow tee device:dir r_dir_perms;
 allow tee block_device:dir { getattr search };
 allow tee { vendor_mist_ufs_lun4_device vendor_mist_ufs_bsg_device }:chr_file rw_file_perms;
