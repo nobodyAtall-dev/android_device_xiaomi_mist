@@ -12,7 +12,17 @@ while read -r source mountpoint remainder; do
         break
     fi
 done </proc/mounts
-[ "$metadata_mounted" = yes ] && [ -d "$logs" ] || exit 1
+if [ "$metadata_mounted" != yes ]; then
+    /system/bin/log -t mist-boot-log -p e "/metadata is not mounted"
+    exit 1
+fi
+
+if ! /system/bin/getprop ro.boottime.init >"$logs/logger-started"; then
+    /system/bin/log -t mist-boot-log -p e "Cannot write to $logs"
+    exit 1
+fi
+
+/system/bin/sync
 
 if [ -f "$logs/dmesg.txt" ]; then
     /system/bin/mv -f "$logs/dmesg.txt" "$logs/dmesg.previous.txt"

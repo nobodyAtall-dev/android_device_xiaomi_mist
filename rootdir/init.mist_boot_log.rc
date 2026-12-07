@@ -1,7 +1,17 @@
 # Temporary mist boot diagnostics. Remove after the first successful boot tests.
 on early-init && property:ro.debuggable=1
+    write /dev/kmsg "<6>mist-boot-log: entered early-init"
     mkdir /metadata/mist-logs 0700 root root
     restorecon /metadata/mist-logs
+    write /metadata/mist-logs/early-init ${ro.boottime.init}
+    start mist_boot_log
+
+# Retry after filesystem setup if the first attempt could not access /metadata.
+on post-fs && property:ro.debuggable=1
+    write /dev/kmsg "<6>mist-boot-log: entered post-fs"
+    mkdir /metadata/mist-logs 0700 root root
+    restorecon /metadata/mist-logs
+    write /metadata/mist-logs/post-fs ${ro.boottime.init}
     start mist_boot_log
 
 service mist_boot_log /system_ext/bin/mist_boot_log

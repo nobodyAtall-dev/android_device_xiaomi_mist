@@ -2,12 +2,14 @@
 
 #include <errno.h>
 #include <linux/input-event-codes.h>
+#include <mntent.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mount.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
 #include <android-base/logging.h>
-#include <fs_mgr/roots.h>
-#include <fstab/fstab.h>
 #include <private/android_filesystem_config.h>
 
 #include "recovery_ui/device.h"
@@ -16,22 +18,37 @@
 namespace {
 
 constexpr char kMetadataMount[] = "/metadata";
+constexpr char kMetadataBlockDevice[] = "/dev/block/bootdevice/by-name/metadata";
 constexpr char kOtaMetadataDirectory[] = "/metadata/ota";
 
 // Recovery formats /metadata during a reset. Android normally makes this
 // directory on boot, but sideload also needs it before Android has run.
 void PrepareOtaMetadata() {
-  android::fs_mgr::Fstab mounted;
-  android::fs_mgr::Fstab recovery_fstab;
-  if (!android::fs_mgr::ReadFstabFromFile("/proc/mounts", &mounted) ||
-      !android::fs_mgr::ReadDefaultFstab(&recovery_fstab)) {
-    LOG(ERROR) << "Cannot read the mount table or recovery fstab for OTA metadata";
+  FILE* mounts = setmntent("/proc/mounts", "r");
+  if (!mounts) {
+    PLOG(ERROR) << "Cannot read mount table for OTA metadata";
     return;
   }
 
-  const bool mounted_here = !android::fs_mgr::GetEntryForMountPoint(&mounted, kMetadataMount);
-  if (mounted_here && !android::fs_mgr::EnsurePathMounted(&recovery_fstab, kMetadataMount)) {
-    LOG(ERROR) << "Cannot mount /metadata to prepare OTA snapshots";
+  bool already_mounted = false;
+  while (const auto* entry = getmntent(mounts)) {
+    if (strcmp(entry->mnt_dir, kMetadataMount) == 0) {
+      already_mounted = true;
+      break;
+    }
+  }
+  const bool mount_table_error = ferror(mounts);
+  endmntent(mounts);
+  if (mount_table_error) {
+    LOG(ERROR) << "Cannot finish reading mount table for OTA metadata";
+    return;
+  }
+
+  // Match mist's recovery fstab. Do not format /metadata if mounting fails.
+  if (!already_mounted &&
+      mount(kMetadataBlockDevice, kMetadataMount, "f2fs", MS_NOATIME | MS_NOSUID | MS_NODEV,
+            "discard") != 0) {
+    PLOG(ERROR) << "Cannot mount /metadata to prepare OTA snapshots";
     return;
   }
 
@@ -47,8 +64,8 @@ void PrepareOtaMetadata() {
     }
   }
 
-  if (mounted_here && !android::fs_mgr::EnsurePathUnmounted(&recovery_fstab, kMetadataMount)) {
-    LOG(ERROR) << "Cannot unmount /metadata after preparing OTA snapshots";
+  if (!already_mounted && umount(kMetadataMount) != 0) {
+    PLOG(ERROR) << "Cannot unmount /metadata after preparing OTA snapshots";
   }
 }
 

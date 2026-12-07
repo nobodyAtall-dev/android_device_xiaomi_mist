@@ -6,7 +6,9 @@ type mist_boot_log_file, file_type;
 userdebug_or_eng(`
   init_daemon_domain(mist_boot_log)
 
+  allow init metadata_file:dir { add_name write };
   allow init mist_boot_log_file:dir create_dir_perms;
+  allow init mist_boot_log_file:file create_file_perms;
   allow mist_boot_log metadata_file:dir search;
   allow mist_boot_log mist_boot_log_file:dir rw_dir_perms;
   allow mist_boot_log mist_boot_log_file:file create_file_perms;
@@ -14,6 +16,7 @@ userdebug_or_eng(`
   allow mist_boot_log proc_mounts:file r_file_perms;
   allow mist_boot_log self:global_capability2_class_set syslog;
   allow mist_boot_log kernel:system syslog_read;
+  get_prop(mist_boot_log, boottime_prop)
   read_logd(mist_boot_log)
 
   recovery_only(`
