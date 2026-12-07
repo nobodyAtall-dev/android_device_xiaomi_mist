@@ -40,6 +40,7 @@
 /vendor/bin/hw/vendor\.qti\.hardware\.vibrator\.service    u:object_r:hal_vibrator_default_exec:s0
 
 # Stock auxiliary mounts, QSEE service socket, and ADSP device nodes.
+/dev/block/platform/soc/1d84000\.ufshc/by-name/ssd    u:object_r:vendor_mist_ssd_block_device:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/persist    u:object_r:vendor_mist_persist_block_device:s0
 /dev/block/platform/soc/1d84000\.ufshc/by-name/qmcs    u:object_r:vendor_mist_qmcs_block_device:s0
 /mnt/vendor/persist    -d    u:object_r:vendor_mist_persist_mount:s0
