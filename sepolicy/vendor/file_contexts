@@ -13,6 +13,7 @@
 # UFS disks with the slot GPT entries, and the controller's BSG node.
 /dev/block/platform/soc/1d84000\.ufshc/sd[ae]    u:object_r:vendor_mist_gpt_block_device:s0
 /dev/ufs-bsg0    u:object_r:vendor_mist_ufs_bsg_device:s0
+/dev/0:0:0:49476    u:object_r:vendor_mist_ufs_bsg_device:s0
 
 # Stock hardware nodes and executable paths used during Android boot.
 /dev/kgsl-3d0    u:object_r:gpu_device:s0

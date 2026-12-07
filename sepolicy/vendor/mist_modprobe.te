@@ -6,6 +6,12 @@ domain_trans(init, vendor_mist_modprobe_exec, vendor_modprobe)
 allow vendor_modprobe vendor_shell_exec:file rx_file_perms;
 allow vendor_modprobe vendor_toolbox_exec:file rx_file_perms;
 allow vendor_modprobe block_device:dir search;
+# cfg80211 installs its built-in regulatory certificates during module init.
+allow vendor_modprobe self:key write;
+allow vendor_modprobe kernel:key search;
+
+# The kernel RFCOMM worker binds Bluetooth's reserved L2CAP PSM.
+allow kernel self:capability net_bind_service;
 allow vendor_modprobe system_dlkm_file:system module_load;
 r_dir_file(vendor_modprobe, system_dlkm_file)
 set_prop(vendor_modprobe, vendor_mist_modules_ready_prop)

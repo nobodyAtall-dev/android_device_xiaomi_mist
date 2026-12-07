@@ -140,7 +140,8 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD := $(shell cat $(MIST_VENDOR_MODULES)/modules.l
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_MODULES)/modules.blocklist
 
 BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(MIST_SYSTEM_MODULES)/*.ko)
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(shell cat $(MIST_SYSTEM_MODULES)/modules.load)
+# The stock prebuilt includes ptp_kvm, but its clock probe fails on mist.
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(filter-out ptp_kvm.ko,$(shell cat $(MIST_SYSTEM_MODULES)/modules.load))
 
 # Match the stock AVB chain layout using the checkout's development key.
 # TODO(mist): verify bootloader signing and rollback requirements on hardware.

@@ -1133,9 +1133,9 @@ vendor/etc/init/ffu.rc|4c8c108d0be2e90ec49c1a22111b3d8d7fea3444
 vendor/etc/init/fingerprint-odm.rc|321a1139ef9c52a1578a68b12c416f0de204170a
 vendor/etc/init/hostapd.android.rc|d7d29a421ab21762b6e511cedb157f21314c2a01
 vendor/etc/init/hw/init.qcom.factory.rc|6277469b52a42fe0050cc5edcf5cd5f7421ee374
-vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|5a84ba0cff94aa24e38704933dd0c1d821880c12
+vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|0b7136cb6ce30c018c92c97b3aec578fb4241608
 vendor/etc/init/hw/init.qcom.usb.rc|6cf918a4c991b06dba118f85ecbaefa7d7c13fd2
-vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5|77ae36bd3352207e467dd42a7b0c070f62d3625e
+vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5|b6f2e0eead682f4760a723724bfaaaa2624ca45d
 vendor/etc/init/hw/init.qti.kernel.target.rc|3d9f2a69b4cc4ac8a0119667b60f4953db1c4641
 vendor/etc/init/hw/init.qti.ufs.rc|95eae15b3e1def85866edfe617f1ea737dbbbafd|890eda1ac2af909b0fdb0cc4c54782e3cbd5fcf1
 vendor/etc/init/hw/init.target.rc|1e7ba6ff0564fc6098a57cb9d3c06955c1741dc2|666dcaae646fb8dc7441340bbd0746c484235d0c

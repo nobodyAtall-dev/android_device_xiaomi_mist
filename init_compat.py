@@ -72,10 +72,13 @@ def stock_init_replacements():
     path = 'vendor/etc/init/hw/init.qcom.rc'
     changes[path] += (
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
+        (r'(?m)^    write /sys/bus/platform/devices/1d84000\.ufshc/clkscale_enable [01]\n', ''),
+        (r'(?m)^    symlink /sdcard /(?:mnt/sdcard|storage/sdcard0)\n', ''),
         (r'(?m)^    symlink /vendor/(?:firmware_mnt|bt_firmware|dsp) /(?:firmware|bt_firmware|dsp)\n', ''),
     )
     path = 'vendor/etc/init/hw/init.qti.kernel.rc'
     changes[path] += (
+        (r'(?m)^    write /dev/cpuctl/(?:background|foreground|top-app)/cpu\.uclamp\.(?:sched_boost_no_override|colocate) [01]\n', ''),
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
         (r'(?m)^    write /proc/sys/kernel/printk [^\n]+\n', ''),
         (r'(?m)^service memory-(?:init|post)-boot [^\n]+\n(?:[ \t]+[^\n]+\n)*\n?', ''),

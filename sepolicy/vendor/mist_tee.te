@@ -8,9 +8,12 @@ type vendor_mist_qsee_heap, dev_type, dmabuf_heap_device_type;
 type vendor_mist_qsee_ta_heap, dev_type, dmabuf_heap_device_type;
 type vendor_mist_tzstorage_file, file_type, data_file_type;
 
+# The UFS RPMB listener enumerates the BSG nodes under /dev.
+allow tee device:dir r_dir_perms;
 allow tee block_device:dir { getattr search };
 allow tee { vendor_mist_ufs_lun4_device vendor_mist_ufs_bsg_device }:chr_file rw_file_perms;
 allow tee vendor_mist_sg_device:chr_file { rw_file_perms setattr };
+allow tee { vendor_mist_qsee_heap vendor_mist_qsee_ta_heap }:chr_file r_file_perms;
 allow tee mnt_vendor_file:dir search;
 allow tee { vendor_persist_data_file vendor_persist_drm_file vendor_mist_tzstorage_file }:dir create_dir_perms;
 allow tee { vendor_persist_data_file vendor_persist_drm_file vendor_mist_tzstorage_file }:file create_file_perms;

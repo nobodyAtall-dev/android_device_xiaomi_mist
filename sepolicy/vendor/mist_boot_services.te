@@ -40,6 +40,7 @@ allow vendor_mist_qcv { vendor_shell_exec vendor_toolbox_exec toolbox_exec }:fil
 type vendor_mist_qcv_sysfs, fs_type, sysfs_type;
 allow vendor_mist_qcv vendor_mist_qcv_sysfs:file r_file_perms;
 set_prop(vendor_mist_qcv, vendor_mist_qcv_prop)
+get_prop(vendor_init, vendor_mist_qcv_prop)
 
 vendor_restricted_prop(vendor_mist_qcv_prop)
 vendor_restricted_prop(vendor_mist_stock_trigger_prop)
