@@ -72,3 +72,64 @@ allow init vendor_mist_ipacm_socket:sock_file create_file_perms;
 
 type vendor_mist_fm_service, service_manager_type, hal_service_type;
 allow hal_bluetooth_default vendor_mist_fm_service:service_manager { add find };
+
+# The stock TMS NFC HAL registers a vendor extension before exposing NFC.
+type vendor_mist_tms_nfc_service, service_manager_type, hal_service_type;
+type vendor_mist_nfc_data_file, file_type, data_file_type;
+allow hal_nfc_default vendor_mist_tms_nfc_service:service_manager { add find };
+allow { nfc hal_secure_element_default } vendor_mist_tms_nfc_service:service_manager find;
+allow hal_nfc_default vendor_mist_nfc_data_file:dir create_dir_perms;
+allow hal_nfc_default vendor_mist_nfc_data_file:file create_file_perms;
+
+allow hal_tetheroffload_default vendor_mist_ipacm_socket:sock_file write;
+type vendor_mist_pal_service, service_manager_type, hal_service_type;
+allow hal_audio_default vendor_mist_pal_service:service_manager { add find };
+allow hal_vibrator_default vendor_mist_pal_service:service_manager find;
+binder_call(hal_vibrator_default, hal_audio_default)
+
+# qcrilNrd aborts during QMI discovery if it cannot create its QRTR socket.
+allow rild self:qipcrtr_socket create_socket_perms;
+allowxperm rild self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+
+type vendor_mist_radio_aidl_service, service_manager_type, hal_service_type;
+allow rild vendor_mist_radio_aidl_service:service_manager { add find };
+type vendor_mist_radio_socket, file_type;
+allow rild vendor_mist_radio_socket:dir rw_dir_perms;
+allow rild vendor_mist_radio_socket:sock_file create_file_perms;
+
+# Qualcomm's PeripheralManager is a separate vendor Binder server.
+type vendor_mist_per_mgr, domain;
+type vendor_mist_per_mgr_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_per_mgr_service, vndservice_manager_type;
+type vendor_mist_ssr_device, dev_type;
+vendor_internal_prop(vendor_mist_peripheral_prop)
+init_daemon_domain(vendor_mist_per_mgr)
+vndbinder_use(vendor_mist_per_mgr)
+binder_call(rild, vendor_mist_per_mgr)
+allow rild vendor_mist_per_mgr_service:service_manager find;
+allow vendor_mist_per_mgr vendor_mist_per_mgr_service:service_manager { add find };
+allow vendor_mist_per_mgr self:qipcrtr_socket create_socket_perms;
+allowxperm vendor_mist_per_mgr self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+allow vendor_mist_per_mgr vendor_mist_ssr_device:chr_file rw_file_perms;
+set_prop(vendor_mist_per_mgr, vendor_mist_peripheral_prop)
+
+# The stock time daemon updates the RTC offset after userdata is unlocked.
+type vendor_mist_time_daemon, domain;
+type vendor_mist_time_daemon_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_time_data_file, file_type, data_file_type;
+type vendor_mist_smem_log_device, dev_type;
+vendor_internal_prop(vendor_mist_time_prop)
+init_daemon_domain(vendor_mist_time_daemon)
+allow vendor_mist_time_daemon self:capability sys_time;
+allow vendor_mist_time_daemon rtc_device:chr_file r_file_perms;
+allow vendor_mist_time_daemon vendor_mist_smem_log_device:chr_file rw_file_perms;
+allow vendor_mist_time_daemon self:qipcrtr_socket create_socket_perms;
+allowxperm vendor_mist_time_daemon self:qipcrtr_socket ioctl { 0xc300-0xc305 };
+allow vendor_mist_time_daemon { mnt_vendor_file vendor_mist_persist_mount }:dir search;
+allow vendor_mist_time_daemon { vendor_mist_time_data_file vendor_persist_time_file }:dir rw_dir_perms;
+allow vendor_mist_time_daemon { vendor_mist_time_data_file vendor_persist_time_file }:file create_file_perms;
+get_prop(vendor_mist_time_daemon, vendor_mist_time_prop)
+
+# Init writes the vendor mempool PID requested by the stock service definition.
+type vendor_mist_mempool_sysfs, fs_type, sysfs_type;
+allow init vendor_mist_mempool_sysfs:file { getattr open write };

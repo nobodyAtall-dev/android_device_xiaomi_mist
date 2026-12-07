@@ -24,3 +24,13 @@ vendor.debug.egl.profiler           u:object_r:vendor_mist_adreno_prop:s0 exact
 vendor.debug.prerotation.disable    u:object_r:vendor_mist_adreno_prop:s0 exact
 ro.vendor.graphics.memory           u:object_r:vendor_mist_adreno_prop:s0 exact
 vendor.radio.db_state               u:object_r:vendor_mist_radio_db_prop:s0 exact
+vendor.peripheral.                  u:object_r:vendor_mist_peripheral_prop:s0 prefix
+
+# Properties written by the stock Qualcomm radio process.
+persist.vendor.radio.stack_id_0          u:object_r:vendor_mist_radio_db_prop:s0 exact
+persist.vendor.radio.stack_id_1          u:object_r:vendor_mist_radio_db_prop:s0 exact
+vendor.radio.qcril_pre_init_lock_held    u:object_r:vendor_mist_radio_db_prop:s0 exact
+ro.vendor.radio.manufacturer_id          u:object_r:vendor_mist_radio_db_prop:s0 exact
+ro.vendor.radio.hal_chip_id               u:object_r:vendor_mist_radio_db_prop:s0 exact
+persist.vendor.delta_time.enable         u:object_r:vendor_mist_time_prop:s0 exact
+vendor.debug.time_services.enable        u:object_r:vendor_mist_time_prop:s0 exact

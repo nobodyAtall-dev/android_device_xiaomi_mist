@@ -48,3 +48,21 @@ allowxperm hal_graphics_composer_default self:qipcrtr_socket ioctl { 0xc300-0xc3
 vendor_restricted_prop(vendor_mist_adreno_prop)
 get_prop(surfaceflinger, vendor_mist_adreno_prop)
 get_prop(zygote, vendor_mist_adreno_prop)
+
+# The color manager also probes panel-specific calibration in persist.
+allow hal_graphics_composer_default vendor_mist_persist_mount:dir search;
+allow hal_graphics_composer_default vendor_persist_display_file:dir search;
+allow hal_graphics_composer_default vendor_persist_display_file:file r_file_perms;
+
+# The stock Adreno profiles client looks up the QSPM AIDL service.
+type vendor_mist_qspm, domain;
+type vendor_mist_qspm_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_qspm_data_file, file_type, data_file_type;
+type vendor_mist_qspm_service, service_manager_type, hal_service_type;
+init_daemon_domain(vendor_mist_qspm)
+binder_use(vendor_mist_qspm)
+binder_call(surfaceflinger, vendor_mist_qspm)
+allow surfaceflinger vendor_mist_qspm_service:service_manager find;
+allow vendor_mist_qspm vendor_mist_qspm_service:service_manager { add find };
+allow vendor_mist_qspm vendor_mist_qspm_data_file:dir create_dir_perms;
+allow vendor_mist_qspm vendor_mist_qspm_data_file:file create_file_perms;
