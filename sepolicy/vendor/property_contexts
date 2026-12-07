@@ -19,7 +19,6 @@ ctl.stop$vendor.qcrild    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
 ctl.start$vendor.qcrild2    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
 ctl.stop$vendor.qcrild2    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
 ctl.stop$vendor.qcrild3    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
-ctl.start$qmiproxy    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
 odm.ril.radio.status.sim1    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string

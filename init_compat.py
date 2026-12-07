@@ -76,6 +76,7 @@ def stock_init_replacements():
     )
     path = 'vendor/etc/init/hw/init.qcom.rc'
     changes[path] += (
+        (r'(?m)^service qmiproxy /system/bin/qmiproxy\n(?:[ \t]+[^\n]+\n)*', ''),
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
         (r'(?m)^    write /sys/bus/platform/devices/1d84000\.ufshc/clkscale_enable [01]\n', ''),
         (r'(?m)^    symlink /sdcard /(?:mnt/sdcard|storage/sdcard0)\n', ''),
@@ -115,6 +116,29 @@ def stock_init_replacements():
     changes['vendor/bin/init.kernel.post_boot.sh'] = (
         # Android's own init and mmd manage swap on LineageOS.
         (r'(?m)^\s*configure_zram_parameters[ \t]*\n', ''),
+    )
+    changes['vendor/bin/init.qcrild.sh'] = (
+        # Stock Mist ships no qmiproxy executable. Keep the legacy SGLTE
+        # modem-index assignment and remove the calls to the missing service.
+        (r'(?m)^        case "\$baseband" in\n'
+         r'            "svlte2a" \| "csfb"\)\n'
+         r'              start qmiproxy\n'
+         r'            ;;\n'
+         r'            "sglte" \| "sglte2" \)\n'
+         r'              if \[ "x\$sgltecsfb" != "xtrue" \]; then\n'
+         r'                  start qmiproxy\n'
+         r'              else\n'
+         r'                  setprop persist\.vendor\.radio\.voice\.modem\.index 0\n'
+         r'              fi\n'
+         r'            ;;\n'
+         r'        esac$',
+         '        case "$baseband" in\n'
+         '            "sglte" | "sglte2")\n'
+         '                if [ "x$sgltecsfb" = "xtrue" ]; then\n'
+         '                    setprop persist.vendor.radio.voice.modem.index 0\n'
+         '                fi\n'
+         '                ;;\n'
+         '        esac'),
     )
     changes['vendor/bin/system_dlkm_modprobe.sh'] = (
         (r'(?ms)^SYSTEM_DLKM_DIR=.*\Z', '''# Let Android modprobe read the module list and dependency files directly.

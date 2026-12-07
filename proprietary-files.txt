@@ -620,7 +620,7 @@ vendor/bin/init.qcom.sdio.sh|3da734396761807eef7334b335b5d8f855920e89
 vendor/bin/init.qcom.sensors.sh|972d4335308476c6346ca2f19bc3262601a676e4
 vendor/bin/init.qcom.sh|fcbfd0fd6fcc9f7dcfcc2d958bd54a99169af130
 vendor/bin/init.qcom.usb.sh|da78f3e970e9af3c3392f97bc89bb5847f33423d
-vendor/bin/init.qcrild.sh|3eef5eac0bd525930677216ac782e89d4b000893
+vendor/bin/init.qcrild.sh|3eef5eac0bd525930677216ac782e89d4b000893|b47196e5ef9525e67960cabcdd6ca895f959fdbe
 vendor/bin/init.qti.cam.perfopt.sh|c2ca41f197078025747c50b3bd13f0969a051086
 vendor/bin/init.qti.display_boot.sh|d5504f0b223e5d247308272ef6f70f65ae7d6fa9
 vendor/bin/init.qti.kernel.debug-parrot.sh|877912b484acd5f911edcbcb04ff4e03a9b7d7ed
@@ -1133,7 +1133,7 @@ vendor/etc/init/ffu.rc|4c8c108d0be2e90ec49c1a22111b3d8d7fea3444
 vendor/etc/init/fingerprint-odm.rc|321a1139ef9c52a1578a68b12c416f0de204170a
 vendor/etc/init/hostapd.android.rc|d7d29a421ab21762b6e511cedb157f21314c2a01
 vendor/etc/init/hw/init.qcom.factory.rc|6277469b52a42fe0050cc5edcf5cd5f7421ee374
-vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|0b7136cb6ce30c018c92c97b3aec578fb4241608
+vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|d17a896f5eb785196df13280e7fe8b939c9d6db8
 vendor/etc/init/hw/init.qcom.usb.rc|6cf918a4c991b06dba118f85ecbaefa7d7c13fd2
 vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5|eecd50d97f016e9c0837f36a845f79b444d7b9cc
 vendor/etc/init/hw/init.qti.kernel.target.rc|3d9f2a69b4cc4ac8a0119667b60f4953db1c4641
