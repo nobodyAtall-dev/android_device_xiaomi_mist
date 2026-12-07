@@ -140,3 +140,17 @@ allow vendor_mist_per_mgr vendor_mist_remoteproc_sysfs:lnk_file r_file_perms;
 
 vendor_internal_prop(vendor_mist_bt_soc_prop)
 set_prop(hal_bluetooth_default, vendor_mist_bt_soc_prop)
+
+# Qualcomm's Protection Domain mapper serves audio and sensor lookups over QRTR.
+type vendor_mist_pd_mapper, domain;
+type vendor_mist_pd_mapper_exec, exec_type, vendor_file_type, file_type;
+vendor_internal_prop(vendor_mist_pd_locator_debug_prop)
+init_daemon_domain(vendor_mist_pd_mapper)
+
+# Mist mounts the modem firmware read-only with a dedicated context.
+r_dir_file(vendor_mist_pd_mapper, vendor_mist_modem_firmware_file)
+get_prop(vendor_mist_pd_mapper, vendor_mist_pd_locator_debug_prop)
+allow vendor_mist_pd_mapper self:capability { setgid setuid setpcap net_bind_service };
+allow vendor_mist_pd_mapper self:{ socket qipcrtr_socket } create_socket_perms;
+allowxperm vendor_mist_pd_mapper self:socket ioctl 0xc304;
+allowxperm vendor_mist_pd_mapper self:qipcrtr_socket ioctl { 0xc300-0xc305 };
