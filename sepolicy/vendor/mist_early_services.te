@@ -276,6 +276,28 @@ allow vendor_mist_cacert_app app_api_service:service_manager find;
 add_service(vendor_mist_cacert_app, vendor_mist_cacert_service)
 allow vendor_mist_cacert_app self:qipcrtr_socket create_socket_perms_no_ioctl;
 
+# Stock biometrics and touch services already have device VINTF declarations.
+type vendor_mist_fingerprint_device, dev_type;
+allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_perms;
+allow { hal_face_default hal_fingerprint_default } tee_device:chr_file rw_file_perms;
+hal_client_domain(hal_face_default, hal_graphics_allocator)
+allow hal_face_default hal_graphics_mapper_service:service_manager find;
+allow hal_face_default fwk_camera_service:service_manager find;
+binder_call(hal_face_default, cameraserver)
+get_prop(hal_face_default, camera_config_prop)
+
+type vendor_mist_touchfeature, domain;
+type vendor_mist_touchfeature_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_touchfeature_device, dev_type;
+type vendor_mist_touchfeature_service, hal_service_type, service_manager_type;
+init_daemon_domain(vendor_mist_touchfeature)
+binder_use(vendor_mist_touchfeature)
+add_service(vendor_mist_touchfeature, vendor_mist_touchfeature_service)
+allow vendor_mist_touchfeature vendor_mist_touchfeature_device:chr_file rw_file_perms;
+allow vendor_mist_touchfeature self:capability sys_nice;
+binder_call(hal_fingerprint_default, vendor_mist_touchfeature)
+allow hal_fingerprint_default vendor_mist_touchfeature_service:service_manager find;
+
 vendor_internal_prop(vendor_mist_bt_soc_prop)
 set_prop(hal_bluetooth_default, vendor_mist_bt_soc_prop)
 

@@ -54,3 +54,11 @@ allow vendor_mist_qteeconnector tee_device:chr_file rw_file_perms;
 allow vendor_mist_qteeconnector { vendor_mist_qsee_heap vendor_mist_qsee_ta_heap }:chr_file r_file_perms;
 allow vendor_mist_qteeconnector tee:unix_dgram_socket sendto;
 r_dir_file(vendor_mist_qteeconnector, vendor_mist_modem_firmware_file)
+
+# The stock ODM Weaver HAL uses QSEE and the Qualcomm AIDL connector.
+binder_use(hal_weaver_default)
+binder_call(hal_weaver_default, vendor_mist_qteeconnector)
+allow hal_weaver_default vendor_mist_qteeconnector_service:service_manager find;
+allow hal_weaver_default tee_device:chr_file rw_file_perms;
+allow hal_weaver_default self:global_capability2_class_set wake_alarm;
+get_prop(hal_weaver_default, boot_status_prop)

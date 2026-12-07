@@ -19,6 +19,13 @@
 # Stock hardware nodes and executable paths used during Android boot.
 /dev/kgsl-3d0    u:object_r:gpu_device:s0
 /dev/qseecom    u:object_r:tee_device:s0
+/odm/bin/hw/android\.hardware\.weaver    u:object_r:hal_weaver_default_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.odm    u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/mifaced    u:object_r:hal_face_default_exec:s0
+/data/vendor/face(/.*)?    u:object_r:face_vendor_data_file:s0
+/dev/xiaomi-fp    u:object_r:vendor_mist_fingerprint_device:s0
+/odm/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service    u:object_r:vendor_mist_touchfeature_exec:s0
+/dev/xiaomi-(thp|touch|touch-knock)    u:object_r:vendor_mist_touchfeature_device:s0
 /vendor/bin/(system_dlkm_modprobe|vendor_modprobe)\.sh    u:object_r:vendor_mist_modprobe_exec:s0
 /vendor/firmware_mnt    -d    u:object_r:vendor_mist_modem_firmware_file:s0
 /vendor/bt_firmware    -d    u:object_r:vendor_mist_bt_firmware_file:s0

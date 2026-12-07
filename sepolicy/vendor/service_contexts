@@ -15,6 +15,7 @@ vendor.qti.hardware.perf2.IPerf/default       u:object_r:vendor_mist_perf_servic
 vendor.qti.gnss.ILocAidlGnss/default          u:object_r:hal_gnss_service:s0
 vendor.qti.hardware.fm.IFmHci/default        u:object_r:vendor_mist_fm_service:s0
 vendor.tms.tmsnfc_aidl.ITmsNfc/default         u:object_r:vendor_mist_tms_nfc_service:s0
+vendor.xiaomi.hw.touchfeature.ITouchFeature/default    u:object_r:vendor_mist_touchfeature_service:s0
 vendor.qti.qspmhal.IQspmhal/default            u:object_r:vendor_mist_qspm_service:s0
 
 # Stock vendor radio interfaces published by the Mist RIL.
