@@ -22,6 +22,8 @@ genfscon sysfs /devices/soc0/display u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/chip_id u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
+genfscon sysfs /class/power_debug/temp_aware u:object_r:vendor_mist_thermal_control_sysfs:s0
+genfscon sysfs /class/qcom-battery/revchg_bcl u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /class/uio u:object_r:sysfs_uio:s0
 genfscon sysfs /devices/platform/soc/0.qcom,rmtfs_sharedmem/uio u:object_r:sysfs_uio:s0
 

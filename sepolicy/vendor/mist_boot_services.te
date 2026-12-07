@@ -33,6 +33,38 @@ allow vendor_mist_audioadsprpcd vendor_mist_adsp_device:chr_file rw_file_perms;
 allow vendor_mist_audioadsprpcd dmabuf_system_heap_device:chr_file r_file_perms;
 r_dir_file(vendor_mist_audioadsprpcd, adsprpcd_file)
 
+# Keep the ADSP and CDSP root protection-domain listeners distinct.
+type vendor_mist_adsprpcd, domain;
+type vendor_mist_adsprpcd_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_cdsprpcd, domain;
+type vendor_mist_cdsprpcd_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_cdsp_device, dev_type;
+init_daemon_domain(vendor_mist_adsprpcd)
+init_daemon_domain(vendor_mist_cdsprpcd)
+allow vendor_mist_adsprpcd vendor_mist_adsp_device:chr_file r_file_perms;
+allow vendor_mist_cdsprpcd vendor_mist_cdsp_device:chr_file r_file_perms;
+allow { vendor_mist_adsprpcd vendor_mist_cdsprpcd } { dmabuf_system_heap_device vendor_mist_qcom_system_heap }:chr_file r_file_perms;
+r_dir_file({ vendor_mist_adsprpcd vendor_mist_cdsprpcd }, adsprpcd_file)
+allow vendor_mist_adsprpcd device:dir { read watch };
+allow vendor_mist_adsprpcd { mnt_vendor_file vendor_mist_persist_mount }:dir search;
+allow vendor_mist_adsprpcd vendor_persist_sensors_file:dir create_dir_perms;
+allow vendor_mist_adsprpcd vendor_persist_sensors_file:file create_file_perms;
+
+# The stock init service explicitly runs Xiaomi's thermal daemon in this domain.
+type mi_thermald, domain;
+type mi_thermald_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_thermal_data_file, file_type, data_file_type;
+type vendor_mist_thermal_control_sysfs, fs_type, sysfs_type;
+vendor_internal_prop(vendor_mist_thermal_data_prop)
+init_daemon_domain(mi_thermald)
+r_dir_file(mi_thermald, { sysfs sysfs_thermal sysfs_batteryinfo sysfs_leds })
+allow mi_thermald { sysfs_devices_system_cpu sysfs_thermal vendor_mist_thermal_control_sysfs }:file rw_file_perms;
+allow mi_thermald vendor_mist_thermal_data_file:dir create_dir_perms;
+allow mi_thermald vendor_mist_thermal_data_file:file create_file_perms;
+allow mi_thermald self:capability { chown fowner fsetid };
+allow mi_thermald self:global_capability2_class_set { block_suspend wake_alarm };
+set_prop(mi_thermald, vendor_mist_thermal_data_prop)
+
 type vendor_mist_qcv, domain;
 type vendor_mist_qcv_exec, exec_type, vendor_file_type, file_type;
 domain_trans(init, vendor_mist_qcv_exec, vendor_mist_qcv)

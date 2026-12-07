@@ -58,7 +58,12 @@
 /vendor/bin/hw/vendor\.qti\.hardware\.qseecom@1\.0-service    u:object_r:tee_exec:s0
 /dev/smcinvoke    u:object_r:tee_device:s0
 /dev/(adsprpc-smd|fastrpc-adsp)(-secure)?    u:object_r:vendor_mist_adsp_device:s0
+/dev/fastrpc-cdsp(-secure)?    u:object_r:vendor_mist_cdsp_device:s0
 /vendor/bin/audioadsprpcd    u:object_r:vendor_mist_audioadsprpcd_exec:s0
+/vendor/bin/adsprpcd    u:object_r:vendor_mist_adsprpcd_exec:s0
+/vendor/bin/cdsprpcd    u:object_r:vendor_mist_cdsprpcd_exec:s0
+/vendor/bin/mi_thermald    u:object_r:mi_thermald_exec:s0
+/data/vendor/thermal(/.*)?    u:object_r:vendor_mist_thermal_data_file:s0
 /vendor/dsp(/.*)?    u:object_r:adsprpcd_file:s0
 /vendor/bin/init\.qti\.qcv\.sh    u:object_r:vendor_mist_qcv_exec:s0
 

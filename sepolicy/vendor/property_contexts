@@ -8,6 +8,9 @@ ro.vendor.qti.soc_model    u:object_r:vendor_mist_qcv_prop:s0 exact string
 ro.vendor.media_performance_class    u:object_r:vendor_mist_qcv_prop:s0 exact int
 vendor.sys.listeners.registered    u:object_r:vendor_mist_tee_listener_prop:s0 exact string
 vendor.keymint.retry_timer    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
+vendor.sys.thermal.data.path    u:object_r:vendor_mist_thermal_data_prop:s0 exact string
+odm.ril.radio.status.sim1    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
+odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
 vendor.usb.controller        u:object_r:vendor_mist_usb_controller_prop:s0 exact string

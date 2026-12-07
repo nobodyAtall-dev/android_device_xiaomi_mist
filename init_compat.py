@@ -69,6 +69,11 @@ def stock_init_replacements():
     changes['vendor/etc/init/factorybsp_service.rc'] += (
         (r'(?m)^on early-init\n    setprop ro.vendor.build.display.wtid \$\{ro.system.build.display.wtid\}\n\n', ''),
     )
+    # The factory HAL requires the stock manufacturing environment.
+    changes['vendor/etc/init/factorybsp_service_qcom.rc'] += (
+        (r'(?m)^(service interfaces\.factoryInterface-V1-service [^\n]+\n    class late_start\n)(?!    disabled\n)',
+         r'\1    disabled\n'),
+    )
     path = 'vendor/etc/init/hw/init.qcom.rc'
     changes[path] += (
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
