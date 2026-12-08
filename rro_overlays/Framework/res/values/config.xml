@@ -11,6 +11,9 @@
 
     <bool name="config_showNavigationBar">true</bool>
 
+    <!-- Match stock Mist: wake the screen when wired power changes. -->
+    <bool name="config_unplugTurnsOnScreen">true</bool>
+
     <bool name="config_telephony5gStandalone">true</bool>
     <bool name="config_telephony5gNonStandalone">true</bool>
 </resources>
