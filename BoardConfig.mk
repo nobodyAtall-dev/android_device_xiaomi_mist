@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 
 DEVICE_PATH := device/xiaomi/mist
+MIST_KERNEL_PATH := kernel/xiaomi/mist-prebuilt
+ifeq ($(wildcard $(MIST_KERNEL_PATH)/Image),)
 MIST_KERNEL_PATH := kernel/xiaomi/mist
+endif
 
 # Stock vendor reports arm64-v8a as its only ABI.
 TARGET_ARCH := arm64
@@ -75,6 +78,8 @@ BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_EROFS_COMPRESSOR := lz4hc,9
+BOARD_EROFS_SHARE_DUP_BLOCKS := true
 TARGET_COPY_OUT_ODM := odm
 TARGET_COPY_OUT_PRODUCT := product
 TARGET_COPY_OUT_SYSTEM_EXT := system_ext

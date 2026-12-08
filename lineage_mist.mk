@@ -13,6 +13,13 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/mist/device.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# Lineage's version makefile normalizes unofficial release channels.
+ifeq ($(WITH_GAPPS),true)
+override LINEAGE_BUILDTYPE := GAPPS
+else
+override LINEAGE_BUILDTYPE := VANILLA
+endif
+
 PRODUCT_NAME := lineage_mist
 PRODUCT_DEVICE := mist
 PRODUCT_BRAND := Redmi

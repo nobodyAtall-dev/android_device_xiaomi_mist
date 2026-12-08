@@ -2,6 +2,15 @@
 
 LOCAL_PATH := device/xiaomi/mist
 
+WITH_GAPPS ?= false
+
+ifeq ($(WITH_GAPPS),true)
+ifneq ($(words $(wildcard vendor/gapps/arm64/Android.bp vendor/gapps/common/Android.bp)),2)
+$(error WITH_GAPPS=true requires the MindTheGapps checkout at vendor/gapps)
+endif
+$(call inherit-product, $(LOCAL_PATH)/gapps/core.mk)
+endif
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 
