@@ -2,6 +2,12 @@
 # EXTRACT_ONLY keeps stock reference copies of interfaces already built from source.
 # TODO(mist): verify service dependencies, stock symlinks and system_ext counterparts.
 
+# Stock UI sounds installed by lineage_mist.mk.
+product/media/audio/ui/Effect_Tick.ogg;EXTRACT_ONLY|2a0bcd5b9ea12e82fbdef9ae48e7c05f176b8d89
+product/media/audio/ui/Lock.ogg;EXTRACT_ONLY|64ddd69f32730c4034b9d8a5fa804fe4313c5c40
+product/media/audio/ui/Unlock.ogg;EXTRACT_ONLY|e01565683363edf96e908c6b60f9aa240ca8fac8
+product/media/audio/ui/charging.ogg;EXTRACT_ONLY|03775253cdf6df8ff8db61f4ad97832f12f08416
+
 # /odm/bin
 odm/bin/DFtool;MODULE_SUFFIX=_odm|84356060ba1f810c1f4aad1c97707836a1c6d55b
 odm/bin/fidoca|beebf40013df18b70c9bb213926a93dff0e8ecc3
