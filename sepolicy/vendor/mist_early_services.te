@@ -47,6 +47,10 @@ set_prop(vendor_init, vendor_mist_usb_controller_prop)
 get_prop(hal_usb_default, vendor_mist_usb_controller_prop)
 get_prop(hal_usb_gadget_default, vendor_mist_usb_controller_prop)
 
+# The Qualcomm gadget HAL waits for adbd's FunctionFS endpoints.
+allow hal_usb_gadget_default functionfs:dir { watch watch_reads };
+allow hal_usb_default vendor_mist_panel_brightness_sysfs:file r_file_perms;
+
 type vendor_mist_cp_bitstream_device, dev_type;
 allow mediacodec vendor_mist_cp_bitstream_device:chr_file r_file_perms;
 
@@ -95,7 +99,6 @@ allow hal_audio_default sysfs_wake_lock:file rw_file_perms;
 allow hal_audio_default self:global_capability2_class_set block_suspend;
 allow hal_audio_default sysfs_batteryinfo:dir search;
 allow hal_audio_default sysfs_batteryinfo:file r_file_perms;
-get_prop(hal_audio_default, systemsound_config_prop)
 vendor_internal_prop(vendor_mist_audio_usb_cctoggle_prop)
 set_prop(hal_audio_default, vendor_mist_audio_usb_cctoggle_prop)
 allow hal_audio_default vendor_mist_agm_device:chr_file rw_file_perms;
