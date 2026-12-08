@@ -154,6 +154,7 @@ allow hal_gnss_default vendor_mist_radio_socket:dir search;
 allow hal_gnss_default vendor_mist_radio_socket:sock_file write;
 allow hal_gnss_default rild:unix_stream_socket connectto;
 hal_client_domain(hal_gnss_default, hal_health)
+allow hal_gnss_default fwk_altitude_service:service_manager find;
 
 # Qualcomm's PeripheralManager is a separate vendor Binder server.
 type vendor_mist_per_mgr, domain;
@@ -188,6 +189,7 @@ allow vendor_mist_time_daemon { mnt_vendor_file vendor_mist_persist_mount }:dir 
 allow vendor_mist_time_daemon { vendor_mist_time_data_file vendor_persist_time_file }:dir rw_dir_perms;
 allow vendor_mist_time_daemon { vendor_mist_time_data_file vendor_persist_time_file }:file create_file_perms;
 get_prop(vendor_mist_time_daemon, vendor_mist_time_prop)
+allow { tee rild } vendor_mist_time_daemon:unix_stream_socket connectto;
 
 # Init writes the vendor mempool PID requested by the stock service definition.
 type vendor_mist_mempool_sysfs, fs_type, sysfs_type;

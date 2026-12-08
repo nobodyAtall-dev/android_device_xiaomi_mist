@@ -77,6 +77,14 @@ def load_blob_fixups():
             'android.hardware.biometrics.fingerprint.IFingerprint/default',
         ),
     }
+    # The Qualcomm AVC decoder produces green Surface playback on Mist.
+    # Prefer Android's software AVC decoder while keeping hardware available.
+    for codec_config in ('media_codecs.xml', 'media_codecs_parrot_v2.xml'):
+        fixups[f'vendor/etc/{codec_config}'] = blob_fixup().regex_replace(
+            r'(<MediaCodec name="c2\.qti\.avc\.decoder(?:\.low_latency)?" type="video/avc")(>)',
+            r'\1 rank="2048"\2',
+        )
+
     inventory = Path(__file__).with_name('stock-elf-fixups.txt')
     for line in inventory.read_text().splitlines():
         if not line or line.startswith('#'):
