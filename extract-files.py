@@ -60,9 +60,6 @@ def load_blob_fixups():
             'android.hardware.biometrics.fingerprint.IFingerprint/virtual',
             'android.hardware.biometrics.fingerprint.IFingerprint/default',
         ),
-        'vendor/etc/camera/camxoverridesettings.txt': blob_fixup()
-        .regex_replace(r'(?m)^systemLogEnable=FALSE$', 'systemLogEnable=TRUE')
-        .regex_replace(r'(?m)^logWarningMask=0x0$', 'logWarningMask=0xFFFFFFFF'),
     }
     inventory = Path(__file__).with_name('stock-elf-fixups.txt')
     for line in inventory.read_text().splitlines():

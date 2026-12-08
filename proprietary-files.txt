@@ -936,7 +936,7 @@ vendor/etc/camera/beauty_config_cn.json|8c5c511023eedc46d9e7ab7b51fda33bad59505d
 vendor/etc/camera/beauty_config_gl.json|a1b2286252fdd54635fd59f7a1ef1201ee2c8718
 vendor/etc/camera/cameraopt_perf.json|e1ff9ca5cd6f2b1bf828505e06672d164b28537e
 vendor/etc/camera/cameraopt_vendor.json|7e1e6c48eb7aaf50f4d2bfc806b12828fe909027
-vendor/etc/camera/camxoverridesettings.txt|8ce9a49568d8ba4496619ceada9af323c7a18b73|aed0610ca2f08de50eb462f77ea63fa50fc8f171
+vendor/etc/camera/camxoverridesettings.txt|8ce9a49568d8ba4496619ceada9af323c7a18b73
 vendor/etc/camera/facesr/anc_model_fd|0258106e931460ee650fe12b880f5423aca3829d
 vendor/etc/camera/facesr/facesr_binary_cache|e9d5747d7e7e336cdea4b8778ef44bd60ed6d9fb
 vendor/etc/camera/facesr/facesr_kernel_cache|5070df361dce5911203a6beaebf84735ef82e9a9
@@ -1217,7 +1217,7 @@ vendor/etc/init/vendor.qti.hardware.secureprocessor.rc|132df205232dd21396fc6d8ad
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate-service.rc|03a026a80f24343157abba0e4525a2cc247d8943
 vendor/etc/init/vendor.qti.hardware.servicetrackeraidl-service.rc|990132cddeada4adf5b1cf74b8dbfcb6ef94420d
 vendor/etc/init/vendor.qti.hardware.soter-service.rc|6ccfa26f710a2fd59359830f85b4fefe5094e6ef
-vendor/etc/init/vendor.qti.hardware.vibrator.service.rc:vendor/etc/init/mist-vendor.qti.hardware.vibrator.service.rc|5fb799419c9f4e3d8488623d883737de8707fed6
+vendor/etc/init/vendor.qti.hardware.vibrator.service.rc:vendor/etc/init/mist-vendor.qti.hardware.vibrator.service.rc|5fb799419c9f4e3d8488623d883737de8707fed6|c2ffe282fc5163154bc152da8594a7cbc5a01774
 vendor/etc/init/vendor.qti.hardware.wifi.wifilearner-service.rc|3161e9322b0df06c7caa5e472f6174915b35c0f8
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc|542d2ae2a92ee21dbb63716ff49392e8e6e433f4
 vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc|51841b9c67dd26b7fe82e24109f1e0a663a3e04a

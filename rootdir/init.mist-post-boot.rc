@@ -1,15 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
 
-# The LED vibrator is registered by the asynchronous vendor module loader.
-# Select the stock trigger before setting ownership on its dynamic attributes.
-on property:vendor.all.modules.ready=1
-    write /sys/class/leds/vibrator/trigger transient
-    chown system system /sys/class/leds/vibrator/trigger
-    chown system system /sys/class/leds/vibrator/activate
-    chown system system /sys/class/leds/vibrator/brightness
-    chown system system /sys/class/leds/vibrator/duration
-    chown system system /sys/class/leds/vibrator/state
-
 # These stock services invoke scripts through the generic vendor shell.
 # Scope the transition to these services and keep their stock triggers.
 service kernel-boot /vendor/bin/sh /vendor/bin/init.qti.kernel.sh

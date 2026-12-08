@@ -33,9 +33,6 @@ ifneq (,$(filter eng userdebug,$(TARGET_BUILD_VARIANT)))
 # Temporary bring-up diagnostics. Module loading exhausts the stock /dev/kmsg
 # burst limit before first-stage init reports mount errors.
 BOARD_KERNEL_CMDLINE += printk.devkmsg=on
-# Capture a kernel stack if early boot blocks in uninterruptible I/O.
-BOARD_KERNEL_CMDLINE += hung_task_panic=1 sysctl.kernel.hung_task_timeout_secs=45
-BOARD_BOOTCONFIG += androidboot.init_fatal_panic=true
 endif
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION) --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --dtb_offset 0x01f00000
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)

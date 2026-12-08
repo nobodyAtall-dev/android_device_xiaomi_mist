@@ -330,6 +330,9 @@ allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_pe
 allow hal_fingerprint_default input_device:dir { getattr open read search };
 allow hal_fingerprint_default input_device:chr_file { getattr open read write ioctl };
 allowxperm hal_fingerprint_default input_device:chr_file ioctl 0x4506;
+# The stock FOD engine reads press state and the touchscreen coordinate scale.
+type vendor_mist_fod_touch_sysfs, fs_type, sysfs_type;
+allow hal_fingerprint_default vendor_mist_fod_touch_sysfs:file { getattr open read };
 allow hal_fingerprint_default {
     vendor_mist_qsee_heap
     vendor_mist_qsee_ta_heap

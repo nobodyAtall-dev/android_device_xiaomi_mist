@@ -62,6 +62,25 @@ def stock_init_replacements():
     changes['vendor/etc/init/factorybsp_service.rc'] += (
         (r'(?m)^on early-init\n    setprop ro.vendor.build.display.wtid \$\{ro.system.build.display.wtid\}\n\n', ''),
     )
+    # The stock HAL chooses its backend once, when it opens the LED activate node.
+    # Prepare the trigger and ownership before allowing the service to start.
+    changes['vendor/etc/init/mist-vendor.qti.hardware.vibrator.service.rc'] = (
+        (
+            r'(?m)^    group system input\n\non late-init\n    write /sys/class/leds/vibrator/trigger "transient"$',
+            '''    group system input
+    disabled
+
+on property:vendor.all.modules.ready=1
+    wait /sys/class/leds/vibrator/trigger 5
+    write /sys/class/leds/vibrator/trigger transient
+    chown system system /sys/class/leds/vibrator/trigger
+    chown system system /sys/class/leds/vibrator/activate
+    chown system system /sys/class/leds/vibrator/brightness
+    chown system system /sys/class/leds/vibrator/duration
+    chown system system /sys/class/leds/vibrator/state
+    start vendor.qti.vibrator''',
+        ),
+    )
     # The factory HAL requires the stock manufacturing environment.
     changes['vendor/etc/init/factorybsp_service_qcom.rc'] += (
         (r'(?m)^(service interfaces\.factoryInterface-V1-service [^\n]+\n    class late_start\n)(?!    disabled\n)',
