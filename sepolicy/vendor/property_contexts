@@ -84,6 +84,15 @@ vendor.audio.voice.receiver.status    u:object_r:vendor_mist_audio_receiver_prop
 persist.vendor.camera.cam.list        u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 persist.vendor.camera.eeprom.list     u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 persist.vendor.camera.front           u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.main            u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.wide            u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.mi.dualcal.detail u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.mi.dualcal.exist  u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.mi.dualcal.state  u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.mi.module.info   u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 vendor.camera.config.level            u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+vendor.camera.sensor.f.fuseID          u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+vendor.camera.sensor.frontMain.fuseID  u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 vendor.camera.sensor.rearMain.fuseID   u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 vendor.camera.sensor.w.fuseID          u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+vendor.camera.vm.status               u:object_r:vendor_mist_camera_hal_prop:s0 exact string

@@ -11,6 +11,14 @@
 
     <bool name="config_showNavigationBar">true</bool>
 
+    <!-- Use short timed pulses for touch effects when the stock HAL has no predefined effects. -->
+    <integer-array name="config_virtualKeyVibePattern">
+        <item>32</item>
+    </integer-array>
+    <integer-array name="config_clockTickVibePattern">
+        <item>24</item>
+    </integer-array>
+
     <!-- Let SurfaceFlinger select rates up to 120 Hz without the default 60 Hz render cap. -->
     <integer name="config_defaultRefreshRate">0</integer>
     <integer name="config_defaultPeakRefreshRate">120</integer>

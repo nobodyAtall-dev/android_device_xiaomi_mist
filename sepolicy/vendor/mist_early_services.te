@@ -333,6 +333,11 @@ allowxperm hal_fingerprint_default input_device:chr_file ioctl 0x4506;
 # The stock FOD engine reads press state and the touchscreen coordinate scale.
 type vendor_mist_fod_touch_sysfs, fs_type, sysfs_type;
 allow hal_fingerprint_default vendor_mist_fod_touch_sysfs:file { getattr open read };
+allow vendor_init vendor_mist_fod_touch_sysfs:file setattr;
+# Goodix signals a press and configures the panel when SystemUI reports onUiReady.
+type vendor_mist_fod_control_sysfs, fs_type, sysfs_type;
+allow hal_fingerprint_default vendor_mist_fod_control_sysfs:file { getattr open read write };
+allow vendor_init vendor_mist_fod_control_sysfs:file setattr;
 allow hal_fingerprint_default {
     vendor_mist_qsee_heap
     vendor_mist_qsee_ta_heap

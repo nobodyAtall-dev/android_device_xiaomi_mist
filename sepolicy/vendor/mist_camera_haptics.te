@@ -17,6 +17,8 @@ set_prop(hal_camera_default, vendor_mist_camera_hal_prop)
 type vendor_mist_camera_qvga_sysfs, fs_type, sysfs_type;
 allow hal_camera_default vendor_mist_camera_qvga_sysfs:file { getattr open read write };
 allow hal_camera_default sysfs_batteryinfo:dir search;
+# Stock CamX reads temperature and capacity when it evaluates flash availability.
+allow hal_camera_default sysfs_batteryinfo:file r_file_perms;
 
 # Match stock separation of camera state from other vendor data.
 type vendor_mist_camera_data_file, file_type, data_file_type;
