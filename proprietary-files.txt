@@ -328,7 +328,7 @@ odm/etc/init/vendor.xiaomi.hardware.mikeybag.rc|6f8eb9cb759ae097255141d417246429
 odm/etc/init/vendor.xiaomi.hardware.mlipay-service.rc|bbce10522b19f46b00543418a5c81f632ecb07c0
 odm/etc/init/vendor.xiaomi.hardware.mpayjoyca.rc|1821143ec16987fd03dba686ba91a90f5d9acf4a
 odm/etc/init/vendor.xiaomi.hardware.vsimapp-service.rc|1b507c7d88d073a015da77b61b55e3f3dbb9eed8
-odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc|145589868d4db011f364af0ed5522dfca42c0a4b|19ef3f6197d259b00e61c3627b920704953b44da
+odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc|145589868d4db011f364af0ed5522dfca42c0a4b|21d50875b4702b514c7cd1570eea050d1a6ce4a2
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc|2dc348fb84e152c93fd3c52a645b9c322a9b54a4
 odm/etc/mdss_dsi_p19_38_0e_0a_mp_video_dphy_mi.xml|630b0ffad8042eaac168756aed5d21dcd6eccde5
 odm/etc/mdss_dsi_p19_38_0e_0a_new_p10_video_dphy_mi.xml|630b0ffad8042eaac168756aed5d21dcd6eccde5
@@ -1133,8 +1133,8 @@ vendor/etc/init/ffu.rc|4c8c108d0be2e90ec49c1a22111b3d8d7fea3444
 vendor/etc/init/fingerprint-odm.rc|321a1139ef9c52a1578a68b12c416f0de204170a|a9db1f6f42dfceb86c944b3743703a7b186e7ddc
 vendor/etc/init/hostapd.android.rc|d7d29a421ab21762b6e511cedb157f21314c2a01
 vendor/etc/init/hw/init.qcom.factory.rc|6277469b52a42fe0050cc5edcf5cd5f7421ee374
-vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|bc4706d59da8d24e5152c00c76c14f3e6e6f3ee3
-vendor/etc/init/hw/init.qcom.usb.rc|6cf918a4c991b06dba118f85ecbaefa7d7c13fd2
+vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|aa190f592bc27bfc666f140d2fddf297990404a0
+vendor/etc/init/hw/init.qcom.usb.rc|6cf918a4c991b06dba118f85ecbaefa7d7c13fd2|057909c3865d03f3b927bb65c9ce3ec5e2ee86ec
 vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5|eecd50d97f016e9c0837f36a845f79b444d7b9cc
 vendor/etc/init/hw/init.qti.kernel.target.rc|3d9f2a69b4cc4ac8a0119667b60f4953db1c4641
 vendor/etc/init/hw/init.qti.ufs.rc|95eae15b3e1def85866edfe617f1ea737dbbbafd|890eda1ac2af909b0fdb0cc4c54782e3cbd5fcf1

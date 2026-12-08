@@ -106,9 +106,6 @@ def load_blob_fixups():
 
     # These stock services defaulted to root. Current init requires an explicit user.
     implicit_root_services = {
-        'odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc': (
-            'touch-kmsg-init-sh',
-        ),
         'vendor/etc/init/hw/init.qcom.rc': (
             'vendor.ssr_setup',
             'vendor.wigig_supplicant',

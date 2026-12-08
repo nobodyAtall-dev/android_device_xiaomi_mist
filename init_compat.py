@@ -73,10 +73,27 @@ def stock_init_replacements():
         (r'(?m)^service qti-testscripts /system/bin/sh /product/etc/init\.qcom\.testscripts\.sh\n'
          r'(?:[ \t]+[^\n]+\n)*\n?', ''),
         (r'(?m)^    start qti-testscripts\n', ''),
+        (r'(?m)^    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init\.qcom\.early_boot\.sh\n', ''),
+        (r'(?m)^    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init\.qti\.can\.sh\n', ''),
+        (r'(?m)^    setprop ro\.sf\.lcd_density \$\{vendor\.display\.lcd_density\}\n', ''),
+        (r'(?m)^service (?:esepmdaemon|ptt_socket_app|ptt_ffbm) [^\n]+\n'
+         r'(?:[ \t]+[^\n]+\n)*\n?', ''),
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
         (r'(?m)^    write /sys/bus/platform/devices/1d84000\.ufshc/clkscale_enable [01]\n', ''),
         (r'(?m)^    symlink /sdcard /(?:mnt/sdcard|storage/sdcard0)\n', ''),
         (r'(?m)^    symlink /vendor/(?:firmware_mnt|bt_firmware|dsp) /(?:firmware|bt_firmware|dsp)\n', ''),
+    )
+    # Use the normal USB gadget HAL settings and set the product string directly.
+    changes['vendor/etc/init/hw/init.qcom.usb.rc'] = (
+        (r'(?m)^    exec u:r:vendor_qti_init_shell:s0(?: - system usb)? -- /vendor/bin/init\.qcom\.usb\.sh$',
+         '    setprop vendor.usb.product_string ${ro.product.model}'),
+    )
+    # Neither of these ODM touch helper scripts ships in the Mist dump.
+    changes['odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc'] = (
+        (r'(?m)^    wait /dev/kmsg\n    start touch-kmsg-init-sh\n', ''),
+        (r'(?m)^service (?:panel-info-sh|touch-kmsg-init-sh) [^\n]+\n'
+         r'(?:[ \t]+[^\n]+\n)*\n?', ''),
+        (r'\n[ \t\n]*\Z', '\n'),
     )
     # Stock-only diagnostics need their original framework or policy.
     changes['vendor/etc/init/mi_ric.rc'] = (
