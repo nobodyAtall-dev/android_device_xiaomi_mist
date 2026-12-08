@@ -8,3 +8,6 @@ service start-subsys /vendor/bin/mist_start_subsys
     group root system
     disabled
     oneshot
+
+on property:vendor.mist.cdsp.present=1
+    start vendor.cdsprpcd

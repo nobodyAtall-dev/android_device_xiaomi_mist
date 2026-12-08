@@ -14,8 +14,13 @@ persist.vendor.sys.fp.vendor    u:object_r:vendor_mist_fingerprint_prop:s0 exact
 persist.vendor.sys.fp.bigdata.type    u:object_r:vendor_mist_fingerprint_prop:s0 exact string
 persist.vendor.sys.fp.expolevel       u:object_r:vendor_mist_fingerprint_prop:s0 exact string
 persist.vendor.sys.fp.module          u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+persist.vendor.sys.fp.fod.location.X_Y    u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+persist.vendor.sys.fp.fod.size.width_height    u:object_r:vendor_mist_fingerprint_prop:s0 exact string
 persist.vendor.sys.fp.info            u:object_r:vendor_mist_fingerprint_info_prop:s0 exact string
 persist.vendor.sys.fp.uid             u:object_r:vendor_mist_fingerprint_info_prop:s0 exact string
+ro.hardware.fp.                     u:object_r:vendor_mist_fingerprint_prop:s0 prefix
+ro.vendor.localhbm.enable           u:object_r:vendor_mist_fod_display_prop:s0 exact bool
+ro.vendor.display.fod_monitor_default_fps    u:object_r:vendor_mist_fod_display_prop:s0 exact int
 vendor.fps_hal.restartimes    u:object_r:vendor_mist_fingerprint_prop:s0 exact string
 vendor.ims.    u:object_r:vendor_mist_ims_prop:s0 prefix
 persist.vendor.ims.    u:object_r:vendor_mist_ims_prop:s0 prefix
@@ -33,6 +38,8 @@ vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 e
 vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
 vendor.usb.controller        u:object_r:vendor_mist_usb_controller_prop:s0 exact string
 vendor.usb.use_ffs_mtp       u:object_r:vendor_mist_usb_controller_prop:s0 exact bool
+vendor.mist.cdsp.present      u:object_r:vendor_mist_cdsp_present_prop:s0 exact bool
+vendor.fastrpc.disable.cdsprpcd.daemon    u:object_r:vendor_mist_cdsp_disable_prop:s0 exact bool
 vendor.usb.use_gadget_hal    u:object_r:vendor_mist_usb_controller_prop:s0 exact bool
 vendor.media.system.build_codename    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.media.target.version    u:object_r:vendor_mist_video_prop:s0 exact string

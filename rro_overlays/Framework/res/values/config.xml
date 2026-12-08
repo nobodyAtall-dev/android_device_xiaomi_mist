@@ -15,6 +15,10 @@
     <integer name="config_defaultRefreshRate">0</integer>
     <integer name="config_defaultPeakRefreshRate">120</integer>
 
+    <!-- Preserve the endpoints of the stock panel brightness curve. -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.001709819</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+
     <!-- Match stock Mist: wake the screen when wired power changes. -->
     <bool name="config_unplugTurnsOnScreen">true</bool>
 

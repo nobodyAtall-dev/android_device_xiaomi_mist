@@ -1133,7 +1133,7 @@ vendor/etc/init/ffu.rc|4c8c108d0be2e90ec49c1a22111b3d8d7fea3444
 vendor/etc/init/fingerprint-odm.rc|321a1139ef9c52a1578a68b12c416f0de204170a|a9db1f6f42dfceb86c944b3743703a7b186e7ddc
 vendor/etc/init/hostapd.android.rc|d7d29a421ab21762b6e511cedb157f21314c2a01
 vendor/etc/init/hw/init.qcom.factory.rc|6277469b52a42fe0050cc5edcf5cd5f7421ee374
-vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|d17a896f5eb785196df13280e7fe8b939c9d6db8
+vendor/etc/init/hw/init.qcom.rc|f5142e8b443a3ce2a3775bdda299947a7f48de99|bc4706d59da8d24e5152c00c76c14f3e6e6f3ee3
 vendor/etc/init/hw/init.qcom.usb.rc|6cf918a4c991b06dba118f85ecbaefa7d7c13fd2
 vendor/etc/init/hw/init.qti.kernel.rc|a33df9e5140d753df65832b04b8c5e86d4bcbde5|eecd50d97f016e9c0837f36a845f79b444d7b9cc
 vendor/etc/init/hw/init.qti.kernel.target.rc|3d9f2a69b4cc4ac8a0119667b60f4953db1c4641
@@ -1145,9 +1145,9 @@ vendor/etc/init/ims_rtp_daemon.rc|9eac78a24604733b51492df7454932ef81def2b1
 vendor/etc/init/imsdaemon.rc|18bbe0185cece34299e92a5f4f309b59ea93d684
 vendor/etc/init/init.batterysecret.rc|a0530a00f8fef9b8751a990170a2097e035bf973
 vendor/etc/init/init.boot_mode.rc|10b9e3c9729bff31947fc801df9d795d71830251|76109960585e93fe544fffe9827557cc8a8de453
-vendor/etc/init/init.charge_logger.rc|3406028fc4e0aa6db73e5eec84c1b76d88a758be
+vendor/etc/init/init.charge_logger.rc|3406028fc4e0aa6db73e5eec84c1b76d88a758be|fe9a748aa4e1fdb5d93e2664dadb9cc6379c3685
 vendor/etc/init/init.embmssl_server.rc|b4111eadbf3cc24fd1b3daed58835576053bc3dd
-vendor/etc/init/init.eu_mode.rc|c0f4b71b21a79fa74c366010830649ed8097b94a
+vendor/etc/init/init.eu_mode.rc|c0f4b71b21a79fa74c366010830649ed8097b94a|11b211b6361bb0ef79599e938084bd437aeb064f
 vendor/etc/init/init.mi_thermald.rc|150e02559f29bb05fcf7294710555363093221db
 vendor/etc/init/init.qccvendor.rc|aadd859671ffbf0806112f694b6a8d8aa8e8df59
 vendor/etc/init/init.qlm-service.rc|ca1152b1eaadfb438562b0bd488ee923a05f02c5
@@ -1167,7 +1167,7 @@ vendor/etc/init/ipacm.rc|b7d0612ed3b8e33e6fe0257c12116b6e9e671a88
 vendor/etc/init/loc-launcher.rc|b1422d7deab218570019887dcac97d175f401cea
 vendor/etc/init/memtrack_qti.rc:vendor/etc/init/mist-memtrack_qti.rc|2f33b10022403292e8d355f190756df5a015599b
 vendor/etc/init/mi_ic.rc|6b31cbf545902fc09110d7582123e20626682364
-vendor/etc/init/mi_ric.rc|77622d4296bb6c74960257a6494a9ff72ca6d4c1|2f8646a9daceaa55859b2d2e730643921787279f
+vendor/etc/init/mi_ric.rc|77622d4296bb6c74960257a6494a9ff72ca6d4c1|a861f23ba6a69ad3acbbb3680f6fa28e460aab4c
 vendor/etc/init/miface.rc|9d9e17e4bc2a8c0165d06951b910c77417512c71
 vendor/etc/init/nfc-service-tms.rc|90867fc43ea16b0c4349a1b304f41e0be3a93963
 vendor/etc/init/nicmd.rc|fbf0c1c5d064c49099dbc53d22cbc9a565aa97ad
@@ -1195,7 +1195,7 @@ vendor/etc/init/vendor.qti.MemHal-service.rc|377b8d0d3574f3917d05d2bf3858f4fad29
 vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc|3a330390ac3602715081328839b8c7081d50fc71
 vendor/etc/init/vendor.qti.audio-adsprpc-service.rc|fb9c92c397086c559a04027486c428a0060f691f
 vendor/etc/init/vendor.qti.camera.provider-service_64.rc|a2357082c60156383f587f4720736382f11c57da
-vendor/etc/init/vendor.qti.cdsprpc-service.rc|842f4411746605c370f6bae57df6f9c1a276d51a
+vendor/etc/init/vendor.qti.cdsprpc-service.rc|842f4411746605c370f6bae57df6f9c1a276d51a|bcbc3cb5918b51abf218e0daf0ebdf2d471510c6
 vendor/etc/init/vendor.qti.diag_userdebug.rc|ebb93461efdf74d760e062cf4cb535da73c31b65
 vendor/etc/init/vendor.qti.hardware.alarm-service.rc|9cec6923bbbb67e177b3cc0bfaf5eff0897a8143
 vendor/etc/init/vendor.qti.hardware.capabilityconfigstore-service.rc|cdf8b2ff791a3c4720d3034d8774aa63f91454e3

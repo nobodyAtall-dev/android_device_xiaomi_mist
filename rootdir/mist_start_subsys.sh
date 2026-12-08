@@ -12,11 +12,16 @@ done
 [ -f "$1" ] || exit 1
 
 status=0
+cdsp_present=false
 for name_file do
     IFS= read -r name 2>/dev/null < "$name_file" || continue
     case "$name" in
         *.remoteproc-soccp) ;;
-        *.remoteproc-adsp|*.remoteproc-cdsp)
+        *.remoteproc-cdsp)
+            [ "$boot_mode" != charger ] || continue
+            cdsp_present=true
+            ;;
+        *.remoteproc-adsp)
             [ "$boot_mode" != charger ] || continue
             ;;
         *) continue ;;
@@ -32,4 +37,8 @@ for name_file do
     esac
     printf '%s\n' start > "$state_file" || status=1
 done
+if [ "$cdsp_present" = true ] &&
+    [ "$(/vendor/bin/getprop vendor.fastrpc.disable.cdsprpcd.daemon)" != 1 ]; then
+    /vendor/bin/setprop vendor.mist.cdsp.present 1 || status=1
+fi
 exit "$status"

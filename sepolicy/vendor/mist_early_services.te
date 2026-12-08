@@ -198,6 +198,11 @@ type vendor_mist_remoteproc_state, fs_type, sysfs_type;
 type vendor_mist_start_subsys, domain;
 type vendor_mist_start_subsys_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_mist_start_subsys)
+vendor_internal_prop(vendor_mist_cdsp_present_prop)
+vendor_internal_prop(vendor_mist_cdsp_disable_prop)
+set_prop(vendor_mist_start_subsys, vendor_mist_cdsp_present_prop)
+get_prop(vendor_mist_start_subsys, vendor_mist_cdsp_disable_prop)
+set_prop(vendor_init, vendor_mist_cdsp_disable_prop)
 allow vendor_mist_start_subsys { vendor_shell_exec vendor_toolbox_exec }:file { rx_file_perms execute_no_trans };
 r_dir_file(vendor_mist_start_subsys, vendor_mist_remoteproc_sysfs)
 allow vendor_mist_start_subsys vendor_mist_remoteproc_state:file rw_file_perms;
@@ -301,9 +306,13 @@ type vendor_mist_fingerprint_data_file, file_type, data_file_type;
 add_service(hal_fingerprint_default, vendor_mist_fingerprint_extension_service)
 vendor_internal_prop(vendor_mist_fingerprint_prop)
 vendor_internal_prop(vendor_mist_fingerprint_info_prop)
+vendor_internal_prop(vendor_mist_fod_display_prop)
 set_prop(hal_fingerprint_default, vendor_mist_fingerprint_prop)
 set_prop(hal_fingerprint_default, vendor_mist_fingerprint_info_prop)
 get_prop(vendor_init, vendor_mist_fingerprint_prop)
+get_prop({ hal_fingerprint_default hal_graphics_composer_default vendor_init }, vendor_mist_fod_display_prop)
+get_prop(hal_graphics_composer_default, vendor_mist_fingerprint_prop)
+allow hal_fingerprint_default self:netlink_socket { bind create getattr getopt read setopt write };
 allow vendor_init vendor_mist_fingerprint_data_file:dir create_dir_perms;
 allow hal_fingerprint_default vendor_mist_fingerprint_data_file:dir create_dir_perms;
 allow hal_fingerprint_default vendor_mist_fingerprint_data_file:file create_file_perms;

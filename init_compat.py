@@ -36,13 +36,6 @@ legacy_triggers = {
     'vendor/etc/init/init.boot_mode.rc': (
         'sys.bootmode.enable',
     ),
-    'vendor/etc/init/mi_ric.rc': (
-        'persist.sys.stability.mi_ric.dfq.ctrl',
-        'persist.sys.stability.mi_ric.io.ctrl',
-        'persist.sys.stability.mi_ric.io.starttime',
-        'persist.sys.stability.mi_ric.io.workgap',
-        'persist.sys.stability.mi_ric.io.worktime',
-    ),
     'vendor/etc/init/vendor.xiaomi.hardware.cld_aidl-service.rc': (
         'persist.sys.stability.smartgc.count',
         'persist.sys.stability.smartgc.ctrl',
@@ -77,10 +70,27 @@ def stock_init_replacements():
     path = 'vendor/etc/init/hw/init.qcom.rc'
     changes[path] += (
         (r'(?m)^service qmiproxy /system/bin/qmiproxy\n(?:[ \t]+[^\n]+\n)*', ''),
+        (r'(?m)^service qti-testscripts /system/bin/sh /product/etc/init\.qcom\.testscripts\.sh\n'
+         r'(?:[ \t]+[^\n]+\n)*\n?', ''),
+        (r'(?m)^    start qti-testscripts\n', ''),
         (r'(?m)^    mount tracefs tracefs /sys/kernel/tracing\n', ''),
         (r'(?m)^    write /sys/bus/platform/devices/1d84000\.ufshc/clkscale_enable [01]\n', ''),
         (r'(?m)^    symlink /sdcard /(?:mnt/sdcard|storage/sdcard0)\n', ''),
         (r'(?m)^    symlink /vendor/(?:firmware_mnt|bt_firmware|dsp) /(?:firmware|bt_firmware|dsp)\n', ''),
+    )
+    # Stock-only diagnostics need their original framework or policy.
+    changes['vendor/etc/init/mi_ric.rc'] = (
+        (r'(?s)\A.*\Z', '# MIUI I/O diagnostics are disabled on LineageOS.\n'),
+    )
+    changes['vendor/etc/init/init.charge_logger.rc'] = (
+        (r'(?s)\A.*\Z', '# The stock charging CSV logger is disabled on LineageOS.\n'),
+    )
+    changes['vendor/etc/init/init.eu_mode.rc'] = (
+        (r'(?s)\A.*\Z', '# Stock EU charging setup depends on the HyperOS region configuration.\n'),
+    )
+    changes['vendor/etc/init/vendor.qti.cdsprpc-service.rc'] = (
+        (r'(?m)^(service vendor\.cdsprpcd /vendor/bin/cdsprpcd rootpd cdsp\n   class main\n)',
+         r'\1   disabled\n'),
     )
     path = 'vendor/etc/init/hw/init.qti.kernel.rc'
     changes[path] += (

@@ -89,6 +89,20 @@ PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=400
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/display_id_4630947209283464321.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630947209283464321.xml
 
+# Match the stock optical fingerprint HAL's panel and touch settings.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.fp.fod=true \
+    ro.hardware.fp.fod.location=low \
+    ro.hardware.fp.fod.touch.ctl.version=2.0 \
+    ro.hardware.fp.fod.lowlight.lux.threshold=3 \
+    ro.hardware.fp.fod.lowlight.brightness.threshold=411 \
+    ro.hardware.fp.mievent=true \
+    ro.vendor.localhbm.enable=true \
+    ro.vendor.display.fod_monitor_default_fps=120 \
+    persist.vendor.sys.fp.expolevel=0x88 \
+    persist.vendor.sys.fp.fod.location.X_Y=451,2109 \
+    persist.vendor.sys.fp.fod.size.width_height=178,178
+
 # Match stock Mist touch boost and idle timing.
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.surface_flinger.set_touch_timer_ms=200 \
