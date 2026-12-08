@@ -2,6 +2,12 @@
 type vendor_mist_camera_soc_audio_sysfs, fs_type, sysfs_type;
 allow hal_camera_default vendor_mist_camera_soc_audio_sysfs:file r_file_perms;
 
+# Match stock separation of camera state from other vendor data.
+type vendor_mist_camera_data_file, file_type, data_file_type;
+allow hal_camera_default vendor_mist_camera_data_file:dir create_dir_perms;
+allow hal_camera_default vendor_mist_camera_data_file:file create_file_perms;
+allow vendor_init vendor_mist_camera_data_file:dir create_dir_perms;
+
 # Keep writes limited to the vibrator nodes exported by the stock kernel.
 type vendor_mist_vibrator_sysfs, fs_type, sysfs_type;
 allow hal_vibrator_default input_device:dir r_dir_perms;

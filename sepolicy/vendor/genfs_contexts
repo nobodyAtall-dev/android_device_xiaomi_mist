@@ -18,6 +18,7 @@ genfscon sysfs /devices/soc0/soc_id u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/gpu u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/video u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/camera u:object_r:vendor_mist_qcv_sysfs:s0
+genfscon sysfs /devices/soc0/wlan u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/display u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/chip_id u:object_r:vendor_mist_qcv_sysfs:s0
 genfscon sysfs /devices/soc0/chip_family u:object_r:vendor_mist_qcv_sysfs:s0
@@ -29,6 +30,22 @@ genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
 genfscon sysfs /class/power_debug/temp_aware u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /class/qcom-battery/revchg_bcl u:object_r:vendor_mist_thermal_control_sysfs:s0
+
+# Xiaomi's stock charger authentication attributes.
+genfscon sysfs /class/qcom-battery/adapter_id u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/adapter_svid u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/authentic u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/current_state u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/is_eu_model u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/pd_verifed u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/pdo2 u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/real_type u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/request_vdm_cmd u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/slave_authentic u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/verify_digest u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/verify_process u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /class/qcom-battery/verify_slave_flag u:object_r:vendor_mist_charge_auth_sysfs:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/typec/port0/data_role u:object_r:vendor_mist_charge_data_role_sysfs:s0
 genfscon sysfs /class/uio u:object_r:sysfs_uio:s0
 genfscon sysfs /devices/platform/soc/0.qcom,rmtfs_sharedmem/uio u:object_r:sysfs_uio:s0
 
