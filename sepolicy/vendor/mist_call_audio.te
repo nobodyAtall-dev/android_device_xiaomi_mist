@@ -12,3 +12,6 @@ allow vendor_mist_qti_telephony_app {
 }:service_manager find;
 binder_call(vendor_mist_qti_telephony_app, { audioserver rild })
 binder_call(rild, vendor_mist_qti_telephony_app)
+
+vendor_internal_prop(vendor_mist_audio_receiver_prop)
+set_prop(hal_audio_default, vendor_mist_audio_receiver_prop)

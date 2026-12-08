@@ -296,9 +296,23 @@ allow vendor_mist_cacert_app self:qipcrtr_socket create_socket_perms_no_ioctl;
 # Stock biometrics and touch services already have device VINTF declarations.
 type vendor_mist_fingerprint_device, dev_type;
 type vendor_mist_fingerprint_socket, file_type;
+type vendor_mist_fingerprint_extension_service, hal_service_type, service_manager_type;
+type vendor_mist_fingerprint_data_file, file_type, data_file_type;
+add_service(hal_fingerprint_default, vendor_mist_fingerprint_extension_service)
 vendor_internal_prop(vendor_mist_fingerprint_prop)
+vendor_internal_prop(vendor_mist_fingerprint_info_prop)
 set_prop(hal_fingerprint_default, vendor_mist_fingerprint_prop)
+set_prop(hal_fingerprint_default, vendor_mist_fingerprint_info_prop)
 get_prop(vendor_init, vendor_mist_fingerprint_prop)
+allow vendor_init vendor_mist_fingerprint_data_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_mist_fingerprint_data_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_mist_fingerprint_data_file:file create_file_perms;
+allow tee { vendor_mist_fingerprint_data_file vendor_persist_goodix_file }:dir {
+    add_name create getattr open read remove_name search write
+};
+allow tee { vendor_mist_fingerprint_data_file vendor_persist_goodix_file }:file {
+    create getattr open read unlink write
+};
 allow init vendor_mist_fingerprint_socket:sock_file create_file_perms;
 allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_perms;
 allow hal_fingerprint_default {

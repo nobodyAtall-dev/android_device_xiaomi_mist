@@ -82,8 +82,20 @@ genfscon sysfs /devices/soc0/revision u:object_r:vendor_mist_qcv_sysfs:s0
 # The stock composer reads this fuse to validate the display refresh rate.
 genfscon sysfs /devices/platform/soc/soc:qfprom@0/feat_conf12 u:object_r:vendor_mist_display_fuse_sysfs:s0
 
-# Stock camera SoC audio indicator and vibrator controls.
-genfscon sysfs /devices/soc0/audio u:object_r:vendor_mist_camera_soc_audio_sysfs:s0
+# CamX reads the SoC component indicators before enumerating cameras.
+genfscon sysfs /devices/soc0/audio u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/comp u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/comp1 u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/display1 u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/eva u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/nav u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/nsp u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/sensors u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/spss u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/subset_cores u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/soc0/subset_parts u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+
+# Stock vibrator controls.
 genfscon sysfs /class/qcom-haptics u:object_r:vendor_mist_vibrator_sysfs:s0
 genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-09/c42d000.qcom,spmi:qcom,pm7250b@3:qcom,vibrator@5300/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0
 genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pmi632@3:qcom,vibrator@5700/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0

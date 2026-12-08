@@ -25,6 +25,7 @@
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.odm    u:object_r:hal_fingerprint_default_exec:s0
 /vendor/bin/hw/mifaced    u:object_r:hal_face_default_exec:s0
 /data/vendor/face(/.*)?    u:object_r:face_vendor_data_file:s0
+/data/vendor/fpdata(/.*)?    u:object_r:vendor_mist_fingerprint_data_file:s0
 /dev/xiaomi-fp    u:object_r:vendor_mist_fingerprint_device:s0
 /dev/socket/fpsensor_socket    -s    u:object_r:vendor_mist_fingerprint_socket:s0
 /odm/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service    u:object_r:vendor_mist_touchfeature_exec:s0

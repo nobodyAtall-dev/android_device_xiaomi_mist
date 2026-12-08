@@ -11,6 +11,11 @@ vendor.keymint.retry_timer    u:object_r:vendor_mist_keymint_config_prop:s0 exac
 vendor.sys.thermal.data.path    u:object_r:vendor_mist_thermal_data_prop:s0 exact string
 vendor.sys.thermal.bcl.boot_completed    u:object_r:vendor_mist_thermal_data_prop:s0 exact string
 persist.vendor.sys.fp.vendor    u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+persist.vendor.sys.fp.bigdata.type    u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+persist.vendor.sys.fp.expolevel       u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+persist.vendor.sys.fp.module          u:object_r:vendor_mist_fingerprint_prop:s0 exact string
+persist.vendor.sys.fp.info            u:object_r:vendor_mist_fingerprint_info_prop:s0 exact string
+persist.vendor.sys.fp.uid             u:object_r:vendor_mist_fingerprint_info_prop:s0 exact string
 vendor.fps_hal.restartimes    u:object_r:vendor_mist_fingerprint_prop:s0 exact string
 vendor.ims.    u:object_r:vendor_mist_ims_prop:s0 prefix
 persist.vendor.ims.    u:object_r:vendor_mist_ims_prop:s0 prefix
@@ -66,3 +71,4 @@ persist.vendor.qcom.bluetooth.soc        u:object_r:vendor_mist_bt_soc_prop:s0 e
 persist.vendor.pd_locater_debug    u:object_r:vendor_mist_pd_locator_debug_prop:s0 exact
 
 vendor.audio.usb_cctoggle    u:object_r:vendor_mist_audio_usb_cctoggle_prop:s0 exact bool
+vendor.audio.voice.receiver.status    u:object_r:vendor_mist_audio_receiver_prop:s0 exact enum on off

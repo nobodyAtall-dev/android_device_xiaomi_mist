@@ -138,6 +138,10 @@ PRODUCT_PACKAGES += \
     qspa_vendor.rc \
     usb_compositions.conf
 
+# Translate Qualcomm's radio voice parameters for the AIDL Audio HAL.
+PRODUCT_PACKAGES += qtiaudiohalvendorextn
+PRODUCT_SYSTEM_EXT_PROPERTIES += ro.audio.ihaladaptervendorextension_enabled=true
+
 # Use the checkout versions of these stock vendor components.
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey \
