@@ -38,6 +38,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/init.mist-subsys.rc:$(TARGET_COPY_OUT_ODM)/etc/init/init.mist-subsys.rc \
     $(LOCAL_PATH)/rootdir/init.mist-post-boot.rc:$(TARGET_COPY_OUT_ODM)/etc/init/init.mist-post-boot.rc \
     $(LOCAL_PATH)/configs/privapp-permissions-mist-ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-mist-ims.xml \
+    $(LOCAL_PATH)/configs/qti-telephony-sysconfig.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/qti-telephony-sysconfig.xml \
     $(LOCAL_PATH)/rootdir/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc \
     $(LOCAL_PATH)/rootdir/charger_fstab.qti:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/charger_fstab.qti
 

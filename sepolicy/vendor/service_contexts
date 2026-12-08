@@ -23,8 +23,8 @@ vendor.qti.hardware.data.connectionaidl.IDataConnection/slot1                   
 vendor.qti.hardware.data.connectionfactory.IFactory/slot0                                      u:object_r:vendor_mist_radio_aidl_service:s0
 vendor.qti.hardware.data.connectionfactory.IFactory/slot1                                      u:object_r:vendor_mist_radio_aidl_service:s0
 vendor.qti.hardware.data.iwlandata.IIWlan/slot1                                                u:object_r:vendor_mist_radio_aidl_service:s0
-vendor.qti.hardware.radio.am.IQcRilAudio/slot1                                                 u:object_r:vendor_mist_radio_aidl_service:s0
-vendor.qti.hardware.radio.am.IQcRilAudio/slot2                                                 u:object_r:vendor_mist_radio_aidl_service:s0
+vendor.qti.hardware.radio.am.IQcRilAudio/slot1                                                 u:object_r:vendor_mist_ril_audio_service:s0
+vendor.qti.hardware.radio.am.IQcRilAudio/slot2                                                 u:object_r:vendor_mist_ril_audio_service:s0
 vendor.qti.hardware.radio.atfwd.IAtFwd/AtFwdAidl                                                u:object_r:vendor_mist_radio_aidl_service:s0
 vendor.qti.hardware.radio.ims.IImsRadio/imsradio0                                              u:object_r:vendor_mist_ims_radio_service:s0
 vendor.qti.hardware.radio.ims.IImsRadio/imsradio1                                              u:object_r:vendor_mist_ims_radio_service:s0

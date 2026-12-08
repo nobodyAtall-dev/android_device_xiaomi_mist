@@ -1,0 +1,14 @@
+# Qualcomm's system_ext app forwards radio call parameters to AudioManager.
+type vendor_mist_ril_audio_service, service_manager_type, hal_service_type;
+add_service(rild, vendor_mist_ril_audio_service)
+
+type vendor_mist_qti_telephony_app, domain;
+app_domain(vendor_mist_qti_telephony_app)
+binder_use(vendor_mist_qti_telephony_app)
+allow vendor_mist_qti_telephony_app {
+    app_api_service
+    audioserver_service
+    vendor_mist_ril_audio_service
+}:service_manager find;
+binder_call(vendor_mist_qti_telephony_app, { audioserver rild })
+binder_call(rild, vendor_mist_qti_telephony_app)

@@ -54,6 +54,7 @@ allow vendor_mist_ims_app app_api_service:service_manager find;
 allow vendor_mist_ims_app {
     radio_service
     vendor_mist_radio_aidl_service
+    vendor_mist_ril_audio_service
     vendor_mist_ims_rcs_service
     vendor_mist_ims_radio_service
     vendor_mist_ims_rtp_service
