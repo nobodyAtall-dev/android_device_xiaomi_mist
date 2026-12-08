@@ -85,6 +85,10 @@ PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
 # Keep the panel's detected resolution and use a less enlarged logical density.
 PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=400
 
+# Use the HyperOS brightness calibration for Mist's built-in panel.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/display_id_4630947209283464321.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630947209283464321.xml
+
 # Match stock Mist touch boost and idle timing.
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.surface_flinger.set_touch_timer_ms=200 \
