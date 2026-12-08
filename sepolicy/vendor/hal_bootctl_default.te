@@ -19,5 +19,10 @@ allow hal_bootctl_default vendor_mist_ufs_bsg_device:chr_file { getattr open rea
 allowxperm hal_bootctl_default vendor_mist_ufs_bsg_device:chr_file ioctl SG_IO;
 allow hal_bootctl_default self:global_capability_class_set sys_rawio;
 
+# The recovery service probes the ramdisk's /system/bin directory.
+recovery_only(`
+    allow hal_bootctl_default rootfs:dir read;
+')
+
 # The full-system OTA also carries the dedicated recovery partition.
 allow update_engine recovery_block_device:blk_file rw_file_perms;

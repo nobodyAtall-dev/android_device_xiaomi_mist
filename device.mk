@@ -68,7 +68,8 @@ PRODUCT_PACKAGES += \
     vendor_dsp_mountpoint \
     vendor_firmware_mnt_mountpoint
 
-# Recovery runs update_engine_sideload to apply the A/B OTA payload.
+# Android verifies the booted slot and merges the snapshots after a Virtual A/B OTA.
+# Recovery runs update_engine_sideload to apply the payload.
 # TODO(mist): verify recovery ADB, battery telemetry, slot control and fastbootd.
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
@@ -76,7 +77,9 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot-service.example_recovery \
     android.hardware.health-service.qti_recovery \
     fastbootd \
-    update_engine_sideload
+    update_engine \
+    update_engine_sideload \
+    update_verifier
 PRODUCT_SYSTEM_PROPERTIES += ro.fastbootd.available=true
 
 # SM4450 selects the stock ravelin manifest. Keep any SKU supplied by bootconfig.
