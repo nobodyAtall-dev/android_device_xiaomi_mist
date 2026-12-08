@@ -325,6 +325,11 @@ allow tee { vendor_mist_fingerprint_data_file vendor_persist_goodix_file }:file 
 };
 allow init vendor_mist_fingerprint_socket:sock_file create_file_perms;
 allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_perms;
+# Xiaomi's optical touch monitor scans evdev nodes with O_RDWR and EVIOCGNAME,
+# then opens the matching touchscreen read-only to receive touch events.
+allow hal_fingerprint_default input_device:dir { getattr open read search };
+allow hal_fingerprint_default input_device:chr_file { getattr open read write ioctl };
+allowxperm hal_fingerprint_default input_device:chr_file ioctl 0x4506;
 allow hal_fingerprint_default {
     vendor_mist_qsee_heap
     vendor_mist_qsee_ta_heap
