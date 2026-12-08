@@ -85,6 +85,12 @@ PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
 # Keep the panel's detected resolution and use a less enlarged logical density.
 PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=400
 
+# Match stock Mist touch boost and idle timing.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.surface_flinger.set_touch_timer_ms=200 \
+    ro.surface_flinger.set_idle_timer_ms=1100 \
+    ro.surface_flinger.use_content_detection_for_refresh_rate=true
+
 # Match the stock dual-SIM radio defaults, including LTE and NR on both slots.
 PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
 PRODUCT_SYSTEM_PROPERTIES += \
