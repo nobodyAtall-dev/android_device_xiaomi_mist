@@ -6,6 +6,7 @@ vendor.qti.hardware.qteeconnector.IGPAppConnector/default    u:object_r:vendor_m
 # Stock Qualcomm camera provider instance names.
 android.hardware.camera.provider.ICameraProvider/vendor.qti/0    u:object_r:hal_camera_service:s0
 android.hardware.camera.provider.ICameraProvider/vendor_qti/0   u:object_r:hal_camera_service:s0
+vendor.qti.hardware.camera.postproc.IPostProcService/camerapostprocservice    u:object_r:vendor_mist_camera_postproc_service:s0
 vendor.qti.hardware.pal.IPAL/default         u:object_r:vendor_mist_pal_service:s0
 vendor.qti.hardware.agm.IAGM/default         u:object_r:hal_audio_service:s0
 vendor.qti.hardware.ListenSoundModelAidl.IListenSoundModel/default    u:object_r:hal_audio_service:s0

@@ -91,6 +91,7 @@ genfscon sysfs /devices/soc0/eva u:object_r:vendor_mist_camera_soc_component_sys
 genfscon sysfs /devices/soc0/nav u:object_r:vendor_mist_camera_soc_component_sysfs:s0
 genfscon sysfs /devices/soc0/npu u:object_r:vendor_mist_camera_soc_component_sysfs:s0
 genfscon sysfs /kernel/camera/subparts_info u:object_r:vendor_mist_camera_soc_component_sysfs:s0
+genfscon sysfs /devices/virtual/qvga/qvga/rear_qvga u:object_r:vendor_mist_camera_qvga_sysfs:s0
 genfscon sysfs /devices/soc0/nsp u:object_r:vendor_mist_camera_soc_component_sysfs:s0
 genfscon sysfs /devices/soc0/sensors u:object_r:vendor_mist_camera_soc_component_sysfs:s0
 genfscon sysfs /devices/soc0/spss u:object_r:vendor_mist_camera_soc_component_sysfs:s0

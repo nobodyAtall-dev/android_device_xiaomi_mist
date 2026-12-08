@@ -139,6 +139,8 @@ PRODUCT_VENDOR_PROPERTIES += vendor.gatekeeper.is_security_level_spu=0
 
 # Stock Mist and the software codec APEX register their Codec2 stores over AIDL.
 PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
+# Stock Mist uses the Codec2 persistent surface when no OMX service is present.
+PRODUCT_SYSTEM_PROPERTIES += debug.stagefright.c2inputsurface=-1
 
 # Use the stock gadget controller and mount the MTP/PTP FunctionFS endpoints.
 PRODUCT_VENDOR_PROPERTIES += \

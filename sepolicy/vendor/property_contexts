@@ -81,3 +81,9 @@ persist.vendor.pd_locater_debug    u:object_r:vendor_mist_pd_locator_debug_prop:
 
 vendor.audio.usb_cctoggle    u:object_r:vendor_mist_audio_usb_cctoggle_prop:s0 exact bool
 vendor.audio.voice.receiver.status    u:object_r:vendor_mist_audio_receiver_prop:s0 exact enum on off
+persist.vendor.camera.cam.list        u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.eeprom.list     u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+persist.vendor.camera.front           u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+vendor.camera.config.level            u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+vendor.camera.sensor.rearMain.fuseID   u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+vendor.camera.sensor.w.fuseID          u:object_r:vendor_mist_camera_hal_prop:s0 exact string
