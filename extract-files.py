@@ -74,6 +74,12 @@ def load_blob_fixups():
             fixup.replace_needed(soname, soname.removesuffix('.so') + '_mist.so')
         fixups[dest] = fixup
 
+    # CamX caches the plane-layout callback after closing its dlopen handle.
+    # Keep the stock provider mapped for the lifetime of the caller.
+    fixups['vendor/lib64/libcamximageformatutils.so'].add_needed(
+        'libcamxexternalformatutils.so',
+    )
+
     # The vendor libnativewindow stub exposes these NDK APIs without version tags.
     nativewindow_imports = {
         'vendor/lib64/libMiPhotoFilter.so': (
