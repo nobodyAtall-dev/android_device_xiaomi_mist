@@ -27,6 +27,7 @@ odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exa
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
 vendor.usb.controller        u:object_r:vendor_mist_usb_controller_prop:s0 exact string
+vendor.usb.use_ffs_mtp       u:object_r:vendor_mist_usb_controller_prop:s0 exact bool
 vendor.usb.use_gadget_hal    u:object_r:vendor_mist_usb_controller_prop:s0 exact bool
 vendor.media.system.build_codename    u:object_r:vendor_mist_video_prop:s0 exact string
 vendor.media.target.version    u:object_r:vendor_mist_video_prop:s0 exact string

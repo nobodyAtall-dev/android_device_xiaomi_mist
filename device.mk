@@ -116,9 +116,13 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Select the hardware Gatekeeper service enabled by the stock Mist vendor.
 PRODUCT_VENDOR_PROPERTIES += vendor.gatekeeper.is_security_level_spu=0
 
-# The stock gadget HAL needs the controller name before the HAL class starts.
+# Stock Mist and the software codec APEX register their Codec2 stores over AIDL.
+PRODUCT_VENDOR_PROPERTIES += media.c2.hal.selection=aidl
+
+# Use the stock gadget controller and mount the MTP/PTP FunctionFS endpoints.
 PRODUCT_VENDOR_PROPERTIES += \
     vendor.usb.controller=a600000.dwc3 \
+    vendor.usb.use_ffs_mtp=1 \
     vendor.usb.use_gadget_hal=1
 
 # Use the checkout's schema and configuration packages at their standard paths.
