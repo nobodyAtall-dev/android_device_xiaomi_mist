@@ -78,8 +78,11 @@ PRODUCT_SYSTEM_PROPERTIES += ro.fastbootd.available=true
 # SM4450 selects the stock ravelin manifest. Keep any SKU supplied by bootconfig.
 PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
 
-# TODO(mist): verify the display density on stock. Use Sky's 440 dpi for bring-up.
-PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=440
+# Keep the panel's detected resolution and use a less enlarged logical density.
+PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=400
+
+# Stock Mist reports two physical SIM slots.
+PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
 
 # Match the ART heap configuration shipped on Mist.
 PRODUCT_SYSTEM_PROPERTIES += \

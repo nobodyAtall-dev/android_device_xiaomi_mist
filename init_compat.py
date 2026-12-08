@@ -117,6 +117,11 @@ def stock_init_replacements():
         # Android's own init and mmd manage swap on LineageOS.
         (r'(?m)^\s*configure_zram_parameters[ \t]*\n', ''),
     )
+    changes['vendor/etc/ueventd.rc'] = (
+        # Apply stock init's owner and mode when the Bluetooth UART appears.
+        (r'(?m)^(/dev/ttyHS1[^\n]*\n)',
+         r'/dev/ttyHS0               0660   bluetooth  net_bt\n\1'),
+    )
     changes['vendor/bin/init.qcrild.sh'] = (
         # Stock Mist ships no qmiproxy executable. Keep the legacy SGLTE
         # modem-index assignment and remove the calls to the missing service.
