@@ -16,7 +16,9 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += hwservicemanager vndservicemanager mist_wlan_adrastea_config
 PRODUCT_PACKAGES += mist_start_subsys
 PRODUCT_PACKAGES += \
+    MistFrameworkOverlay \
     MistImsTelephonyOverlay \
+    MistSystemUIOverlay \
     ims-ext-common \
     ims_ext_common.xml \
     qti-telephony-hidl-wrapper \
@@ -81,8 +83,11 @@ PRODUCT_VENDOR_PROPERTIES += ro.boot.product.vendor.sku?=ravelin
 # Keep the panel's detected resolution and use a less enlarged logical density.
 PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=400
 
-# Stock Mist reports two physical SIM slots.
+# Match the stock dual-SIM radio defaults, including LTE and NR on both slots.
 PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.telephony.default_network=33,33 \
+    telephony.lteOnCdmaDevice=1
 
 # Match the ART heap configuration shipped on Mist.
 PRODUCT_SYSTEM_PROPERTIES += \

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Panel dimensions from stock Mist DevicesAndroidOverlay. -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H -29 V 118 H 29 V 0 H 0 Z</string>
+    <dimen name="rounded_corner_radius">144px</dimen>
+    <dimen name="rounded_corner_radius_top">144px</dimen>
+    <dimen name="rounded_corner_radius_bottom">144px</dimen>
+    <dimen name="status_bar_height_default">118px</dimen>
+    <dimen name="status_bar_height_portrait">118px</dimen>
+
+    <bool name="config_telephony5gStandalone">true</bool>
+    <bool name="config_telephony5gNonStandalone">true</bool>
+</resources>
