@@ -9,6 +9,8 @@
     <dimen name="status_bar_height_default">118px</dimen>
     <dimen name="status_bar_height_portrait">118px</dimen>
 
+    <bool name="config_showNavigationBar">true</bool>
+
     <bool name="config_telephony5gStandalone">true</bool>
     <bool name="config_telephony5gNonStandalone">true</bool>
 </resources>
