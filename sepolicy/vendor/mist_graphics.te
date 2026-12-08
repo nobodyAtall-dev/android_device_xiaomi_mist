@@ -25,6 +25,8 @@ get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_c
 get_prop({ appdomain system_server }, vendor_mist_snapalloc_prop)
 # CameraService imports the app's preview buffers, and the provider uses the same mapper.
 get_prop({ cameraserver hal_camera_default }, vendor_mist_snapalloc_prop)
+# Qualcomm Codec2 imports the same buffers when recording video.
+get_prop(mediacodec, vendor_mist_snapalloc_prop)
 vendor_restricted_prop(vendor_mist_gralloc_logs_prop)
 get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_gralloc_logs_prop)
 get_prop({ appdomain system_server }, vendor_mist_gralloc_logs_prop)

@@ -51,11 +51,27 @@ def fix_ims_apk(_ctx, _file, file_path, **_kwargs):
     patch_ims_apk(Path(file_path))
 
 
+def route_fingerprint_touches(_ctx, _file, file_path, **_kwargs):
+    # getSensorProps() stores four packed booleans. Clear only the third,
+    # halHandlesDisplayTouches, so Lineage delivers pointer events to the
+    # stock HAL's existing callbacks instead of waiting for HyperOS touch routing.
+    path = Path(file_path)
+    original = bytes.fromhex('e8 77 40 b9 20 44 00 0f 7c 03 40 f9 e9 2b 45 29')
+    replacement = bytes.fromhex('e8 77 40 b9 00 04 00 0f 7c 03 40 f9 e9 2b 45 29')
+    data = path.read_bytes()
+    if data.count(original) != 1:
+        raise ValueError(f'Unexpected Mist fingerprint HAL signature: {path}')
+    path.write_bytes(data.replace(original, replacement, 1))
+
+
 def load_blob_fixups():
     # Rename exact DT_NEEDED entries so the stock binaries retain their own ABI
     # while source-built modules can use the canonical SONAMEs.
     fixups = {
         'system_ext/priv-app/ims/ims.apk': blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
+        'vendor/bin/hw/android.hardware.biometrics.fingerprint-service.odm': blob_fixup().call(
+            route_fingerprint_touches, need_tmp_dir=False,
+        ),
         'vendor/etc/init/fingerprint-odm.rc': blob_fixup().regex_replace(
             'android.hardware.biometrics.fingerprint.IFingerprint/virtual',
             'android.hardware.biometrics.fingerprint.IFingerprint/default',
