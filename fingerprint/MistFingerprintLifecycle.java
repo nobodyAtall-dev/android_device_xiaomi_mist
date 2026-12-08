@@ -23,6 +23,7 @@ public final class MistFingerprintLifecycle extends SystemService {
     private static final String INSTANCE = DESCRIPTOR + "/default";
     // extCmd is the first transaction in the stock Mist fingerprint extension.
     private static final int TRANSACTION_EXT_CMD = IBinder.FIRST_CALL_TRANSACTION;
+    private static final int COMMAND_FOD_UI_ACTIVE = 1;
     private static final int COMMAND_FINGERPRINT_STATE = 4;
     private static final int IDLE = 0;
     private static final int ENROLL_START = 1;
@@ -35,6 +36,7 @@ public final class MistFingerprintLifecycle extends SystemService {
     // Accessed only on the worker thread. A replacement HAL starts idle.
     private IBinder mAppliedHal;
     private int mAppliedState = IDLE;
+    private boolean mTouchEnabled;
     private int mDesiredState = IDLE;
     private final Runnable mSyncState = this::syncState;
 
@@ -81,6 +83,7 @@ public final class MistFingerprintLifecycle extends SystemService {
         if (hal != mAppliedHal) {
             mAppliedHal = hal;
             mAppliedState = IDLE;
+            mTouchEnabled = false;
             if (hal != null) {
                 try {
                     hal.linkToDeath(() -> mHandler.post(() -> syncState()), 0);
@@ -91,7 +94,8 @@ public final class MistFingerprintLifecycle extends SystemService {
                 }
             }
         }
-        if (mDesiredState == mAppliedState) {
+        final boolean enableTouch = mDesiredState != IDLE;
+        if (mDesiredState == mAppliedState && mTouchEnabled == enableTouch) {
             return;
         }
         if (hal == null) {
@@ -102,13 +106,21 @@ public final class MistFingerprintLifecycle extends SystemService {
         // Stop the old operation before starting a different one. The HAL clears
         // illumination and touchscreen mode as part of the stock stop command.
         try {
-            if (mAppliedState != IDLE) {
-                sendState(hal, mAppliedState == ENROLL_START ? ENROLL_STOP : AUTH_STOP);
-                mAppliedState = IDLE;
+            if (mDesiredState != mAppliedState) {
+                if (mAppliedState != IDLE) {
+                    sendCommand(hal, COMMAND_FINGERPRINT_STATE,
+                            mAppliedState == ENROLL_START ? ENROLL_STOP : AUTH_STOP);
+                    mAppliedState = IDLE;
+                }
+                if (mDesiredState != IDLE) {
+                    sendCommand(hal, COMMAND_FINGERPRINT_STATE, mDesiredState);
+                    mAppliedState = mDesiredState;
+                }
             }
-            if (mDesiredState != IDLE) {
-                sendState(hal, mDesiredState);
-                mAppliedState = mDesiredState;
+            // The stock engine also gates touch reporting on the FOD UI state.
+            if (enableTouch != mTouchEnabled) {
+                sendCommand(hal, COMMAND_FOD_UI_ACTIVE, enableTouch ? 1 : 0);
+                mTouchEnabled = enableTouch;
             }
         } catch (RemoteException | RuntimeException e) {
             Slog.w(TAG, "Could not update FOD operation state", e);
@@ -116,13 +128,13 @@ public final class MistFingerprintLifecycle extends SystemService {
         }
     }
 
-    private static void sendState(IBinder hal, int state) throws RemoteException {
+    private static void sendCommand(IBinder hal, int command, int value) throws RemoteException {
         final Parcel data = Parcel.obtain(hal);
         final Parcel reply = Parcel.obtain();
         try {
             data.writeInterfaceToken(DESCRIPTOR);
-            data.writeInt(COMMAND_FINGERPRINT_STATE);
-            data.writeInt(state);
+            data.writeInt(command);
+            data.writeInt(value);
             if (!hal.transact(TRANSACTION_EXT_CMD, data, reply, 0)) {
                 throw new RemoteException("Fingerprint extension rejected extCmd");
             }
@@ -131,7 +143,7 @@ public final class MistFingerprintLifecycle extends SystemService {
             if (result != 0) {
                 throw new RemoteException("Fingerprint extension returned " + result);
             }
-            Slog.d(TAG, "FOD operation state " + state);
+            Slog.d(TAG, "FOD command " + command + " value " + value);
         } finally {
             reply.recycle();
             data.recycle();
