@@ -13,6 +13,13 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/mist/device.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# Opt in only for local fingerprint HBM tracing with authenticated root ADB.
+ifeq ($(MIST_ENABLE_HBM_DIAGNOSTICS),true)
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+PRODUCT_NOT_DEBUGGABLE_IN_USERDEBUG := false
+endif
+endif
+
 PRODUCT_NAME := lineage_mist
 PRODUCT_DEVICE := mist
 PRODUCT_BRAND := Redmi
