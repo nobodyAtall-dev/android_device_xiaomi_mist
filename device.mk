@@ -15,6 +15,8 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Stock vendor still includes HIDL and vendor Binder services.
 PRODUCT_PACKAGES += hwservicemanager vndservicemanager mist_wlan_adrastea_config
 PRODUCT_PACKAGES += mist_start_subsys
+PRODUCT_PACKAGES += mist-fingerprint-lifecycle
+PRODUCT_SYSTEM_SERVER_JARS_EXTRA += system_ext:mist-fingerprint-lifecycle
 PRODUCT_PACKAGES += \
     MistDialerLabelOverlay \
     MistFrameworkOverlay \

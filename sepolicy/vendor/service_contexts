@@ -12,10 +12,11 @@ vendor.qti.hardware.agm.IAGM/default         u:object_r:hal_audio_service:s0
 vendor.qti.hardware.ListenSoundModelAidl.IListenSoundModel/default    u:object_r:hal_audio_service:s0
 vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default    u:object_r:vendor_mist_fingerprint_extension_service:s0
 vendor.xiaomi.hardware.batteryantiaging.IBatteryAntiAging/default    u:object_r:vendor_mist_battery_aging_service:s0
-vendor.xiaomi.hardware.fingerprintextension.IXiaomiFingerprint/default    u:object_r:vendor_mist_fingerprint_extension_service:s0
+vendor.xiaomi.hardware.fingerprintextension.IXiaomiFingerprint/default    u:object_r:vendor_mist_fod_lifecycle_service:s0
 vendor.qti.hardware.wifi.supplicant.ISupplicantVendor/default    u:object_r:hal_wifi_supplicant_service:s0
 vendor.qti.hardware.cacertaidlservice.IService/default    u:object_r:vendor_mist_cacert_service:s0
 vendor.qti.hardware.perf2.IPerf/default       u:object_r:vendor_mist_perf_service:s0
+vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default    u:object_r:vendor_mist_displayfeature_aidl_service:s0
 vendor.qti.gnss.ILocAidlGnss/default          u:object_r:hal_gnss_service:s0
 vendor.qti.hardware.fm.IFmHci/default        u:object_r:vendor_mist_fm_service:s0
 vendor.tms.tmsnfc_aidl.ITmsNfc/default         u:object_r:vendor_mist_tms_nfc_service:s0

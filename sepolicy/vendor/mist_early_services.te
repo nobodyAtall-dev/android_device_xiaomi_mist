@@ -306,6 +306,11 @@ type vendor_mist_fingerprint_socket, file_type;
 type vendor_mist_fingerprint_extension_service, hal_service_type, service_manager_type;
 type vendor_mist_fingerprint_data_file, file_type, data_file_type;
 add_service(hal_fingerprint_default, vendor_mist_fingerprint_extension_service)
+type vendor_mist_fod_lifecycle_service, hal_service_type, service_manager_type;
+add_service(hal_fingerprint_default, vendor_mist_fod_lifecycle_service)
+allow system_server vendor_mist_fod_lifecycle_service:service_manager find;
+allow hal_fingerprint_default vendor_mist_perf_service:service_manager find;
+binder_call(hal_fingerprint_default, vendor_mist_perf)
 vendor_internal_prop(vendor_mist_fingerprint_prop)
 vendor_internal_prop(vendor_mist_fingerprint_info_prop)
 vendor_internal_prop(vendor_mist_fod_display_prop)
@@ -336,7 +341,7 @@ allowxperm hal_fingerprint_default input_device:chr_file ioctl 0x4506;
 type vendor_mist_fod_touch_sysfs, fs_type, sysfs_type;
 allow hal_fingerprint_default vendor_mist_fod_touch_sysfs:file { getattr open read };
 allow vendor_init vendor_mist_fod_touch_sysfs:file setattr;
-# Goodix signals a press and configures the panel when SystemUI reports onUiReady.
+# The stock fingerprint HAL drives the sensor and panel through these nodes.
 type vendor_mist_fod_control_sysfs, fs_type, sysfs_type;
 allow hal_fingerprint_default vendor_mist_fod_control_sysfs:file { getattr open read write };
 allow vendor_init vendor_mist_fod_control_sysfs:file setattr;

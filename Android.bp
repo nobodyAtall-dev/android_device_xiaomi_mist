@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
+java_library {
+    name: "mist-fingerprint-lifecycle",
+    srcs: ["fingerprint/MistFingerprintLifecycle.java"],
+    libs: ["services"],
+    installable: true,
+    system_ext_specific: true,
+}
+
 // Host tools from Android Common Kernel android15-6.6-2026-04_r27.
 // The installer accepts the LOC_UNIFDEF argument from the Qualcomm generator.
 license {

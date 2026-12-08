@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
+    <string-array name="config_deviceSpecificSystemServices" translatable="false">
+        <item>com.android.server.mist.MistFingerprintLifecycle</item>
+    </string-array>
+
     <!-- Panel dimensions from stock Mist DevicesAndroidOverlay. -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H -29 V 118 H 29 V 0 H 0 Z</string>
     <dimen name="rounded_corner_radius">144px</dimen>
