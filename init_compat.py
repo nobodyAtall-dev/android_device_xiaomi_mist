@@ -148,6 +148,10 @@ def stock_init_replacements():
         # Apply stock init's owner and mode when the Bluetooth UART appears.
         (r'(?m)^(/dev/ttyHS1[^\n]*\n)',
          r'/dev/ttyHS0               0660   bluetooth  net_bt\n\1'),
+        # Stock puts this subsystem rule in system ueventd.rc.
+        (r'(?m)^(subsystem mem_buf_vm\n    devname uevent_devpath\n    dirname /dev/mem_buf_vm\n)',
+         r'\1\nsubsystem mi_display\n    devname uevent_devpath\n'
+         r'    dirname /dev/mi_display\n\n/dev/mi_display/disp_feature    0664   system     system\n'),
     )
     changes['vendor/bin/init.qcrild.sh'] = (
         # Stock Mist ships no qmiproxy executable. Keep the legacy SGLTE

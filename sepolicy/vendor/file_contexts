@@ -1,4 +1,5 @@
 /dev/dri/card0    u:object_r:graphics_device:s0
+/dev/mi_display/disp_feature    -c    u:object_r:vendor_mist_display_feature_device:s0
 /data/vendor/mediadrm(/.*)?    u:object_r:vendor_mist_widevine_data_file:s0
 
 # UFS partitions used by recovery and the A/B updater.

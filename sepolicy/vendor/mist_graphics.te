@@ -55,6 +55,11 @@ type vendor_mist_display_socket, file_type;
 type vendor_mist_membuf_device, dev_type;
 type vendor_mist_panel_sysfs, fs_type, sysfs_type;
 type vendor_mist_panel_brightness_sysfs, fs_type, sysfs_type;
+type vendor_mist_display_feature_device, dev_type;
+# Stock fingerprint uses this node for local HBM. Composer only queries it.
+allow hal_fingerprint_default vendor_mist_display_feature_device:chr_file { ioctl open read write };
+allow hal_graphics_composer_default vendor_mist_display_feature_device:chr_file { ioctl open read };
+allow vendor_init vendor_mist_display_feature_device:chr_file setattr;
 allow hal_graphics_composer_default vendor_mist_display_data_file:dir create_dir_perms;
 allow hal_graphics_composer_default vendor_mist_display_data_file:file create_file_perms;
 allow init vendor_mist_display_socket:sock_file create_file_perms;
