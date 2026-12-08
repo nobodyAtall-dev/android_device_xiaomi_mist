@@ -6,6 +6,7 @@ recovery_only(`
 ')
 
 type vendor_mist_sensors, domain;
+type vendor_mist_proc_proximity, fs_type, proc_type;
 type vendor_mist_sensors_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(vendor_mist_sensors)
 allow vendor_mist_sensors self:capability { setgid setuid net_bind_service };
@@ -18,6 +19,7 @@ allow vendor_mist_sensors vendor_mist_adsp_device:chr_file rw_file_perms;
 allow vendor_mist_sensors dmabuf_system_heap_device:chr_file r_file_perms;
 allow vendor_mist_sensors { mnt_vendor_file vendor_mist_persist_mount }:dir search;
 allow vendor_mist_sensors vendor_mist_qcv_sysfs:file r_file_perms;
+allow vendor_mist_sensors vendor_mist_proc_proximity:file r_file_perms;
 allow vendor_mist_sensors vendor_persist_sensors_file:dir create_dir_perms;
 allow vendor_mist_sensors vendor_persist_sensors_file:file create_file_perms;
 r_dir_file(vendor_mist_sensors, adsprpcd_file)

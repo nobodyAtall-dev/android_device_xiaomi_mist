@@ -18,6 +18,8 @@ userdebug_or_eng(`
   allow mist_boot_log kernel:system syslog_read;
   get_prop(mist_boot_log, boottime_prop)
   read_logd(mist_boot_log)
+  allow mist_boot_log system_data_file:dir search;
+  r_dir_file(mist_boot_log, anr_data_file)
 
   recovery_only(`
     allow recovery metadata_file:dir search;

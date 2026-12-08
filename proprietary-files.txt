@@ -3293,4 +3293,4 @@ system_ext/lib64/lib-imsvtutils.so|3d5f1e324f6baaa547f35c607cf48d330c5fc27e
 system_ext/lib64/lib-imsvtextutils.so|ea2a9f8ef863c0ccedfa967c11ccf50678230eca
 system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so|1eac50a6667c694db20c440615591cfb59a9c500
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so|9adb751d5ce569e99be074db88d6a1ac7ad850f0
-system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat|309b0cf24f335a1d974798cf85d697e89ddf3323
+system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat|309b0cf24f335a1d974798cf85d697e89ddf3323|a0cf9ae4cf59367001ab246f8bc2486484ca3561

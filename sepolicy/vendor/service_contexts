@@ -27,6 +27,8 @@ vendor.qti.hardware.radio.am.IQcRilAudio/slot1                                  
 vendor.qti.hardware.radio.atfwd.IAtFwd/AtFwdAidl                                                u:object_r:vendor_mist_radio_aidl_service:s0
 vendor.qti.hardware.radio.ims.IImsRadio/imsradio0                                              u:object_r:vendor_mist_ims_radio_service:s0
 vendor.qti.hardware.radio.ims.IImsRadio/imsradio1                                              u:object_r:vendor_mist_ims_radio_service:s0
+vendor.qti.ims.imscmaidlservice.IImsCmService/default    u:object_r:vendor_mist_ims_rcs_service:s0
+vendor.qti.ims.uceaidlservice.IUceService/default         u:object_r:vendor_mist_ims_rcs_service:s0
 vendor.qti.ImsRtpService.IRTPService/ImsRtpService    u:object_r:vendor_mist_ims_rtp_service:s0
 vendor.qti.ims.datachannelservice.IDataChannelService/default    u:object_r:vendor_mist_ims_data_service:s0
 vendor.qti.hardware.radio.internal.deviceinfo.IDeviceInfo/deviceinfo                           u:object_r:vendor_mist_radio_aidl_service:s0

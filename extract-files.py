@@ -14,6 +14,7 @@ from extract_utils.fixups_lib import lib_fixups as common_lib_fixups
 from extract_utils.fixups_blob import blob_fixup
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 
+from ims_compat import patch_ims_apk
 from init_compat import stock_init_replacements
 
 # Stock has distinct copies of these libraries under both vendor and ODM.
@@ -46,10 +47,16 @@ def use_system_ims_module(lib: str, partition: str) -> str:
     return f'{lib}_ims_system' if partition == 'system_ext' else lib
 
 
+def fix_ims_apk(_ctx, _file, file_path, **_kwargs):
+    patch_ims_apk(Path(file_path))
+
+
 def load_blob_fixups():
     # Rename exact DT_NEEDED entries so the stock binaries retain their own ABI
     # while source-built modules can use the canonical SONAMEs.
-    fixups = {}
+    fixups = {
+        'system_ext/priv-app/ims/ims.apk': blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
+    }
     inventory = Path(__file__).with_name('stock-elf-fixups.txt')
     for line in inventory.read_text().splitlines():
         if not line or line.startswith('#'):

@@ -4,7 +4,7 @@
 on early-init
     write /dev/kmsg "<6>mist-boot-log: entered early-init"
     restorecon /metadata
-    mkdir /metadata/mist-logs 0700 root root
+    mkdir /metadata/mist-logs 0710 root system
     restorecon /metadata/mist-logs
     write /metadata/mist-logs/early-init ${ro.boottime.init}
     start mist_boot_log
@@ -12,7 +12,7 @@ on early-init
 # Retry after filesystem setup if the first attempt could not access /metadata.
 on post-fs
     write /dev/kmsg "<6>mist-boot-log: entered post-fs"
-    mkdir /metadata/mist-logs 0700 root root
+    mkdir /metadata/mist-logs 0710 root system
     restorecon /metadata/mist-logs
     write /metadata/mist-logs/post-fs ${ro.boottime.init}
     start mist_boot_log
@@ -20,6 +20,18 @@ on post-fs
 on post-fs-data
     write /dev/kmsg "<6>mist-boot-log: entered post-fs-data"
     write /metadata/mist-logs/post-fs-data ${ro.boottime.init}
+
+on property:sys.boot_completed=1
+    mkdir /metadata/mist-logs/settings-anr 0700 system system
+    restorecon /metadata/mist-logs/settings-anr
+    start mist_settings_anr
+
+service mist_settings_anr /system_ext/bin/mist_boot_log settings-anr
+    class core
+    user system
+    group system
+    disabled
+    oneshot
 
 service mist_boot_log /system_ext/bin/mist_boot_log
     class core

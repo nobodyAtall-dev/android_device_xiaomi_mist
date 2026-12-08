@@ -46,7 +46,7 @@ allow vendor_mist_cdsprpcd vendor_mist_cdsp_device:chr_file r_file_perms;
 allow { vendor_mist_adsprpcd vendor_mist_cdsprpcd } { dmabuf_system_heap_device vendor_mist_qcom_system_heap }:chr_file r_file_perms;
 r_dir_file({ vendor_mist_adsprpcd vendor_mist_cdsprpcd }, adsprpcd_file)
 allow vendor_mist_adsprpcd device:dir { read watch };
-allow vendor_mist_cdsprpcd device:dir read;
+allow vendor_mist_cdsprpcd device:dir { read watch };
 allow vendor_mist_adsprpcd { mnt_vendor_file vendor_mist_persist_mount }:dir search;
 allow vendor_mist_adsprpcd vendor_persist_sensors_file:dir create_dir_perms;
 allow vendor_mist_adsprpcd vendor_persist_sensors_file:file create_file_perms;

@@ -8,6 +8,7 @@ type vendor_mist_ims_data_exec, exec_type, vendor_file_type, file_type;
 type vendor_mist_ims_socket, file_type;
 type vendor_mist_ims_log_file, file_type, data_file_type;
 type vendor_mist_ims_data_device, dev_type;
+type vendor_mist_ims_rcs_service, service_manager_type, hal_service_type;
 type vendor_mist_ims_radio_service, service_manager_type, hal_service_type;
 type vendor_mist_ims_rtp_service, service_manager_type, hal_service_type;
 type vendor_mist_ims_data_service, service_manager_type, hal_service_type;
@@ -27,6 +28,7 @@ binder_use(vendor_mist_ims_data)
 
 set_prop(vendor_mist_ims, vendor_mist_ims_prop)
 get_prop({ vendor_mist_ims_rtp vendor_mist_ims_data }, vendor_mist_ims_prop)
+allow vendor_mist_ims self:tipc_socket create_socket_perms_no_ioctl;
 allow vendor_mist_ims sysfs_wake_lock:file rw_file_perms;
 allow { vendor_mist_ims vendor_mist_ims_rtp } self:qipcrtr_socket create_socket_perms_no_ioctl;
 allow init vendor_mist_ims_socket:sock_file create_file_perms;
@@ -36,6 +38,9 @@ allow vendor_mist_ims vendor_mist_ims_log_file:dir create_dir_perms;
 allow vendor_mist_ims vendor_mist_ims_log_file:file create_file_perms;
 allow vendor_mist_ims_data vendor_mist_ims_data_device:chr_file rw_file_perms;
 
+allow vendor_mist_ims vendor_mist_remoteproc_sysfs:dir r_dir_perms;
+allow vendor_mist_ims vendor_mist_qcv_sysfs:file r_file_perms;
+add_service(vendor_mist_ims, vendor_mist_ims_rcs_service)
 add_service(rild, vendor_mist_ims_radio_service)
 add_service(vendor_mist_ims_rtp, vendor_mist_ims_rtp_service)
 add_service(vendor_mist_ims_data, vendor_mist_ims_data_service)
@@ -47,9 +52,12 @@ binder_use(vendor_mist_ims_app)
 get_prop(vendor_mist_ims_app, vendor_mist_ims_prop)
 allow vendor_mist_ims_app app_api_service:service_manager find;
 allow vendor_mist_ims_app {
+    radio_service
+    vendor_mist_radio_aidl_service
+    vendor_mist_ims_rcs_service
     vendor_mist_ims_radio_service
     vendor_mist_ims_rtp_service
     vendor_mist_ims_data_service
 }:service_manager find;
-binder_call(vendor_mist_ims_app, { rild vendor_mist_ims_rtp vendor_mist_ims_data })
-binder_call({ rild vendor_mist_ims_rtp vendor_mist_ims_data }, vendor_mist_ims_app)
+binder_call(vendor_mist_ims_app, { rild vendor_mist_ims vendor_mist_ims_rtp vendor_mist_ims_data })
+binder_call({ rild vendor_mist_ims vendor_mist_ims_rtp vendor_mist_ims_data }, vendor_mist_ims_app)
