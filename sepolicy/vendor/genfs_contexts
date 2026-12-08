@@ -46,6 +46,7 @@ not_recovery(`
   genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply u:object_r:sysfs_batteryinfo:s0
 ')
 genfscon sysfs /devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpu_model u:object_r:sysfs_gpu:s0
+genfscon sysfs /kernel/aud_dev/state u:object_r:vendor_mist_sound_state_sysfs:s0
 genfscon sysfs /kernel/snd_card/card_state u:object_r:vendor_mist_sound_state_sysfs:s0
 
 # MiSTC reads this node to resolve the stock ODM calibration directory.
@@ -62,3 +63,10 @@ genfscon sysfs /devices/soc0/revision u:object_r:vendor_mist_qcv_sysfs:s0
 
 # The stock composer reads this fuse to validate the display refresh rate.
 genfscon sysfs /devices/platform/soc/soc:qfprom@0/feat_conf12 u:object_r:vendor_mist_display_fuse_sysfs:s0
+
+# Stock camera SoC audio indicator and vibrator controls.
+genfscon sysfs /devices/soc0/audio u:object_r:vendor_mist_camera_soc_audio_sysfs:s0
+genfscon sysfs /class/qcom-haptics u:object_r:vendor_mist_vibrator_sysfs:s0
+genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-09/c42d000.qcom,spmi:qcom,pm7250b@3:qcom,vibrator@5300/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0
+genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pmi632@3:qcom,vibrator@5700/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0
+genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-09/c42d000.spmi:qcom,pm7250b@3:qcom,vibrator@5300/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0

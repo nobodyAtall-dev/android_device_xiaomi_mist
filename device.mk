@@ -16,6 +16,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_PACKAGES += hwservicemanager vndservicemanager mist_wlan_adrastea_config
 PRODUCT_PACKAGES += mist_start_subsys
 PRODUCT_PACKAGES += \
+    MistDialerLabelOverlay \
     MistFrameworkOverlay \
     MistImsTelephonyOverlay \
     MistSystemUIOverlay \

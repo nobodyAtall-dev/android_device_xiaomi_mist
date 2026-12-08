@@ -56,6 +56,13 @@ def load_blob_fixups():
     # while source-built modules can use the canonical SONAMEs.
     fixups = {
         'system_ext/priv-app/ims/ims.apk': blob_fixup().call(fix_ims_apk, need_tmp_dir=False),
+        'vendor/etc/init/fingerprint-odm.rc': blob_fixup().regex_replace(
+            'android.hardware.biometrics.fingerprint.IFingerprint/virtual',
+            'android.hardware.biometrics.fingerprint.IFingerprint/default',
+        ),
+        'vendor/etc/camera/camxoverridesettings.txt': blob_fixup()
+        .regex_replace(r'(?m)^systemLogEnable=FALSE$', 'systemLogEnable=TRUE')
+        .regex_replace(r'(?m)^logWarningMask=0x0$', 'logWarningMask=0xFFFFFFFF'),
     }
     inventory = Path(__file__).with_name('stock-elf-fixups.txt')
     for line in inventory.read_text().splitlines():

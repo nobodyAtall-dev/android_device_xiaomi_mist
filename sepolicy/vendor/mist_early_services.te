@@ -89,6 +89,13 @@ allowxperm hal_sensors_default self:qipcrtr_socket ioctl { 0xc300-0xc305 };
 type vendor_mist_sound_state_sysfs, fs_type, sysfs_type;
 type vendor_mist_agm_device, dev_type;
 allow hal_audio_default vendor_mist_sound_state_sysfs:file rw_file_perms;
+allow hal_audio_default sysfs_wake_lock:file rw_file_perms;
+allow hal_audio_default self:global_capability2_class_set block_suspend;
+allow hal_audio_default sysfs_batteryinfo:dir search;
+allow hal_audio_default sysfs_batteryinfo:file r_file_perms;
+get_prop(hal_audio_default, systemsound_config_prop)
+vendor_internal_prop(vendor_mist_audio_usb_cctoggle_prop)
+set_prop(hal_audio_default, vendor_mist_audio_usb_cctoggle_prop)
 allow hal_audio_default vendor_mist_agm_device:chr_file rw_file_perms;
 allow hal_audio_default self:qipcrtr_socket create_socket_perms_no_ioctl;
 allow hal_audio_default dmabuf_system_heap_device:chr_file r_file_perms;
@@ -289,7 +296,14 @@ set_prop(hal_fingerprint_default, vendor_mist_fingerprint_prop)
 get_prop(vendor_init, vendor_mist_fingerprint_prop)
 allow init vendor_mist_fingerprint_socket:sock_file create_file_perms;
 allow hal_fingerprint_default vendor_mist_fingerprint_device:chr_file rw_file_perms;
-allow hal_fingerprint_default vendor_mist_qsee_ta_heap:chr_file r_file_perms;
+allow hal_fingerprint_default {
+    vendor_mist_qsee_heap
+    vendor_mist_qsee_ta_heap
+}:chr_file r_file_perms;
+allowxperm hal_fingerprint_default {
+    vendor_mist_qsee_heap
+    vendor_mist_qsee_ta_heap
+}:chr_file ioctl 0x4800;
 allow { hal_face_default hal_fingerprint_default } tee_device:chr_file rw_file_perms;
 hal_client_domain(hal_face_default, hal_graphics_allocator)
 allow hal_face_default hal_graphics_mapper_service:service_manager find;
