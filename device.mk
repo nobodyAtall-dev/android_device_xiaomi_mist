@@ -145,6 +145,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.opengles.version=196610 \
     vendor.gralloc.enable_snapalloc=1
 
+# Avoid touch-triggered flicker on the built-in panel with HWC enabled.
+PRODUCT_VENDOR_PROPERTIES += vendor.display.disable_scaler=1
+
 # Select the hardware Gatekeeper service enabled by the stock Mist vendor.
 PRODUCT_VENDOR_PROPERTIES += vendor.gatekeeper.is_security_level_spu=0
 

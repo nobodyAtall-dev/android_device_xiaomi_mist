@@ -25,8 +25,8 @@ get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_c
 get_prop({ appdomain system_server }, vendor_mist_snapalloc_prop)
 # CameraService imports the app's preview buffers, and the provider uses the same mapper.
 get_prop({ cameraserver hal_camera_default }, vendor_mist_snapalloc_prop)
-# Qualcomm Codec2 imports the same buffers when recording video.
-get_prop(mediacodec, vendor_mist_snapalloc_prop)
+# Media services must import buffers using the allocator's handle layout.
+get_prop({ mediacodec mediaserver mediaswcodec }, vendor_mist_snapalloc_prop)
 vendor_restricted_prop(vendor_mist_gralloc_logs_prop)
 get_prop({ surfaceflinger bootanim hal_graphics_allocator_default hal_graphics_composer_default }, vendor_mist_gralloc_logs_prop)
 get_prop({ appdomain system_server }, vendor_mist_gralloc_logs_prop)
@@ -89,6 +89,8 @@ binder_call(hal_graphics_composer_default, vendor_mist_displayfeature_aidl)
 binder_call(vendor_mist_displayfeature, vendor_mist_displayfeature_aidl)
 binder_call(vendor_mist_displayfeature_aidl, hal_graphics_composer_default)
 allow vendor_mist_displayfeature_aidl { vendor_mist_display_config_service vendor_mist_qdisplay_service vendor_mist_stc_service }:service_manager find;
+allow vendor_mist_displayfeature_aidl vendor_mist_display_color_service:service_manager find;
+binder_call(vendor_mist_displayfeature_aidl, vendor_mist_display_color)
 allow vendor_mist_displayfeature_aidl vendor_mist_display_feature_device:chr_file rw_file_perms;
 allow vendor_mist_displayfeature_aidl vendor_mist_fod_control_sysfs:file rw_file_perms;
 allow vendor_mist_displayfeature_aidl vendor_mist_panel_sysfs:file r_file_perms;

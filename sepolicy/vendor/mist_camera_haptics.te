@@ -21,6 +21,11 @@ allow hal_camera_default sysfs_batteryinfo:dir search;
 allow hal_camera_default sysfs_batteryinfo:file r_file_perms;
 allow hal_camera_default sysfs_thermal:dir search;
 
+# Preserve the thermal services' access to the board sensor used by the camera.
+type vendor_mist_board_thermal_sysfs, fs_type, sysfs_type;
+allow hal_camera_default vendor_mist_board_thermal_sysfs:file r_file_perms;
+allow { mi_thermald hal_thermal_default } vendor_mist_board_thermal_sysfs:file rw_file_perms;
+
 # Match stock separation of camera state from other vendor data.
 type vendor_mist_camera_data_file, file_type, data_file_type;
 allow hal_camera_default vendor_mist_camera_data_file:dir create_dir_perms;

@@ -28,6 +28,7 @@ genfscon proc /tp_proximity_switch u:object_r:vendor_mist_proc_proximity_switch:
 genfscon proc /sys/vm/min_free_kbytes u:object_r:vendor_mist_proc_min_free:s0
 genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/board_sensor_temp u:object_r:vendor_mist_board_thermal_sysfs:s0
 genfscon sysfs /class/power_debug/temp_aware u:object_r:vendor_mist_thermal_control_sysfs:s0
 genfscon sysfs /class/qcom-battery/revchg_bcl u:object_r:vendor_mist_thermal_control_sysfs:s0
 
