@@ -1,6 +1,10 @@
 # Stock CamX reads SoC component indicators during discovery.
 type vendor_mist_camera_soc_component_sysfs, fs_type, sysfs_type;
 allow hal_camera_default vendor_mist_camera_soc_component_sysfs:file r_file_perms;
+allow hal_camera_default proc_meminfo:file r_file_perms;
+get_prop(hal_camera_default, vendor_mist_qcv_prop)
+get_prop(hal_camera_default, vendor_mist_display_prop)
+get_prop(hal_camera_default, camera_config_prop)
 
 # CamX needs the AIDL allocator before initializing its format mapper.
 hal_client_domain(hal_camera_default, hal_graphics_allocator)

@@ -94,7 +94,11 @@ binder_call(vendor_mist_displayfeature_aidl, vendor_mist_display_color)
 allow vendor_mist_displayfeature_aidl vendor_mist_display_feature_device:chr_file rw_file_perms;
 allow vendor_mist_displayfeature_aidl vendor_mist_fod_control_sysfs:file rw_file_perms;
 allow vendor_mist_displayfeature_aidl vendor_mist_panel_sysfs:file r_file_perms;
-allow vendor_mist_displayfeature_aidl { mnt_vendor_file vendor_mist_display_data_file }:dir search;
+allow vendor_mist_displayfeature_aidl { mnt_vendor_file vendor_mist_persist_mount }:dir search;
+r_dir_file(vendor_mist_displayfeature_aidl, vendor_persist_display_file)
+# HyperOS stores DF_Param.xml and its backup in the vendor display directory.
+allow vendor_mist_displayfeature_aidl vendor_mist_display_data_file:dir create_dir_perms;
+allow vendor_mist_displayfeature_aidl vendor_mist_display_data_file:file create_file_perms;
 allow { vendor_mist_displayfeature vendor_mist_displayfeature_aidl } graphics_device:dir search;
 allow { vendor_mist_displayfeature vendor_mist_displayfeature_aidl } graphics_device:chr_file rw_file_perms;
 get_prop(vendor_mist_displayfeature_aidl, vendor_mist_fod_display_prop)
