@@ -121,7 +121,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.surface_flinger.set_touch_timer_ms=200 \
     ro.surface_flinger.set_idle_timer_ms=1100 \
-    ro.surface_flinger.use_content_detection_for_refresh_rate=true
+    ro.surface_flinger.use_content_detection_for_refresh_rate=false
 
 # Match the stock dual-SIM radio defaults, including LTE and NR on both slots.
 PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
@@ -144,11 +144,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.vulkan=adreno \
     ro.opengles.version=196610 \
     vendor.gralloc.enable_snapalloc=1
-
-# Use the stock composer idle timeout to avoid flicker on redraw.
-PRODUCT_VENDOR_PROPERTIES += \
-    vendor.display.disable_scaler=0 \
-    vendor.display.idle_time=0
 
 # Select the hardware Gatekeeper service enabled by the stock Mist vendor.
 PRODUCT_VENDOR_PROPERTIES += vendor.gatekeeper.is_security_level_spu=0
