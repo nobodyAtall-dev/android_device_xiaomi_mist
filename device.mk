@@ -38,9 +38,6 @@ PRODUCT_PACKAGES += \
     qti_telephony_hidl_wrapper.xml \
     qti_telephony_utils.xml
 
-# Temporary early-boot logging for the userdebug bring-up.
-PRODUCT_PACKAGES_DEBUG += mist_boot_log
-
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/fstab.default:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.default \
     $(LOCAL_PATH)/rootdir/fstab.emmc:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.emmc \

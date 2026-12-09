@@ -46,14 +46,6 @@ cc_library_static {
     visibility: ["//bootable/recovery:__pkg__"],
 }
 
-// Temporary userdebug diagnostics for the mist boot bring-up.
-sh_binary {
-    name: "mist_boot_log",
-    src: "rootdir/mist_boot_log.sh",
-    init_rc: ["rootdir/init.mist_boot_log.rc"],
-    system_ext_specific: true,
-}
-
 sh_binary {
     name: "mist_start_subsys",
     src: "rootdir/mist_start_subsys.sh",

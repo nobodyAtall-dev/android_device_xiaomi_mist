@@ -22,8 +22,7 @@ logs="$attempt/mist-logs"
 audit="$logs/recovery"
 mkdir -p "$audit/uefi" "$audit/pstore"
 
-# Pull Android's checkpoints separately from the evidence supplied by recovery.
-# A failed boot can leave no checkpoint even when UEFI recorded its handoff.
+# Older Mist bring-up builds may have left Android checkpoints in metadata.
 metadata=/metadata
 metadata_mount=
 cleanup_metadata() {

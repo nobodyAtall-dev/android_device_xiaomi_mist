@@ -2,7 +2,6 @@ recovery_only(`
   genfscon sysfs /devices/platform/soc/a600000.ssusb/mode u:object_r:vendor_mist_recovery_usb_mode:s0
   genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:sysfs_leds:s0
   genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:sysfs_leds:s0
-  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply u:object_r:sysfs_batteryinfo:s0
   genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/type u:object_r:sysfs_batteryinfo:s0
   genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/online u:object_r:sysfs_batteryinfo:s0
   genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1/current_max u:object_r:sysfs_batteryinfo:s0
@@ -62,8 +61,8 @@ genfscon sysfs /devices/soc0/num_subset_parts u:object_r:vendor_mist_qcv_sysfs:s
 not_recovery(`
   genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/max_brightness u:object_r:vendor_mist_panel_sysfs:s0
   genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness u:object_r:vendor_mist_panel_brightness_sysfs:s0
-  genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply u:object_r:sysfs_batteryinfo:s0
 ')
+genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/power_supply u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpu_model u:object_r:sysfs_gpu:s0
 genfscon sysfs /kernel/aud_dev/state u:object_r:vendor_mist_sound_state_sysfs:s0
 genfscon sysfs /kernel/snd_card/card_state u:object_r:vendor_mist_sound_state_sysfs:s0
