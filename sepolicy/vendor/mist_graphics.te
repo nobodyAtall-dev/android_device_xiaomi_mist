@@ -55,6 +55,14 @@ type vendor_mist_stc_service, vndservice_manager_type;
 allow hal_graphics_composer_default vendor_mist_stc_service:service_manager { add find };
 
 type vendor_mist_display_data_file, file_type, data_file_type;
+type vendor_mist_display_count_sysfs, fs_type, sysfs_type;
+allow vendor_init vendor_mist_display_count_sysfs:file setattr;
+
+type vendor_mist_display_param_init, domain;
+type vendor_mist_display_param_init_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_mist_display_param_init)
+allow vendor_mist_display_param_init vendor_mist_display_data_file:dir rw_dir_perms;
+allow vendor_mist_display_param_init vendor_mist_display_data_file:file { create_file_perms link };
 type vendor_mist_display_socket, file_type;
 type vendor_mist_membuf_device, dev_type;
 type vendor_mist_panel_sysfs, fs_type, sysfs_type;
@@ -94,6 +102,7 @@ binder_call(vendor_mist_displayfeature_aidl, vendor_mist_display_color)
 allow vendor_mist_displayfeature_aidl vendor_mist_display_feature_device:chr_file rw_file_perms;
 allow vendor_mist_displayfeature_aidl vendor_mist_fod_control_sysfs:file rw_file_perms;
 allow vendor_mist_displayfeature_aidl vendor_mist_panel_sysfs:file r_file_perms;
+allow vendor_mist_displayfeature_aidl vendor_mist_display_count_sysfs:file rw_file_perms;
 allow vendor_mist_displayfeature_aidl { mnt_vendor_file vendor_mist_persist_mount }:dir search;
 r_dir_file(vendor_mist_displayfeature_aidl, vendor_persist_display_file)
 # HyperOS stores DF_Param.xml and its backup in the vendor display directory.

@@ -52,6 +52,14 @@ sh_binary {
     vendor: true,
 }
 
+cc_binary {
+    name: "mist_display_param_init",
+    srcs: ["rootdir/mist_display_param_init.cpp"],
+    shared_libs: ["libbase", "liblog"],
+    init_rc: ["rootdir/init.mist-display-param.rc"],
+    vendor: true,
+}
+
 // Stock WLAN firmware lookup uses this alias for the vendor Wi-Fi configuration.
 install_symlink {
     name: "mist_wlan_adrastea_config",

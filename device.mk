@@ -98,7 +98,10 @@ PRODUCT_SYSTEM_PROPERTIES += ro.sf.lcd_density=400
 
 # Use the HyperOS brightness calibration for Mist's built-in panel.
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/DF_Param.defaults.xml:$(TARGET_COPY_OUT_VENDOR)/etc/DF_Param.defaults.xml \
     $(LOCAL_PATH)/configs/display/display_id_4630947209283464321.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630947209283464321.xml
+
+PRODUCT_PACKAGES += mist_display_param_init
 
 # Match the stock optical fingerprint HAL's panel and touch settings.
 PRODUCT_VENDOR_PROPERTIES += \
