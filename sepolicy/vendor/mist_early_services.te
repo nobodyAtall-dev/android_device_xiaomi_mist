@@ -273,6 +273,9 @@ allow hal_power_default vendor_mist_perf_service:service_manager find;
 binder_call(hal_power_default, vendor_mist_perf)
 allow hal_graphics_composer_default vendor_mist_perf_service:service_manager find;
 binder_call(hal_graphics_composer_default, vendor_mist_perf)
+# Qualcomm Codec2 requests performance hints during hardware decoding.
+allow mediacodec vendor_mist_perf_service:service_manager find;
+binder_call(mediacodec, vendor_mist_perf)
 
 # The stock CNSS daemon uses vendor Binder for PeripheralManager and QRTR for WLAN.
 type vendor_mist_cnss, domain;
