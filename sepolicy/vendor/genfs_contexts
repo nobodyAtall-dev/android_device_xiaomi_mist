@@ -147,3 +147,7 @@ genfscon sysfs /devices/platform/soc/soc:qcom,smp2p_sleepstate/wakeup u:object_r
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/va-macro/va_swr_ctrl/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:xiaomi_fingerprint/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/misc/fastrpc-adsp-secure/wakeup u:object_r:sysfs_wakeup:s0
+
+# TCP controls written by the stock CNSS daemon.
+genfscon proc /sys/net/ipv4/tcp_adv_win_scale u:object_r:vendor_mist_cnss_tcp_proc:s0
+genfscon proc /sys/net/ipv4/tcp_limit_output_bytes u:object_r:vendor_mist_cnss_tcp_proc:s0
