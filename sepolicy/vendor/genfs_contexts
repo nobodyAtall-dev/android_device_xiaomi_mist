@@ -113,6 +113,9 @@ genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-09/c42d000.spmi:qc
 # Enumerate the power-supply class for the battery aging HAL.
 genfscon sysfs /class/power_supply -d u:object_r:sysfs_batteryinfo:s0
 
+# Apply Android's network sysfs policy to the ICNSS WLAN MTU attribute.
+genfscon sysfs /devices/platform/soc/22800000.qcom,icnss/net/wlan0/mtu u:object_r:sysfs_net:s0
+
 # Wakeup statistics exposed by Mist devices.
 # The resource manager address suffix changes between boots.
 genfscon sysfs /devices/platform/hypervisor/hypervisor:qcom,resource-manager-rpc@ u:object_r:sysfs_wakeup:s0
