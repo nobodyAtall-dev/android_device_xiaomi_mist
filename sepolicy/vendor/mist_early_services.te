@@ -256,6 +256,7 @@ type vendor_mist_perf_service, service_manager_type, hal_service_type;
 init_daemon_domain(vendor_mist_perf)
 binder_use(vendor_mist_perf)
 add_service(vendor_mist_perf, vendor_mist_perf_service)
+allow vendor_mist_perf vendor_mist_qcv_sysfs:file r_file_perms;
 allow hal_power_default vendor_mist_perf_service:service_manager find;
 binder_call(hal_power_default, vendor_mist_perf)
 
