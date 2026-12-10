@@ -283,6 +283,7 @@ allowxperm vendor_mist_cnss self:{ socket qipcrtr_socket } ioctl { 0xc300-0xc305
 allow vendor_mist_cnss self:{ netlink_generic_socket netlink_socket } create_socket_perms_no_ioctl;
 allowxperm vendor_mist_cnss self:udp_socket ioctl { 0x8914 0x8be5 };
 allow vendor_mist_cnss vendor_mist_qcv_sysfs:file r_file_perms;
+allow vendor_mist_cnss vendor_mist_remoteproc_sysfs:dir r_dir_perms;
 allow vendor_mist_cnss proc_net:file r_file_perms;
 allow vendor_mist_cnss kmsg_device:chr_file { write open };
 r_dir_file(vendor_mist_cnss, vendor_mist_modem_firmware_file)
