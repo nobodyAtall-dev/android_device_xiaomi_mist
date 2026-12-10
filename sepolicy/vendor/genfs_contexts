@@ -109,3 +109,6 @@ genfscon sysfs /class/qcom-haptics u:object_r:vendor_mist_vibrator_sysfs:s0
 genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-09/c42d000.qcom,spmi:qcom,pm7250b@3:qcom,vibrator@5300/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0
 genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-03/c42d000.qcom,spmi:qcom,pmi632@3:qcom,vibrator@5700/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0
 genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-09/c42d000.spmi:qcom,pm7250b@3:qcom,vibrator@5300/leds/vibrator u:object_r:vendor_mist_vibrator_sysfs:s0
+
+# Enumerate the power-supply class for the battery aging HAL.
+genfscon sysfs /class/power_supply -d u:object_r:sysfs_batteryinfo:s0
