@@ -159,6 +159,7 @@
 /vendor/bin/lowi-server                       u:object_r:vendor_mist_lowi_exec:s0
 /vendor/bin/xtra-daemon                       u:object_r:vendor_mist_xtra_exec:s0
 /vendor/bin/edgnss-daemon                     u:object_r:vendor_mist_edgnss_exec:s0
+/vendor/bin/xtwifi-client                     u:object_r:vendor_mist_xtwifi_exec:s0
 /dev/socket/location(/.*)?                    u:object_r:vendor_mist_location_socket:s0
 /data/vendor/location(/.*)?                   u:object_r:vendor_mist_location_data_file:s0
 /dev/aud_pasthru_adsp                         u:object_r:vendor_mist_agm_device:s0

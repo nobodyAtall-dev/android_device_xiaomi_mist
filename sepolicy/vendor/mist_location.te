@@ -41,3 +41,10 @@ type vendor_mist_edgnss_exec, exec_type, vendor_file_type, file_type;
 domain_auto_trans(vendor_mist_loc_launcher, vendor_mist_edgnss_exec, vendor_mist_edgnss)
 net_domain(vendor_mist_edgnss)
 allow hal_gnss_default vendor_mist_edgnss:unix_dgram_socket sendto;
+
+type vendor_mist_xtwifi, domain, vendor_mist_location_child;
+type vendor_mist_xtwifi_exec, exec_type, vendor_file_type, file_type;
+domain_auto_trans(vendor_mist_loc_launcher, vendor_mist_xtwifi_exec, vendor_mist_xtwifi)
+net_domain(vendor_mist_xtwifi)
+allow vendor_mist_xtwifi vendor_mist_lowi:unix_dgram_socket sendto;
+allow vendor_mist_lowi vendor_mist_xtwifi:unix_dgram_socket sendto;
