@@ -34,6 +34,8 @@ ctl.stop$vendor.qcrild2    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact strin
 ctl.stop$vendor.qcrild3    u:object_r:vendor_mist_qcrild_ctl_prop:s0 exact string
 odm.ril.radio.status.sim1    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
+ro.vendor.ril.factory_id        u:object_r:vendor_mist_radio_factory_id_prop:s0 exact string
+ro.vendor.ril.oem.factory_id    u:object_r:vendor_mist_radio_factory_id_prop:s0 exact string
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
 vendor.usb.controller        u:object_r:vendor_mist_usb_controller_prop:s0 exact string
