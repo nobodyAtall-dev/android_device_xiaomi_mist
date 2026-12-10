@@ -124,6 +124,12 @@ on property:vendor.all.modules.ready=1
     changes['vendor/etc/init/init.eu_mode.rc'] = (
         (r'(?s)\A.*\Z', '# Stock EU charging setup depends on the HyperOS region configuration.\n'),
     )
+    # Keep the camera provider on Lineage's VM tuning policy.
+    changes['vendor/etc/init/vendor.qti.camera.provider-service_64.rc'] = (
+        (r'(?m)^on property:vendor\.camera\.vm\.status=\*\n'
+         r'    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init\.qti\.cam\.perfopt\.sh\n\n',
+         "# Leave camera VM tuning to the Lineage memory policy.\n"),
+    )
     changes['vendor/etc/init/vendor.qti.cdsprpc-service.rc'] = (
         (r'(?m)^(service vendor\.cdsprpcd /vendor/bin/cdsprpcd rootpd cdsp\n   class main\n)',
          r'\1   disabled\n'),

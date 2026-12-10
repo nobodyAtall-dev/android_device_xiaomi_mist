@@ -1200,7 +1200,7 @@ vendor/etc/init/vendor.qsap.qapeservice.rc|3f3230102529b8f29726c4c93ed0d8b68e845
 vendor/etc/init/vendor.qti.MemHal-service.rc|377b8d0d3574f3917d05d2bf3858f4fad290eb2a
 vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc|3a330390ac3602715081328839b8c7081d50fc71
 vendor/etc/init/vendor.qti.audio-adsprpc-service.rc|fb9c92c397086c559a04027486c428a0060f691f
-vendor/etc/init/vendor.qti.camera.provider-service_64.rc|a2357082c60156383f587f4720736382f11c57da
+vendor/etc/init/vendor.qti.camera.provider-service_64.rc|a2357082c60156383f587f4720736382f11c57da|70fcb7a9ecb59b037e72bedfd16e95930b212ec2
 vendor/etc/init/vendor.qti.cdsprpc-service.rc|842f4411746605c370f6bae57df6f9c1a276d51a|bcbc3cb5918b51abf218e0daf0ebdf2d471510c6
 vendor/etc/init/vendor.qti.diag_userdebug.rc|ebb93461efdf74d760e062cf4cb535da73c31b65
 vendor/etc/init/vendor.qti.hardware.alarm-service.rc|9cec6923bbbb67e177b3cc0bfaf5eff0897a8143
