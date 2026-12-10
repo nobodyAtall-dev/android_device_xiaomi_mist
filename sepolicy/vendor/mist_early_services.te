@@ -185,7 +185,7 @@ allowxperm vendor_mist_per_mgr self:qipcrtr_socket ioctl { 0xc300-0xc305 };
 allow vendor_mist_per_mgr vendor_mist_ssr_device:chr_file rw_file_perms;
 set_prop(vendor_mist_per_mgr, vendor_mist_peripheral_prop)
 
-# The stock time daemon updates the RTC offset after userdata is unlocked.
+# The stock time daemon restores wall time from its persisted RTC offset.
 type vendor_mist_time_daemon, domain;
 type vendor_mist_time_daemon_exec, exec_type, vendor_file_type, file_type;
 type vendor_mist_time_data_file, file_type, data_file_type;
@@ -202,6 +202,12 @@ allow vendor_mist_time_daemon { vendor_mist_time_data_file vendor_persist_time_f
 allow vendor_mist_time_daemon { vendor_mist_time_data_file vendor_persist_time_file }:file create_file_perms;
 get_prop(vendor_mist_time_daemon, vendor_mist_time_prop)
 allow { tee rild } vendor_mist_time_daemon:unix_stream_socket connectto;
+
+# The stock TimeService reports Android time and timezone changes to the daemon.
+type vendor_mist_timeservice_app, domain;
+app_domain(vendor_mist_timeservice_app)
+allow vendor_mist_timeservice_app app_api_service:service_manager find;
+allow vendor_mist_timeservice_app vendor_mist_time_daemon:unix_stream_socket connectto;
 
 # Init writes the vendor mempool PID requested by the stock service definition.
 type vendor_mist_mempool_sysfs, fs_type, sysfs_type;
