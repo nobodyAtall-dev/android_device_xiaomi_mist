@@ -36,14 +36,59 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION) --kernel_o
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 BOARD_RECOVERY_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+# Preserve the tested boot DTB and DTBO until source overlay ordering is verified.
 BOARD_PREBUILT_DTBIMAGE_DIR := $(MIST_KERNEL_PATH)/dtbs
 BOARD_PREBUILT_DTBOIMAGE := $(MIST_KERNEL_PATH)/dtbo.img
+# Android and recovery use the tested Bionic-compatible UAPI headers.
+TARGET_PREBUILT_KERNEL_HEADERS := $(MIST_KERNEL_PATH)/uapi/include/kernel-uapi-headers.tar.gz
+# Local source-kernel bring-up. Set false to select the release configuration.
+MIST_BUILD_FROM_SOURCE ?= true
+ifeq ($(MIST_BUILD_FROM_SOURCE),true)
+MIST_KERNEL_SOURCE_ROOT := kernel/xiaomi/mist-source
+TARGET_KERNEL_SOURCE := $(MIST_KERNEL_SOURCE_ROOT)/msm-kernel
+TARGET_KERNEL_VERSION := 6.6
+BOARD_KERNEL_IMAGE_NAME := Image
+TARGET_KERNEL_CONFIG := gki_defconfig vendor/mist_perf.config
+TARGET_KERNEL_CLANG_PATH := $(abspath $(MIST_KERNEL_SOURCE_ROOT)/clang-r510928)
+TARGET_KERNEL_ADDITIONAL_FLAGS += \
+    -j6 \
+    PAHOLE=$(abspath prebuilts/kernel-build-tools/linux-x86/bin/pahole) \
+    ROOT_DIR=$(abspath $(MIST_KERNEL_SOURCE_ROOT)) \
+    KERNEL_DIR=msm-kernel \
+    TARGET_BOARD_PLATFORM=parrot
+TARGET_KERNEL_EXT_MODULE_ROOT := $(MIST_KERNEL_SOURCE_ROOT)/vendor
+TARGET_KERNEL_EXT_MODULES := \
+    qcom/opensource/mmrm-driver \
+    qcom/opensource/mm-drivers/msm_ext_display \
+    qcom/opensource/mm-drivers/sync_fence \
+    qcom/opensource/audio-kernel \
+    qcom/opensource/securemsm-kernel \
+    qcom/opensource/camera-kernel \
+    qcom/opensource/data-kernel/drivers/smem-mailbox \
+    qcom/opensource/datarmnet-ext/mem \
+    qcom/opensource/dataipa/drivers/platform/msm \
+    qcom/opensource/datarmnet/core \
+    qcom/opensource/datarmnet-ext/aps \
+    qcom/opensource/datarmnet-ext/offload \
+    qcom/opensource/datarmnet-ext/perf \
+    qcom/opensource/datarmnet-ext/perf_tether \
+    qcom/opensource/datarmnet-ext/sch \
+    qcom/opensource/datarmnet-ext/shs \
+    qcom/opensource/datarmnet-ext/wlan \
+    qcom/opensource/display-drivers/msm \
+    qcom/opensource/dsp-kernel \
+    qcom/opensource/graphics-kernel \
+    qcom/opensource/video-driver \
+    qcom/opensource/wlan/platform \
+    qcom/opensource/wlan/qcacld-3.0/.adrastea \
+    qcom/opensource/bt-kernel
+else
 TARGET_PREBUILT_KERNEL := $(MIST_KERNEL_PATH)/Image
 # Recovery consumes the installed ARM64 UAPI matching the stock Image.
 TARGET_KERNEL_SOURCE := $(MIST_KERNEL_PATH)/uapi
 TARGET_KERNEL_CONFIG := gki_defconfig
 TARGET_FORCE_PREBUILT_KERNEL := true
-TARGET_PREBUILT_KERNEL_HEADERS := $(MIST_KERNEL_PATH)/uapi/include/kernel-uapi-headers.tar.gz
+endif
 
 # The stock UFS kernel exposes boot LUN selection through BSG.
 $(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
