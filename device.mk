@@ -30,6 +30,7 @@ PRODUCT_PACKAGES += \
     MistDialerLabelOverlay \
     MistFrameworkOverlay \
     MistImsTelephonyOverlay \
+    MistSettingsOverlay \
     MistSystemUIOverlay \
     ims-ext-common \
     ims_ext_common.xml \
