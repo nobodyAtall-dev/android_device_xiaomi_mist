@@ -72,6 +72,12 @@ def load_blob_fixups():
         'vendor/bin/hw/android.hardware.biometrics.fingerprint-service.odm': blob_fixup().call(
             route_fingerprint_touches, need_tmp_dir=False,
         ),
+        # Use the bootloader's Ravelin SKU when the shared media script cannot read the SoC ID.
+        'vendor/bin/init.qti.media.sh': blob_fixup().regex_replace(
+            r'case "\$soc_hwid" in\n            568\|602\|581\|582\)',
+            'case "$(getprop ro.boot.product.vendor.sku):$soc_hwid" in\n'
+            '            ravelin:*|*:568|*:602|*:581|*:582)',
+        ),
         'vendor/etc/init/fingerprint-odm.rc': blob_fixup().regex_replace(
             'android.hardware.biometrics.fingerprint.IFingerprint/virtual',
             'android.hardware.biometrics.fingerprint.IFingerprint/default',
@@ -79,9 +85,9 @@ def load_blob_fixups():
     }
     # The Qualcomm AVC decoder produces green Surface playback on Mist.
     # Prefer Android's software AVC decoder while keeping hardware available.
-    for codec_config in ('media_codecs.xml', 'media_codecs_parrot_v2.xml'):
+    for codec_config in ('media_codecs.xml', 'media_codecs_parrot_v2.xml', 'media_codecs_ravelin.xml'):
         fixups[f'vendor/etc/{codec_config}'] = blob_fixup().regex_replace(
-            r'(<MediaCodec name="c2\.qti\.avc\.decoder(?:\.low_latency)?" type="video/avc")(>)',
+            r'(<MediaCodec name="c2\.qti\.avc\.decoder(?:\.low_latency)?" type="video/avc")(\s*>)',
             r'\1 rank="2048"\2',
         )
 
