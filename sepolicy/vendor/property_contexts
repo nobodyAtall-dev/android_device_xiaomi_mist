@@ -96,3 +96,7 @@ vendor.camera.sensor.frontMain.fuseID  u:object_r:vendor_mist_camera_hal_prop:s0
 vendor.camera.sensor.rearMain.fuseID   u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 vendor.camera.sensor.w.fuseID          u:object_r:vendor_mist_camera_hal_prop:s0 exact string
 vendor.camera.vm.status               u:object_r:vendor_mist_camera_hal_prop:s0 exact string
+
+# Factory Wi-Fi and Bluetooth MAC addresses published by CNSS.
+ro.vendor.ril.oem.btmac      u:object_r:vendor_mist_wifibtmac_prop:s0 exact string
+ro.vendor.ril.oem.wifimac    u:object_r:vendor_mist_wifibtmac_prop:s0 exact string
