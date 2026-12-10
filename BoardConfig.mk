@@ -41,9 +41,10 @@ BOARD_PREBUILT_DTBIMAGE_DIR := $(MIST_KERNEL_PATH)/dtbs
 BOARD_PREBUILT_DTBOIMAGE := $(MIST_KERNEL_PATH)/dtbo.img
 # Android and recovery use the tested Bionic-compatible UAPI headers.
 TARGET_PREBUILT_KERNEL_HEADERS := $(MIST_KERNEL_PATH)/uapi/include/kernel-uapi-headers.tar.gz
-# Local source-kernel bring-up. Set false to select the release configuration.
-MIST_BUILD_FROM_SOURCE ?= true
+# Enable explicitly when the Mist kernel sources and toolchain are available.
+MIST_BUILD_FROM_SOURCE ?= false
 ifeq ($(MIST_BUILD_FROM_SOURCE),true)
+$(call soong_config_set_bool,QTI_GPT_UTILS,USE_PREBUILT_KERNEL_HEADERS,true)
 MIST_KERNEL_SOURCE_ROOT := kernel/xiaomi/mist-source
 TARGET_KERNEL_SOURCE := $(MIST_KERNEL_SOURCE_ROOT)/msm-kernel
 TARGET_KERNEL_VERSION := 6.6
@@ -93,7 +94,6 @@ endif
 
 # The stock UFS kernel exposes boot LUN selection through BSG.
 $(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,true)
-$(call soong_config_set_bool,QTI_GPT_UTILS,USE_PREBUILT_KERNEL_HEADERS,true)
 
 # Physical partition lengths from the stock package's GPT tables.
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
