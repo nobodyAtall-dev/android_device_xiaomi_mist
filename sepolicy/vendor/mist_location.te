@@ -4,3 +4,18 @@ init_daemon_domain(vendor_mist_loc_launcher)
 
 # The stock launcher sets user and group IDs before executing its helpers.
 allow vendor_mist_loc_launcher self:capability { setgid setuid };
+
+# The launcher and its helpers share only the labeled location paths.
+attribute vendor_mist_location_child;
+allow { vendor_mist_loc_launcher vendor_mist_location_child } vendor_mist_location_data_file:dir create_dir_perms;
+allow { vendor_mist_loc_launcher vendor_mist_location_child } vendor_mist_location_data_file:file create_file_perms;
+allow { vendor_mist_loc_launcher vendor_mist_location_child } vendor_mist_location_socket:dir rw_dir_perms;
+allow { vendor_mist_loc_launcher vendor_mist_location_child } vendor_mist_location_socket:sock_file create_file_perms;
+allow vendor_mist_loc_launcher vendor_mist_location_socket:lnk_file create_file_perms;
+allow vendor_mist_location_child vendor_mist_location_socket:lnk_file { getattr open read };
+allow vendor_mist_location_child vendor_mist_loc_launcher:fd use;
+allow vendor_mist_location_child vendor_mist_loc_launcher:unix_dgram_socket { read sendto write };
+allow vendor_mist_location_child hal_gnss_default:unix_dgram_socket sendto;
+allow vendor_mist_location_child self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow vendor_mist_loc_launcher hal_gnss_default:unix_dgram_socket sendto;
+allow hal_gnss_default vendor_mist_loc_launcher:unix_dgram_socket sendto;
