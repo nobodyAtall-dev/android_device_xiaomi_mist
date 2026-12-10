@@ -159,6 +159,35 @@ MIST_VENDOR_RAMDISK_MODULES := $(MIST_KERNEL_PATH)/modules/vendor_boot
 MIST_VENDOR_MODULES := $(MIST_KERNEL_PATH)/modules/vendor_dlkm
 MIST_SYSTEM_MODULES := $(MIST_KERNEL_PATH)/modules/system_dlkm
 
+ifeq ($(MIST_BUILD_FROM_SOURCE),true)
+# Reuse the tested partition load order. Keep stock modules where this source
+# tree lacks the corresponding Mist implementation or ABI.
+MIST_REMOVED_MIHW_MODULES := mi_schedule.ko metis.ko migt.ko
+MIST_UNUSED_VENDOR_MODULES := binder_gki.ko millet_binder.ko millet_core.ko millet_hs.ko \
+    millet_oem_cgroup.ko millet_pkg.ko millet_sig.ko mmrm_test_module.ko
+MIST_TOUCH_MODULES := lct_tp.ko xiaomi_tp.ko qts.ko focaltech_fts.ko ft3683g_spi.ko gt9916k_spi.ko goodix_ts.ko
+MIST_STOCK_BOOT_MODULES := binder_prio.ko bootinfo.ko io_monitor.ko kshrink_slabd.ko \
+    mi_memory.ko mi_memqr.ko mi_rmap_efficiency.ko miev.ko perf_helper.ko sc.ko swinfo.ko ufs_qcom.ko
+MIST_STOCK_VENDOR_MODULES := $(MIST_TOUCH_MODULES) hardwareinfo.ko mi_mempool.ko \
+    mi_thermal_interface.ko nt36xxx-i2c.ko nxp-nci.ko simtray.ko ufs_ffu.ko
+TARGET_KERNEL_ADDITIONAL_PREBUILT_MODULES := \
+    $(addprefix $(MIST_VENDOR_RAMDISK_MODULES)/,$(MIST_STOCK_BOOT_MODULES)) \
+    $(addprefix $(MIST_VENDOR_MODULES)/,$(MIST_STOCK_VENDOR_MODULES))
+# Keep the UFS crypto build enabled. Package the stock host driver, which
+# exports the Xiaomi UFS symbols used by mi_memory.
+TARGET_KERNEL_REPLACED_MODULE_PATHS := kernel/drivers/ufs/host/ufs-qcom.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(filter-out $(MIST_REMOVED_MIHW_MODULES),$(shell cat $(MIST_VENDOR_RAMDISK_MODULES)/modules.load))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter-out $(MIST_REMOVED_MIHW_MODULES),$(shell cat $(MIST_VENDOR_RAMDISK_MODULES)/modules.load.recovery)) \
+    q6_pdr_dlkm.ko q6_notifier_dlkm.ko snd_event_dlkm.ko gpr_dlkm.ko spf_core_dlkm.ko adsp_loader_dlkm.ko \
+    $(MIST_TOUCH_MODULES)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_RAMDISK_MODULES)/modules.blocklist
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out $(MIST_REMOVED_MIHW_MODULES) $(MIST_UNUSED_VENDOR_MODULES) cnss2.ko,$(shell cat $(MIST_VENDOR_MODULES)/modules.load))
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_MODULES)/modules.blocklist
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(filter-out ptp_kvm.ko,$(shell cat $(MIST_SYSTEM_MODULES)/modules.load))
+SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
+BOOT_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
+else
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(MIST_VENDOR_RAMDISK_MODULES)/*.ko)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(shell cat $(MIST_VENDOR_RAMDISK_MODULES)/modules.load)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(shell cat $(MIST_VENDOR_RAMDISK_MODULES)/modules.load.recovery)
@@ -186,6 +215,7 @@ BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(MIST_VENDOR_MODULES)/modules.blo
 BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(MIST_SYSTEM_MODULES)/*.ko)
 # The stock prebuilt includes ptp_kvm, but its clock probe fails on mist.
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(filter-out ptp_kvm.ko,$(shell cat $(MIST_SYSTEM_MODULES)/modules.load))
+endif
 
 # Match the stock AVB chain layout using the checkout's development key.
 # TODO(mist): verify bootloader signing and rollback requirements on hardware.
