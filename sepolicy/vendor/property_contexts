@@ -36,6 +36,10 @@ odm.ril.radio.status.sim1    u:object_r:vendor_mist_radio_sim_status_prop:s0 exa
 odm.ril.radio.status.sim2    u:object_r:vendor_mist_radio_sim_status_prop:s0 exact bool
 ro.vendor.ril.factory_id        u:object_r:vendor_mist_radio_factory_id_prop:s0 exact string
 ro.vendor.ril.oem.factory_id    u:object_r:vendor_mist_radio_factory_id_prop:s0 exact string
+ro.vendor.oem.ctacode                 u:object_r:vendor_mist_radio_config_prop:s0 exact string
+persist.vendor.oem.cta_code           u:object_r:vendor_mist_radio_config_prop:s0 exact string
+ro.vendor.ril.svdo                    u:object_r:vendor_mist_radio_config_prop:s0 exact string
+ro.vendor.ril.svlte1x                 u:object_r:vendor_mist_radio_config_prop:s0 exact string
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
 vendor.usb.controller        u:object_r:vendor_mist_usb_controller_prop:s0 exact string
