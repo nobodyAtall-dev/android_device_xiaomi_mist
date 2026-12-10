@@ -124,6 +124,9 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.surface_flinger.set_idle_timer_ms=1100 \
     ro.surface_flinger.use_content_detection_for_refresh_rate=true
 
+# Stock CNSS reads this property to load the bundled Qualcomm perf client.
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.extension_library=libqti-perfd-client.so
+
 # Match the stock dual-SIM radio defaults, including LTE and NR on both slots.
 PRODUCT_SYSTEM_EXT_PROPERTIES += ro.telephony.sim_slots.count=2
 PRODUCT_SYSTEM_PROPERTIES += \
