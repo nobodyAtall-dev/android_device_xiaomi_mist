@@ -114,7 +114,8 @@ genfscon sysfs /devices/platform/soc/c400000.arbiter/spmi-0/0-09/c42d000.spmi:qc
 genfscon sysfs /class/power_supply -d u:object_r:sysfs_batteryinfo:s0
 
 # Wakeup statistics exposed by Mist devices.
-genfscon sysfs /devices/platform/hypervisor/hypervisor:qcom,resource-manager-rpc@8e6d41cf5022ad23/wakeup u:object_r:sysfs_wakeup:s0
+# The resource manager address suffix changes between boots.
+genfscon sysfs /devices/platform/hypervisor/hypervisor:qcom,resource-manager-rpc@ u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/22800000.qcom,icnss/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc0/3000000.remoteproc-adsp:glink-edge/3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/3000000.remoteproc-adsp/wakeup u:object_r:sysfs_wakeup:s0
