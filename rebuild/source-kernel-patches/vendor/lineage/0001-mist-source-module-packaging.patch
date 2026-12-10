@@ -1,10 +1,9 @@
 --- a/build/tasks/kernel.mk
 +++ b/build/tasks/kernel.mk
-@@ -377,6 +377,22 @@
- endif # FULL_KERNEL_BUILD
+@@ -378,6 +378,35 @@
  
  ifneq ($(filter $(FULL_KERNEL_BUILD),true)$(TARGET_KERNEL_PLATFORM_TARGET),)
-+
+ 
 +# $(1): installed module directory for the current kernel release
 +# An incremental build may retain removed modules and their image list entries.
 +define remove-replaced-kernel-modules
@@ -20,10 +19,32 @@
 +        mv -f "$(KERNEL_MODULES_PARTITION_FILE_LIST).tmp" "$(KERNEL_MODULES_PARTITION_FILE_LIST)" || exit "$$?"; \
 +    )
 +endef
- 
++
++# $(1): depmod staging module directory
++# Preserve the Kbuild order using the paths depmod actually scans. External
++# and prebuilt modules that are absent from Kbuild's order follow in path order.
++define stage-kernel-depmod-metadata
++    cp $(KERNEL_OUT)/modules.builtin $(KERNEL_OUT)/modules.builtin.modinfo $(1)/ || exit "$$?";
++    awk -F/ 'NR == FNR { staged[$$NF] = $$0; next } \
++        { name = $$NF; sub(/[.]o$$/, ".ko", name); \
++          if (name in staged) { print staged[name]; delete staged[name] } } \
++        END { for (name in staged) print staged[name] | "LC_ALL=C sort" }' \
++        <(find $(1) -type f -name '*.ko' -printf '%P\n') $(KERNEL_OUT)/modules.order \
++        > $(1)/modules.order || exit "$$?";
++endef
++
  # $(1): modules list
  # $(2): output dir
-@@ -526,6 +542,7 @@
+ # $(3): mount point
+@@ -394,6 +423,7 @@
+     mkdir -p $(4)/lib/modules/0.0/$(3)lib/modules$(6)
+     cp $(1) $(4)/lib/modules/0.0/$(3)lib/modules$(6)
+     if [ -n "$(8)" ]; then cp -r $(8) $(4)/lib/modules/0.0/; fi
++    $(if $(filter true,$(TARGET_KERNEL_STAGE_DEPMOD_METADATA)),$(call stage-kernel-depmod-metadata,$(4)/lib/modules/0.0))
+     $(DEPMOD) -ae -F $(KERNEL_OUT)/System.map -b $(4) 0.0 2>$(4)/depmod_stderr
+     cat $(4)/depmod_stderr >&2
+     if { grep -q "needs unknown symbol" $(4)/depmod_stderr; }; then \
+@@ -526,6 +556,7 @@
  	$(call make-kernel-config,$(KERNEL_OUT),$(ALL_KERNEL_DEFCONFIG_SRCS))
  
  $(TARGET_PREBUILT_INT_KERNEL): $(KERNEL_CONFIG) $(DEPMOD) $(DTC) $(KERNEL_MODULES_PARTITION_FILE_LIST) $(SYSTEM_KERNEL_MODULES_PARTITION_FILE_LIST) $(BOOT_KERNEL_MODULES_FINDER) $(RECOVERY_KERNEL_MODULES_FINDER)
@@ -31,7 +52,7 @@
  	@echo "Building Kernel Image ($(BOARD_KERNEL_IMAGE_NAME))"
  	$(call make-kernel-target,$(BOARD_KERNEL_IMAGE_NAME))
  	$(hide) if [ -d "$(KERNEL_SRC)/arch/$(KERNEL_ARCH)/boot/dts/" ]; then \
-@@ -545,8 +562,13 @@
+@@ -545,8 +576,13 @@
  					$(call $(if $(filter $(word 2,$(subst :, ,$(p))),kbuild),make-kbuild-module-target,make-external-module-target),$(word 1,$(subst :, ,$(p))),$$rpath,) || exit "$$?";  \
  					$(call $(if $(filter $(word 2,$(subst :, ,$(p))),kbuild),make-kbuild-module-target,make-external-module-target),$(word 1,$(subst :, ,$(p))),$$rpath,INSTALL_MOD_PATH=$(MODULES_INTERMEDIATES) INSTALL_MOD_STRIP=1 KERNEL_UAPI_HEADERS_DIR=$(KERNEL_OUT) modules_install)) || exit "$$?"; \
  			) \
@@ -47,7 +68,7 @@
  			all_modules=$$(find $$kernel_modules_dir -type f -name '*.ko') \
  			$(foreach s, $(TARGET_MODULE_ALIASES),\
  				$(eval p := $(subst :,$(space),$(s))) \
-@@ -599,6 +621,9 @@
+@@ -599,6 +635,9 @@
  				[ $$? -ne 0 ] && exit 1; \
  				if [ -n "$$vendor_boot_modules" ]; then \
  					($(call build-image-kernel-modules-lineage,$$vendor_boot_modules,$(KERNEL_VENDOR_RAMDISK_MODULES_OUT),,$(KERNEL_VENDOR_RAMDISK_DEPMOD_STAGING_DIR),$(KERNEL_VENDOR_RAMDISK_KERNEL_MODULES_LOAD),,,)) || exit "$$?"; \
