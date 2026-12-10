@@ -26,3 +26,12 @@ domain_auto_trans(vendor_mist_loc_launcher, vendor_mist_lowi_exec, vendor_mist_l
 net_domain(vendor_mist_lowi)
 allow vendor_mist_loc_launcher vendor_mist_lowi:unix_dgram_socket sendto;
 allow hal_gnss_default vendor_mist_lowi:unix_dgram_socket sendto;
+
+type vendor_mist_xtra, domain, vendor_mist_location_child;
+type vendor_mist_xtra_exec, exec_type, vendor_file_type, file_type;
+type vendor_mist_xtra_service, vndservice_manager_type;
+domain_auto_trans(vendor_mist_loc_launcher, vendor_mist_xtra_exec, vendor_mist_xtra)
+net_domain(vendor_mist_xtra)
+vndbinder_use(vendor_mist_xtra)
+allow vendor_mist_xtra vendor_mist_xtra_service:service_manager { add find };
+allow hal_gnss_default vendor_mist_xtra:unix_dgram_socket sendto;
