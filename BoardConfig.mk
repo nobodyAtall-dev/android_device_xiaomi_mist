@@ -176,6 +176,8 @@ TARGET_KERNEL_ADDITIONAL_PREBUILT_MODULES := \
 # Keep the UFS crypto build enabled. Package the stock host driver, which
 # exports the Xiaomi UFS symbols used by mi_memory.
 TARGET_KERNEL_REPLACED_MODULE_PATHS := kernel/drivers/ufs/host/ufs-qcom.ko
+# Discard the WLAN module staged by the earlier module-name experiment.
+TARGET_KERNEL_REPLACED_MODULE_PATHS += updates/wlan.ko
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(filter-out $(MIST_REMOVED_MIHW_MODULES),$(shell cat $(MIST_VENDOR_RAMDISK_MODULES)/modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter-out $(MIST_REMOVED_MIHW_MODULES),$(shell cat $(MIST_VENDOR_RAMDISK_MODULES)/modules.load.recovery)) \
     q6_pdr_dlkm.ko q6_notifier_dlkm.ko snd_event_dlkm.ko gpr_dlkm.ko spf_core_dlkm.ko adsp_loader_dlkm.ko \
