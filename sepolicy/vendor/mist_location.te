@@ -1,0 +1,6 @@
+type vendor_mist_loc_launcher, domain;
+type vendor_mist_loc_launcher_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_mist_loc_launcher)
+
+# The stock launcher sets user and group IDs before executing its helpers.
+allow vendor_mist_loc_launcher self:capability { setgid setuid };
