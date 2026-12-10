@@ -1,6 +1,29 @@
 --- a/build/tasks/kernel.mk
 +++ b/build/tasks/kernel.mk
-@@ -526,6 +526,7 @@
+@@ -377,6 +377,22 @@
+ endif # FULL_KERNEL_BUILD
+ 
+ ifneq ($(filter $(FULL_KERNEL_BUILD),true)$(TARGET_KERNEL_PLATFORM_TARGET),)
++
++# $(1): installed module directory for the current kernel release
++# An incremental build may retain removed modules and their image list entries.
++define remove-replaced-kernel-modules
++    $(foreach module,$(TARGET_KERNEL_REPLACED_MODULE_PATHS),\
++        rm -f "$(1)/$(module)" "$(KERNEL_MODULES_OUT)/lib/modules/$(notdir $(module))" || exit "$$?"; \
++    ) \
++    $(if $(KERNEL_MODULES_PARTITION_FILE_LIST),\
++        awk -v modules="$(notdir $(TARGET_KERNEL_REPLACED_MODULE_PATHS))" \
++            'BEGIN { count = split(modules, names, " "); \
++              for (i = 1; i <= count; i++) retired["lib/modules/" names[i]] = 1 } \
++             !($$0 in retired)' "$(KERNEL_MODULES_PARTITION_FILE_LIST)" \
++            > "$(KERNEL_MODULES_PARTITION_FILE_LIST).tmp" && \
++        mv -f "$(KERNEL_MODULES_PARTITION_FILE_LIST).tmp" "$(KERNEL_MODULES_PARTITION_FILE_LIST)" || exit "$$?"; \
++    )
++endef
+ 
+ # $(1): modules list
+ # $(2): output dir
+@@ -526,6 +542,7 @@
  	$(call make-kernel-config,$(KERNEL_OUT),$(ALL_KERNEL_DEFCONFIG_SRCS))
  
  $(TARGET_PREBUILT_INT_KERNEL): $(KERNEL_CONFIG) $(DEPMOD) $(DTC) $(KERNEL_MODULES_PARTITION_FILE_LIST) $(SYSTEM_KERNEL_MODULES_PARTITION_FILE_LIST) $(BOOT_KERNEL_MODULES_FINDER) $(RECOVERY_KERNEL_MODULES_FINDER)
@@ -8,7 +31,7 @@
  	@echo "Building Kernel Image ($(BOARD_KERNEL_IMAGE_NAME))"
  	$(call make-kernel-target,$(BOARD_KERNEL_IMAGE_NAME))
  	$(hide) if [ -d "$(KERNEL_SRC)/arch/$(KERNEL_ARCH)/boot/dts/" ]; then \
-@@ -545,8 +546,12 @@
+@@ -545,8 +562,13 @@
  					$(call $(if $(filter $(word 2,$(subst :, ,$(p))),kbuild),make-kbuild-module-target,make-external-module-target),$(word 1,$(subst :, ,$(p))),$$rpath,) || exit "$$?";  \
  					$(call $(if $(filter $(word 2,$(subst :, ,$(p))),kbuild),make-kbuild-module-target,make-external-module-target),$(word 1,$(subst :, ,$(p))),$$rpath,INSTALL_MOD_PATH=$(MODULES_INTERMEDIATES) INSTALL_MOD_STRIP=1 KERNEL_UAPI_HEADERS_DIR=$(KERNEL_OUT) modules_install)) || exit "$$?"; \
  			) \
@@ -17,13 +40,14 @@
 +			kernel_release=$$(cat $(KERNEL_RELEASE)) || exit "$$?"; \
 +			kernel_modules_dir=$(MODULES_INTERMEDIATES)/lib/modules/$$kernel_release; \
 +			$(if $(TARGET_KERNEL_ADDITIONAL_PREBUILT_MODULES),\
++				$(if $(TARGET_KERNEL_REPLACED_MODULE_PATHS),$(call remove-replaced-kernel-modules,$$kernel_modules_dir)) \
 +				mkdir -p "$$kernel_modules_dir/updates/prebuilt" && \
 +				cp $(TARGET_KERNEL_ADDITIONAL_PREBUILT_MODULES) "$$kernel_modules_dir/updates/prebuilt/" || exit "$$?"; \
 +			) \
  			all_modules=$$(find $$kernel_modules_dir -type f -name '*.ko') \
  			$(foreach s, $(TARGET_MODULE_ALIASES),\
  				$(eval p := $(subst :,$(space),$(s))) \
-@@ -599,6 +604,9 @@
+@@ -599,6 +621,9 @@
  				[ $$? -ne 0 ] && exit 1; \
  				if [ -n "$$vendor_boot_modules" ]; then \
  					($(call build-image-kernel-modules-lineage,$$vendor_boot_modules,$(KERNEL_VENDOR_RAMDISK_MODULES_OUT),,$(KERNEL_VENDOR_RAMDISK_DEPMOD_STAGING_DIR),$(KERNEL_VENDOR_RAMDISK_KERNEL_MODULES_LOAD),,,)) || exit "$$?"; \
