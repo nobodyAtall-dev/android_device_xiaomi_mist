@@ -103,9 +103,15 @@ vendor/lib64/libwqe.so libprotobuf-cpp-lite-21.12.so
 vendor/lib64/mediacas/libclearkeycasplugin.so libprotobuf-cpp-full-21.12.so libprotobuf-cpp-lite-21.12.so
 vendor/lib64/sensors.ssc.so android.hardware.graphics.allocator-V2-ndk.so libprotobuf-cpp-lite-21.12.so
 vendor/lib64/sensors.touch.detect.so libprotobuf-cpp-lite-21.12.so
+vendor/lib64/soundfx/libbundleaidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so libaudio_aidl_conversion_common_ndk.so
+vendor/lib64/soundfx/libdownmixaidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libdynamicsprocessingaidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libloudnessenhanceraidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
 vendor/lib64/soundfx/libmisoundfx_aidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
 vendor/lib64/soundfx/libqcompostprocbundle.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
 vendor/lib64/soundfx/libqcomvisualizer.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
 vendor/lib64/soundfx/libqcomvoiceprocessing.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libreverbaidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
+vendor/lib64/soundfx/libvisualizeraidl.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
 vendor/lib64/soundfx/libvolumelistener.so android.hardware.audio.effect-V2-ndk.so android.media.audio.common.types-V3-ndk.so
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so android.hardware.camera.common-V2-ndk.so android.hardware.graphics.allocator-V1-ndk.so android.hardware.graphics.allocator-V2-ndk.so

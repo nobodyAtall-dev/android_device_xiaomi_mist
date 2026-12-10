@@ -186,13 +186,7 @@ PRODUCT_PACKAGES += \
     checkpoint_gc \
     iw \
     libhapticgenerator \
-    libcodec2_hidl_plugin \
-    libbundleaidl \
-    libdownmixaidl \
-    libdynamicsprocessingaidl \
-    libloudnessenhanceraidl \
-    libreverbaidl \
-    libvisualizeraidl
+    libcodec2_hidl_plugin
 
 
 $(call inherit-product, vendor/xiaomi/mist/mist-vendor.mk)
