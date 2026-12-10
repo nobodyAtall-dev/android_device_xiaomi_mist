@@ -22,4 +22,12 @@ The ZIP and recovery images go into `out/target/product/mist/`. The manifest pin
 
 ## Build from current branches
 
-In a fresh source directory, run `repo init -u https://github.com/LineageOS/android.git -b lineage-23.2`. Copy [mist.xml](mist.xml) to `.repo/local_manifests/mist.xml` before running `repo sync`. Apply the patches and run the same build commands from the pinned workflow. The manifest checks out the prebuilt kernel at `kernel/xiaomi/mist`, the path expected by `BoardConfig.mk`.
+In a fresh source directory, run `repo init -u https://github.com/LineageOS/android.git -b lineage-23.2`. Copy [mist.xml](mist.xml) to `.repo/local_manifests/mist.xml` before running `repo sync`. Apply the patches and run the same build commands from the pinned workflow. The manifest checks out the prebuilt kernel at `kernel/xiaomi/mist-prebuilt`, the path expected by `BoardConfig.mk`.
+
+
+## Build with the Mist source kernel
+
+Use the [Mist source-kernel guide](https://github.com/nobodyAtall-dev/local_manifest_mist/tree/lineage-23.2/kernel)
+to sync the kernel and Qualcomm module sources, install Clang, and run
+`apply.sh "$PWD" --source-kernel`. Set `MIST_BUILD_FROM_SOURCE=true`
+for the LineageOS build. Vanilla and GApps use the same kernel inputs.
