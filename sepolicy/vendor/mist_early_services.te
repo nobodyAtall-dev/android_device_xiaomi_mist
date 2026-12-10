@@ -91,6 +91,10 @@ set_prop(rild, vendor_mist_radio_factory_id_prop)
 # The radio daemon publishes CTA and legacy radio capability flags.
 vendor_internal_prop(vendor_mist_radio_config_prop)
 set_prop(rild, vendor_mist_radio_config_prop)
+
+# Keep stock factory serial and equipment identifiers private to the radio daemon.
+vendor_internal_prop(vendor_mist_radio_identity_prop)
+set_prop(rild, vendor_mist_radio_identity_prop)
 allow rild vendor_mist_radio_data_file:dir create_dir_perms;
 allow rild vendor_mist_radio_data_file:file create_file_perms;
 

@@ -40,6 +40,16 @@ ro.vendor.oem.ctacode                 u:object_r:vendor_mist_radio_config_prop:s
 persist.vendor.oem.cta_code           u:object_r:vendor_mist_radio_config_prop:s0 exact string
 ro.vendor.ril.svdo                    u:object_r:vendor_mist_radio_config_prop:s0 exact string
 ro.vendor.ril.svlte1x                 u:object_r:vendor_mist_radio_config_prop:s0 exact string
+persist.vendor.radio.factory_phone_sn     u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+persist.vendor.radio.factory_sn           u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+persist.vendor.radio.imei                 u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+persist.vendor.radio.imei1                u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+persist.vendor.radio.imei2                u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+ro.vendor.oem.imei                        u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+ro.vendor.oem.imei1                       u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+ro.vendor.oem.imei2                       u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+ro.vendor.oem.psno                        u:object_r:vendor_mist_radio_identity_prop:s0 exact string
+ro.vendor.oem.sno                         u:object_r:vendor_mist_radio_identity_prop:s0 exact string
 vendor.gatekeeper.disable_spu    u:object_r:vendor_mist_keymint_config_prop:s0 exact string
 vendor.gatekeeper.is_security_level_spu    u:object_r:vendor_mist_gatekeeper_backend_prop:s0 exact bool
 vendor.usb.controller        u:object_r:vendor_mist_usb_controller_prop:s0 exact string
